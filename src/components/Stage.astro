@@ -1,0 +1,29 @@
+---
+/**
+ * Full-width band that holds a figure. With `figure`, src/figures/<figure>.ts takes over the inside.
+ * The slot is what a reader without JavaScript sees, so it must carry the same point.
+ */
+interface Props {
+  title: string;
+  lead?: string;
+  figure?: string;
+}
+const { title, lead, figure } = Astro.props;
+---
+
+<section class="stage" aria-label={title}>
+  <div class="fig">
+    <p class="stage-title">{title}</p>
+    {lead && <p>{lead}</p>}
+    <div class="figure-body" data-figure={figure}>
+      <slot />
+    </div>
+  </div>
+</section>
+<script>
+  const all = import.meta.glob<{ mount(el: HTMLElement): void }>('../figures/*.ts');
+  for (const el of document.querySelectorAll<HTMLElement>('[data-figure]')) {
+    const load = all[`../figures/${el.dataset.figure}.ts`];
+    if (load) load().then((m) => (m.mount(el), el.setAttribute('data-ready', '')));
+  }
+</script>

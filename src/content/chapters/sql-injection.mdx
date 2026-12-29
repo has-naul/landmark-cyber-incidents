@@ -1,0 +1,153 @@
+---
+title: SQL injection
+section: technique
+lead: "A visitor types a name into a search box, and the website hands over everyone's data. This chapter explains how that is possible, why it still happens, and why the repair is so short."
+attack: [T1190]
+related: [software-flaws, data-theft-and-extortion, how-an-attack-unfolds]
+sources:
+  - id: owasp
+    title: "Top 10:2025, A05 Injection"
+    publisher: "OWASP"
+    date: '2025'
+    url: https://owasp.org/Top10/2025/A05_2025-Injection/
+    accessed: '2026-12-28'
+    kind: reference
+  - id: ncc
+    title: "Data-mining with SQL Injection and Inference (PDF)"
+    publisher: "NGS Software"
+    date: '2005'
+    url: https://www.nccgroup.com/media/misfyhr4/_sqlinference.pdf
+    accessed: '2026-12-28'
+    kind: research
+  - id: ico
+    title: "TalkTalk cyber attack: how the investigation unfolded"
+    publisher: "UK Information Commissioner"
+    url: https://ico.org.uk/about-the-ico/media-centre/talktalk-cyber-attack-how-the-ico-investigation-unfolded
+    accessed: '2026-12-28'
+    kind: primary
+  - id: tc
+    title: "UK data watchdog issues record fine for TalkTalk breach"
+    publisher: "TechCrunch"
+    date: '2016-10-06'
+    url: https://techcrunch.com/2016/10/06/uk-data-watchdog-issues-record-fine-for-isp-talktalks-2015-data-breach/
+    accessed: '2026-12-28'
+    kind: news
+  - id: cheat
+    title: "SQL Injection Prevention Cheat Sheet"
+    publisher: "OWASP"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+    accessed: '2026-12-28'
+    kind: reference
+  - id: pg
+    title: "PREPARE"
+    publisher: "PostgreSQL"
+    url: https://www.postgresql.org/docs/current/sql-prepare.html
+    accessed: '2026-12-28'
+    kind: reference
+  - id: py
+    title: "sqlite3"
+    publisher: "Python documentation"
+    url: https://docs.python.org/3/library/sqlite3.html
+    accessed: '2026-12-28'
+    kind: reference
+  - id: t1190
+    title: "T1190 Exploit Public-Facing Application"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1190/
+    accessed: '2026-12-28'
+    kind: reference
+  - id: comp
+    title: "Running an SQL Injection Attack"
+    publisher: "Computerphile, YouTube"
+    date: '2016-06-15'
+    url: https://www.youtube.com/watch?v=ciNHn38EyRc
+    accessed: '2026-12-28'
+    kind: reference
+---
+
+## A website asks a database
+
+Almost every website that remembers something keeps it in a <Note term="database">A program that stores tables, much like a set of spreadsheets, and answers questions about them quickly.</Note>. When you look at your orders in a web shop, the page itself does not know them. A program on the shop's server writes a question, sends it to the database, gets some rows back, and turns them into a page.
+
+The questions are written in a language called SQL. It was made to be readable, so you can probably follow this one: `SELECT item, price FROM orders WHERE customer = 'Mina'`. It asks for two columns from the table of orders, but only for rows where the customer is Mina. The quotes matter. They tell the database that Mina is a piece of text to compare with, and not a word of the language.
+
+The program does not have this question ready for every customer. It has the fixed part, and puts the name in when someone asks. The simplest way is to join three pieces of text: the start of the question, whatever the visitor typed, and a closing quote. It works, it is easy to write, and it is a serious mistake.
+
+## What happens to O'Brien
+
+Usually nobody attacks first. The mistake shows itself when a customer called O'Brien looks for their orders and gets an error page. The program has produced `customer = 'O'Brien'`. The database reads the text `'O'`, meets the word `Brien`, and does not know what it means. The quote in the name has ended the text too early.
+
+To the shop this is an annoying bug. To an attacker it is a discovery. It proves that a visitor's quote reaches the database as a quote, and so that whatever comes after it is read as SQL. What if the words after the quote were not nonsense, but a valid piece of a question?
+
+<Film film="joined-query" title="How the database reads the line" lead="The visitor types Mina' OR '1'='1 and the program pastes it in." />
+
+## Text that turns into code
+
+Nothing in the film is broken in the usual sense. The database did what the line said. The program joined the text as it was told to. The fault lies between them: data and instructions travelled in the same line, and the boundary between them was a character that the visitor could also type.
+
+This pattern is larger than SQL. Whenever a program builds a command for another program out of text, the same thing can happen. The OWASP foundation, which publishes a well-known list of risks for web applications, puts all of these together under the name injection. It is number 5 on the 2025 list.<Cite id="owasp" /> The same family includes <Note term="cross-site scripting">Text typed by one visitor ends up as code in the web page of another visitor. The program that gets confused is the browser, not the database.</Note>, which is more common but often does less damage.
+
+Try it yourself. The figure holds a complete small database with six orders. Yellow is what you typed. Orange is the part of it that the database reads as code.
+
+<Stage figure="query-box" title="Type into the search box" lead="The shop, its customers and its database exist only in this page.">
+Typing Mina returns her 2 orders. Typing Mina' OR '1'='1 into the joined query returns all 6 orders. Sent separately, the same text returns none.
+</Stage>
+
+## TalkTalk, 2015
+
+In December 1998 a hacker magazine described this trick in public, probably for the first time, though not yet under the name SQL injection.<Cite id="ncc" /> Seventeen years later it worked against one of the large phone and internet companies in the United Kingdom.
+
+TalkTalk had bought the British part of another company, Tiscali, in 2009. Three old web pages came with it. In October 2015 attackers used SQL injection on them and reached a database with the personal details of 156,959 customers. For 15,656 of them that included bank account details.<Cite id="ico" /><Cite id="tc" />
+
+The regulator's report is worth reading for what surrounded the flaw. TalkTalk should have known that the old pages existed, but it had neither removed nor secured them. The database software was outdated, and a repair for a known bug in it had been available for more than three and a half years. And the attack in October was not the first. The same kind of attack had already happened in July and again in September, and nobody had noticed, because nobody was watching those pages.<Cite id="ico" /> The fine was £400,000.<Cite id="ico" />
+
+Compare this with the chain in the chapter on <Ch id="how-an-attack-unfolds">how an attack unfolds</Ch>. The flaw explains how they got in. The forgotten pages, the missing updates and the missing monitoring explain why it went so far.
+
+## The repair
+
+The first idea most people have is to forbid quotes, or to put a special mark in front of each one. This is called escaping. OWASP strongly advises against doing it by hand.<Cite id="cheat" /> It must be done correctly in every place, for every kind of value and every database, and one forgotten place is enough. It would also be rude to O'Brien.
+
+The better idea is to stop mixing. In a <Note term="parameterised query">Also called a prepared statement. The question is written with gaps, and the values for the gaps are sent separately.</Note> the program sends the question with a gap in it, and sends the value separately. PostgreSQL, a common database, describes the order: first the statement is parsed, which means that its structure is worked out, and only later is it executed with the values.<Cite id="pg" /> When the visitor's text arrives, there is no question left to change. It can contain quotes, SQL words or a whole program, and it will still only be compared with names.
+
+<CodeBlock caption="The mistake, in Python">
+
+```python
+name = request.args["customer"]
+sql = "SELECT item, price FROM orders WHERE customer = '" + name + "'"
+rows = db.execute(sql)
+```
+
+</CodeBlock>
+
+<CodeBlock caption="The repair, in Python">
+
+```python
+name = request.args["customer"]
+sql = "SELECT item, price FROM orders WHERE customer = ?"
+rows = db.execute(sql, (name,))
+```
+
+</CodeBlock>
+
+The two versions are about the same length, and the second one is no slower to write. Look closely at where the name goes: it is a second argument, and never touches the text of the question. If you see a plus sign or an f-string near SQL in a code review, stop there. Placeholders do have one limit that surprises programmers. They stand for values only, so a table name or a sort order cannot be sent that way.<Cite id="cheat" />
+
+<RefTable caption="What to do with each part of a query">
+
+| Part that varies | Placeholder? | What to do |
+| --- | --- | --- |
+| A value: name, number, date | Yes | Send it separately. In Python's sqlite3 the gap is `?` or `:name`<Cite id="py" />, in PostgreSQL it is `$1`, `$2`<Cite id="pg" /> |
+| A table or column name | No | Compare the visitor's choice with a fixed list in your own code, and use the entry from the list<Cite id="cheat" /> |
+| Sort direction, ASC or DESC | No | Choose one of two fixed words in your code<Cite id="cheat" /> |
+| A query inside a stored procedure | Yes, but check | A procedure that joins text inside the database has the same flaw again<Cite id="owasp" /> |
+
+</RefTable>
+
+## Limit the damage as well
+
+A large website has thousands of queries, and someone will make the mistake again. So the second defence assumes that the first has failed. The account that the website uses in the database should have only the rights that it needs. A search page needs to read orders. It does not need to read bank details, change prices or delete tables.<Cite id="cheat" /> With those limits an injection on the search page is still a problem, but a smaller one.
+
+ATT&amp;CK has no separate technique for SQL injection. Reports list it under T1190, Exploit Public-Facing Application, because its role in the chain is usually to get in.<Cite id="t1190" /> If you want to watch a longer demonstration, the channel Computerphile has one of about 17 minutes.<Cite id="comp" />
+
+## What to take with you
+
+SQL injection has been understood for a long time and has a complete repair that costs one line. It still happens because old pages are forgotten, and because the wrong way works perfectly until someone types a quote. When you read a case study with injection in it, look past the flaw itself. Ask who knew that the page existed, what the database account was allowed to read, and who would have noticed.

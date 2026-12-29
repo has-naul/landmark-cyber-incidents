@@ -1,0 +1,48 @@
+---
+import Stage from '../Stage.astro';
+const day = (s: string) => Date.parse(s) / 864e5;
+const from = day('2016-05-01');
+const to = day('2017-08-10');
+const at = (s: string) => ((day(s) - from) / (to - from)) * 100;
+const bars = [
+  ['Inspection tool blind', '2016-05-15', '2017-07-29', 'more than 14 months'],
+  ['Repair available, portal not repaired', '2017-03-08', '2017-07-30'],
+  ['Found by strangers, theft not yet started', '2017-03-10', '2017-05-13'],
+  ['Data being taken', '2017-05-13', '2017-07-29'],
+];
+const marks = [
+  ['2016-05-01', 'May 2016', 'first'],
+  ['2016-11-01', 'Nov', ''],
+  ['2017-03-08', 'Mar 2017', ''],
+  ['2017-07-29', 'Jul', 'end'],
+];
+---
+
+<Stage
+  title="How long each opening lasted"
+  lead="Every bar uses the same time scale, from May 2016 to August 2017."
+>
+  <div class="gantt">
+    {bars.map(([name, a, b, label]) => (
+      <div>
+        <p>
+          {name} <b>{label ?? `${day(b) - day(a)} days`}</b>
+        </p>
+        <div class="track">
+          <span style={`left:${at(a)}%;width:${at(b) - at(a)}%`} />
+        </div>
+      </div>
+    ))}
+    <div class="months">
+      {marks.map(([d, label, edge]) => (
+        <i style={`left:${at(d)}%`} class={edge}>
+          {label}
+        </i>
+      ))}
+    </div>
+  </div>
+  <p class="small">
+    The certificate expired in May 2016. The exact day is not in the sources, so that bar starts in
+    the middle of the month. The official report counts the theft as about 76 days.
+  </p>
+</Stage>

@@ -1,0 +1,85 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Ch from '@/components/Ch.astro';
+import Cite from '@/components/Cite.astro';
+import CodeBlock from '@/components/CodeBlock.astro';
+import Film from '@/components/Film.astro';
+import Note from '@/components/Note.astro';
+import RefTable from '@/components/RefTable.astro';
+import Stage from '@/components/Stage.astro';
+import { ORDER, SECTIONS, topic } from '@/lib/topics';
+import { chapterLink, link } from '@/lib/paths';
+
+export async function getStaticPaths() {
+  const all = await getCollection('chapters');
+  return all.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { data } = entry;
+Astro.locals.sources = data.sources;
+const { Content, headings } = await render(entry);
+const minutes = Math.round((entry.body ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200);
+const at = ORDER.findIndex((t) => t.id === entry.id);
+const next = ORDER[at + 1];
+const section = SECTIONS.find((s) => s.id === data.section)!;
+const parts = headings.filter((h) => h.depth === 2);
+---
+
+<Base title={`${data.title} | How cyber attacks work`} description={data.lead}>
+  <article>
+    <header class="head">
+      <div class="fig">
+        <p class="time">
+          <a href={link(`#${section.id}`)}>{section.title}</a>
+        </p>
+        <h1>{data.title}</h1>
+        <p class="lead">{data.lead}</p>
+        <p class="time">About {minutes} minutes of reading</p>
+        <nav aria-label="In this chapter">
+          <ul>
+            {parts.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <div class="prose">
+      <Content components={{ Ch, Cite, CodeBlock, Film, Note, RefTable, Stage }} />
+      <h2 id="related">Related chapters</h2>
+      <ul>
+        {data.related.map((id) => (
+          <li>
+            <a href={chapterLink(id)}>{topic(id).title}</a>. {topic(id).line}
+          </li>
+        ))}
+      </ul>
+      <h2 id="sources">Sources</h2>
+      <ol class="sources">
+        {data.sources.map((s) => (
+          <li>
+            {s.publisher},{' '}
+            <a href={s.url} target="_blank" rel="noopener">
+              {s.title}
+            </a>
+            {s.date && `, ${s.date}`}. Opened {s.accessed}.
+          </li>
+        ))}
+      </ol>
+      <p class="next">
+        {next ? (
+          <a class="btn primary" href={chapterLink(next.id)}>
+            Next chapter: {next.title}
+          </a>
+        ) : (
+          <a class="btn primary" href={link('attacks/')}>
+            Go to the major attacks
+          </a>
+        )}
+      </p>
+    </div>
+  </article>
+</Base>

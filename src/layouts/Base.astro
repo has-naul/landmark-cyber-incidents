@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/lexend';
+import '@/styles/base.css';
+import '@/styles/reading.css';
+import { link } from '@/lib/paths';
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const here = Astro.url.pathname;
+const nav = [
+  ['Start here', link('learn/how-programs-run/'), '#start'],
+  ['Malware', link('#malware')],
+  ['Techniques', link('#technique')],
+  ['Major attacks', link('attacks/')],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={link('favicon.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={new URL(here, Astro.site)} />
+    <link rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Go to the text
+    </a>
+    <header id="bar">
+      <a id="brand" href={link()}>
+        How cyber attacks work
+      </a>
+      <nav aria-label="Main">
+        {nav.map(([t, h]) => (
+          <a href={h} aria-current={here === h ? 'page' : undefined}>
+            {t}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>
+<script>
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('.term');
+    if (!b) return;
+    const on = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(on));
+    b.nextElementSibling?.classList.toggle('on', on);
+  });
+</script>

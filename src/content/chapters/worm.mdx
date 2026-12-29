@@ -1,0 +1,156 @@
+---
+title: Worms
+section: malware
+lead: "Some programs travel from computer to computer without any help from people. This chapter explains how they find their next victim, how fast that can go, and why the best defence has to be in place before the worm exists."
+attack: [T1210]
+related: [virus, ransomware, software-flaws]
+sources:
+  - id: fbi
+    title: "Morris Worm"
+    publisher: "FBI"
+    url: https://www.fbi.gov/history/famous-cases/morris-worm
+    accessed: '2026-12-28'
+    kind: primary
+  - id: slammer
+    title: "Inside the Slammer Worm"
+    publisher: "CAIDA"
+    date: '2003'
+    url: https://www.caida.org/catalog/papers/2003_sapphire2/sapphire/
+    accessed: '2026-12-28'
+    kind: research
+  - id: sapphire
+    title: "The Spread of the Sapphire/Slammer Worm"
+    publisher: "CAIDA"
+    date: '2003'
+    url: https://www.caida.org/catalog/papers/2003_sapphire/
+    accessed: '2026-12-28'
+    kind: research
+  - id: smb
+    title: "Open port 445: Server Message Block"
+    publisher: "UK Government Security"
+    date: '2025-09-10'
+    url: https://www.security.gov.uk/services-resources/cyber-services-government/domain-and-vulnerability-knowledge-base/open-port-445-server-message-block-smb
+    accessed: '2026-12-28'
+    kind: reference
+  - id: ms
+    title: "Security Bulletin MS17-010"
+    publisher: "Microsoft"
+    date: '2017-03-14'
+    url: https://learn.microsoft.com/en-us/security-updates/SecurityBulletins/2017/MS17-010
+    accessed: '2026-12-28'
+    kind: primary
+  - id: nao
+    title: "Investigation: WannaCry cyber attack and the NHS"
+    publisher: "UK National Audit Office"
+    date: '2017-10'
+    url: https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/
+    accessed: '2026-12-28'
+    kind: primary
+  - id: mwt
+    title: "How to Accidentally Stop a Global Cyber Attacks"
+    publisher: "MalwareTech"
+    date: '2017-05-13'
+    url: https://www.malwaretech.com/2017/05/how-to-accidentally-stop-a-global-cyber-attacks.html
+    accessed: '2026-12-28'
+    kind: research
+  - id: wcm
+    title: "WannaCry Malware Profile"
+    publisher: "Mandiant"
+    date: '2017-05-23'
+    url: https://cloud.google.com/blog/topics/threat-intelligence/wannacry-malware-profile
+    accessed: '2026-12-28'
+    kind: research
+  - id: t1210
+    title: "T1210 Exploitation of Remote Services"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1210/
+    accessed: '2026-12-28'
+    kind: reference
+---
+
+## A program that spreads by itself
+
+A worm is a program that copies itself from one computer to another and starts itself there. That last part is what makes it special. A virus also makes copies, but it hides inside a file and waits until a person opens or carries that file. Its speed is the speed of people. A worm needs nobody, so its speed is the speed of the network.
+
+To start itself on another computer, a worm needs a door that is open and a flaw behind that door. The door is a <Note term="port">A number that tells a computer which program a message is for. Web pages usually arrive at port 443 and Windows file sharing at port 445. A program listens at a port and answers what comes in.</Note>, where some program is listening for messages. The flaw is a mistake in that program that lets a specially made message take control of it. If both are there, the victim does not have to do anything wrong. Being switched on and connected is enough.
+
+The first worm that the wider public heard of appeared on 2 November 1988. It was released from a computer at the Massachusetts Institute of Technology. Within 24 hours it had reached an estimated 6,000 of the roughly 60,000 computers that were on the internet at that time.<Cite id="fbi" /> It destroyed no files. The machines were simply so busy with copies of the worm that they could do little else.
+
+## Slammer, and the arithmetic of guessing
+
+On 25 January 2003 a much smaller program did the same thing far faster. Slammer used a flaw in Microsoft's database software. The whole worm fitted into a single packet of 404 bytes, less than this paragraph. It was sent by <Note term="UDP">A way to send a packet without first asking if the other side is there. It is like posting a card. The other common way, TCP, is like a phone call: someone must pick up before you can speak.</Note>, so an infected machine never waited for an answer. It just kept posting copies of itself to random addresses, on average about 4,000 per second in the early phase.<Cite id="slammer" />
+
+Random guessing sounds like a poor method. There are 2<sup>32</sup> possible addresses of the old type, about 4.3 billion, and only about 75,000 vulnerable machines were found. So one try in roughly 57,000 hits something. But at 4,000 tries per second that means a hit about every 14 seconds, and every machine that is hit starts guessing too.
+
+Growth of this kind is hard to feel from a formula. The figure does the sum. You can change how many machines are vulnerable, how fast each one guesses, and how many have been updated.
+
+<Stage figure="worm-spread" title="From one infected machine to all of them" lead="This is a calculation and not a recording. It assumes random guessing among 4.3 billion addresses and a network that never gets full.">
+With 75,000 vulnerable machines and 4,000 tries per second each, one try in 57,266 is a hit. The number of infected machines doubles every 9.9 seconds, and 90% are infected after 3.2 minutes. If 60% of the machines are updated, it takes 7.5 minutes.
+</Stage>
+
+## What the sum gets right, and what it misses
+
+With the starting values the number of infected machines doubles about every 10 seconds. The researchers who studied the real worm measured about 8.5 seconds during the first minute.<Cite id="sapphire" /> For such a simple model that is close. Part of the difference may be that 75,000 is a lower limit, and there were probably more vulnerable machines.<Cite id="slammer" />
+
+The sum also says that 90% are infected in a little over three minutes. In reality it took up to ten.<Cite id="sapphire" /> After about three minutes the worm was sending 55 million tries per second in total, and parts of the network could carry no more. Slammer was slowed down by its own traffic. That traffic was also the damage. The worm had no harmful instructions in it, but it blocked connections, and airline flights were cancelled and cash machines stopped working.<Cite id="slammer" />
+
+Look at the end of the curve too. It becomes flat, although the worm works as hard as before. Nearly every hit now lands on a machine that is already infected. The same effect explains why updates help more people than the ones who install them. Each updated machine is one target fewer, so all other infections come later. Move the last slider and watch the time, not only the height.
+
+None of this left room for human reaction. Within an hour many networks blocked the port that Slammer used, but by then it had long since reached almost every machine it could.<Cite id="slammer" /> The defence that would have worked was older. Microsoft had released a repair before the flaw was even made public.<Cite id="slammer" />
+
+## WannaCry, a worm that asks for money
+
+Fourteen years later a worm carried something harmful with it. WannaCry appeared on 12 May 2017. It spread through a flaw in <Note term="SMB">Server Message Block, the way Windows computers share files and printers on a network. It uses port 445. It is meant for use inside a network and has no business being reachable from the internet.</Note><Cite id="smb" />, and on each computer it locked the files and demanded a ransom. Microsoft had released the repair on 14 March, 59 days before.<Cite id="ms" />
+
+In England at least 81 of 236 hospital trusts were affected. An estimated 19,000 appointments were cancelled.<Cite id="nao" /> The auditors noted that the hospitals had been warned in March and April, and that the health department had no formal way to check whether they had acted. They also noted that a well-managed firewall towards the internet would have protected even the computers without the update.<Cite id="nao" />
+
+WannaCry is also remembered for the way it was slowed. It contained a check that a researcher, known as MalwareTech, switched on without knowing at first what it did. The film shows the order of events.
+
+<Film film="wannacry-kill-switch" title="The address that nobody had registered" lead="How the program decides whether to go on." />
+
+## Why would anyone build in a stop?
+
+The attackers never explained it. MalwareTech's own guess is that the check was meant as protection against researchers. They run suspicious programs in a <Note term="sandbox">A closed test computer, cut off from the real network. Researchers run harmful programs there to see what they do.</Note>, and some sandboxes answer every web address, even ones that do not exist. A program that gets an answer from an address that should not exist can conclude that it is being watched, and stop. By registering the address, the researcher made the whole world look like a sandbox.<Cite id="mwt" />
+
+It was luck, and it had limits. The stop only worked for copies that could reach the address, so a company that blocked it as "suspicious" was worse off.<Cite id="wcm" /> It also did not unlock a single file.
+
+<RefTable caption="Four worms side by side">
+
+| Worm | When | How it spread | Known for |
+| --- | --- | --- | --- |
+| Morris | 2 November 1988 | Between computers on the early internet | About 6,000 of 60,000 machines within 24 hours<Cite id="fbi" /> |
+| Code Red | 19 July 2001 | Random addresses | More than 359,000 machines. It doubled about every 37 minutes<Cite id="slammer" /> |
+| Slammer | 25 January 2003 | Random addresses, one packet each, no waiting | More than 90% of vulnerable machines within 10 minutes<Cite id="sapphire" /> |
+| WannaCry | 12 May 2017 | SMB, on the local network and at random addresses | Locked files for ransom. Slowed by a registered web address<Cite id="wcm" /> |
+
+</RefTable>
+
+## The model in code
+
+If you program, you may prefer the figure above in this form. It contains no networking. It only counts how many machines are infected in each second. In ATT&amp;CK the behaviour is listed as T1210, Exploitation of Remote Services.<Cite id="t1210" />
+
+<CodeBlock caption="Spread by random guessing, in Python">
+
+```python
+addresses  = 2**32
+vulnerable = 75_000
+per_second = 4_000        # tries by each infected machine
+infected   = 1.0
+second     = 0
+
+while infected < 0.9 * vulnerable:
+    tries   = infected * per_second
+    targets = vulnerable - infected          # not infected yet
+    infected += tries * targets / addresses  # expected new infections
+    second  += 1
+
+print(second, "seconds to reach 90%")
+```
+
+</CodeBlock>
+
+In the early phase `targets` hardly changes, so growth is exponential. The growth rate is `per_second * vulnerable / addresses`, about 0.07 per second, and ln 2 divided by that gives the doubling time of 9.9 seconds. As `targets` approaches zero the curve flattens. Biologists use the same equation, called logistic growth, for the spread of a disease. The loop counts in whole seconds, so it ends a few seconds later than the smooth curve in the figure.
+
+## What stops a worm
+
+Every defence attacks one term in that sum. Updates lower the number of vulnerable machines. A firewall that closes unneeded ports does the same, without touching the machines. Splitting a network into separate parts lowers the number of addresses that one infected machine can reach. Watching for a computer that suddenly contacts thousands of others finds it while the curve is still flat. After that, as Slammer showed, there may be only minutes.

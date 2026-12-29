@@ -1,0 +1,22 @@
+---
+/** Numbered link to a source from the chapter's front matter: <Cite id="gao" /> */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const list = Astro.locals.sources ?? [];
+const at = list.findIndex((s) => s.id === id);
+if (at < 0) throw new Error(`<Cite id="${id}"> has no source with that id in the front matter`);
+const s = list[at];
+---
+
+<a
+  class="ref"
+  href={s.url}
+  target="_blank"
+  rel="noopener"
+  title={`${s.publisher}: ${s.title}`}
+  aria-label={`Source ${at + 1}: ${s.publisher}, ${s.title}`}
+>
+  {at + 1}
+</a>

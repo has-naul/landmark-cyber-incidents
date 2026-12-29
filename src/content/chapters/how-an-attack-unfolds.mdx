@@ -1,0 +1,150 @@
+---
+title: How an attack unfolds
+section: start
+lead: "A break-in is a series of steps that can take weeks. This chapter shows what the steps are, how investigators name them, and where one large theft could have been stopped."
+attack: []
+related: [weakness-exploit-payload-patch, lateral-movement, data-theft-and-extortion]
+sources:
+  - id: mt
+    title: "M-Trends 2026, executive edition (PDF)"
+    publisher: "Mandiant"
+    date: '2026-03'
+    url: https://services.google.com/fh/files/misc/m-trends-2026-executive-edition-en.pdf
+    accessed: '2026-12-28'
+    kind: research
+  - id: chain
+    title: "Gaining the Advantage: Applying Cyber Kill Chain Methodology (PDF)"
+    publisher: "Lockheed Martin"
+    date: '2015'
+    url: https://www.lockheedmartin.com/content/dam/lockheed-martin/rms/documents/cyber/Gaining_the_Advantage_Cyber_Kill_Chain.pdf
+    accessed: '2026-12-28'
+    kind: reference
+  - id: gao
+    title: "GAO-18-559, summary page"
+    publisher: "US Government Accountability Office"
+    date: '2018-08'
+    url: https://www.gao.gov/products/gao-18-559
+    accessed: '2026-12-28'
+    kind: primary
+  - id: bis
+    title: "Postmortem: Multiple Failures Behind the Equifax Breach"
+    publisher: "BankInfoSecurity"
+    date: '2018-09-11'
+    url: https://www.bankinfosecurity.com/postmortem-behind-equifax-breach-multiple-failures-a-11480
+    accessed: '2026-12-28'
+    kind: news
+  - id: gaopdf
+    title: "GAO-18-559, full report (PDF)"
+    publisher: "US Government Accountability Office"
+    date: '2018-08'
+    url: https://www.gao.gov/assets/gao-18-559.pdf
+    accessed: '2026-12-28'
+    kind: primary
+  - id: phil
+    title: "ATT&CK: Design and Philosophy (PDF)"
+    publisher: "MITRE"
+    date: '2020-03'
+    url: https://attack.mitre.org/docs/ATTACK_Design_and_Philosophy_March_2020.pdf
+    accessed: '2026-12-28'
+    kind: reference
+  - id: faq
+    title: "Frequently asked questions"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/resources/faq
+    accessed: '2026-12-28'
+    kind: reference
+  - id: attack
+    title: "Enterprise tactics"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/tactics/enterprise/
+    accessed: '2026-12-28'
+    kind: reference
+---
+
+import DelayBars from '@/components/figures/DelayBars.astro';
+
+## An attack is a series of steps
+
+When a company says that it "was hacked on Tuesday", it usually means that it noticed on Tuesday. The attack itself started earlier. Someone looked for a weak place, got into one machine, found out where they were, and moved towards the thing they wanted. Each step depended on the one before.
+
+This matters because the first step is often small. A stranger who controls one web server has not yet stolen anything of value. Between that moment and the real damage there is time, and in that time a defender can still win. Mandiant, a company that investigates break-ins, reports that in its 2025 cases the <Note term="median">The middle value. Half of the cases were shorter and half were longer. One very long case does not pull it up, as it would with an average.</Note> time between the break-in and its discovery was 14 days. In 52% of the cases the organisation found the first signs itself. In the others it heard from outsiders, or from the attackers.<Cite id="mt" />
+
+Defenders have described attacks as chains for a long time. The best known version is the Cyber Kill Chain from Lockheed Martin. It has seven steps, and its main claim is that the attacker must complete all of them, while the defender needs to break only one.<Cite id="chain" /> That is a helpful way to think, but real attacks are less tidy. Steps are skipped, repeated or done in another order. In the rest of this chapter we use five plain stages: look around, get in, stay and hide, move around, and reach the goal.
+
+<Stage figure="layered-defences" title="How several imperfect defences add up" lead="Suppose 1,000 separate attackers try, and each stage stops some of them. Set how many out of 100 are stopped at each stage.">
+If each of five stages stops 20 of every 100 attackers, 1,000 × 0.8 × 0.8 × 0.8 × 0.8 × 0.8 leaves 328 at the goal. If each stops 50, only 31 are left.
+</Stage>
+
+## Why no single defence has to be perfect
+
+The figure shows simple multiplication. If each of the five stages stops only 20 of every 100 attackers, about 328 of 1,000 still reach the end. Raise each stage to 50 and only about 31 do. No single defence became very good. There were several of them, and each one worked on what the others had let through.
+
+The sum is kinder than real life in one respect. It treats the stages as independent, as if a failure in one says nothing about the others. In practice failures come together. A company that does not know which machines it owns will miss updates, and will also miss the strange traffic from those machines. Keep that in mind for the next part, where several defences failed for connected reasons.
+
+## Equifax, 2017
+
+Equifax collects information about people's debts and payments, and sells it to lenders. In 2017 attackers took data about at least 145.5 million people from it.<Cite id="gao" /> The US Government Accountability Office later described the break-in step by step, which makes it one of the best cases to learn from.
+
+The way in was a flaw in <Note term="Apache Struts">A free set of ready-made parts for building websites in the Java language. Many companies use it, so one flaw in it affects many websites at once.</Note>. The flaw and its repair became public on 8 March. Equifax sent a notice to its administrators, but the list of recipients was out of date, so the people responsible for one web portal never got it. A scan a week later did not find the problem either.<Cite id="bis" /> By then strangers had already found it. They scanned the company on 10 March, two days after the announcement.<Cite id="gaopdf" />
+
+<Film film="equifax-break-in" title="The break-in, from March to July" lead="The order of events is easier to watch than to read." />
+
+## The time between the steps
+
+Once inside, the attackers did not need any more clever tricks. They found user names and passwords stored without encryption, and used them to go from 3 databases to 48 more. They sent about 9,000 queries, far more than normal work would need, and nothing limited them.<Cite id="gao" /><Cite id="gaopdf" />
+
+Their traffic was <Note term="encrypted">Scrambled so that only the two ends can read it. This protects honest users. It also means that a company must unscramble its own traffic if it wants to inspect it.</Note>, like most web traffic. Equifax had a tool to inspect it, but the tool needed a valid <Note term="certificate">A digital identity card for a computer. It has an end date. After that date other systems no longer accept it.</Note>, and that had expired about 10 months before the breach. When staff finally replaced it on 29 July, they saw the strange traffic on the same day.<Cite id="bis" />
+
+Those dates are hard to compare in your head, so here they are drawn to scale.
+
+<DelayBars />
+
+## ATT&CK, a shared map
+
+Two investigators may describe the same event in different words. MITRE, a non-profit organisation in the United States, started a common list in 2013 and published it in 2015 with 96 techniques.<Cite id="phil" /> It is called ATT&amp;CK, and most serious reports now refer to it.
+
+It uses three levels. A **tactic** is the reason for an action, such as getting hold of passwords. A **technique** is the way it is done, such as copying them out of a computer's memory. A **procedure** is how one particular group did it, with which tool.<Cite id="faq" /> Codes such as T1190 point to a technique, and codes such as TA0001 to a tactic. When you see one in the case studies, it means the same thing in every report.
+
+ATT&amp;CK is a map and not a route. Its columns are often drawn from left to right, but an attacker can use any of them at any time, or more than once. Version 20 has 15 tactics for company networks.<Cite id="attack" /> The table puts them into our five stages. You do not need to learn it. Come back to it when a report uses a code.
+
+<RefTable caption="The 15 tactics, in our five stages">
+
+| Stage | Tactics | At Equifax |
+| --- | --- | --- |
+| Look around | <ul><li>Reconnaissance <span class="id">TA0043</span><br/><small>Learn about the target</small></li><li>Resource Development <span class="id">TA0042</span><br/><small>Prepare accounts, servers and tools</small></li></ul> | Days after the flaw became public, unknown people scanned Equifax and found a web portal that still had it. |
+| Get in | <ul><li>Initial Access <span class="id">TA0001</span><br/><small>Get the first foothold</small></li><li>Execution <span class="id">TA0002</span><br/><small>Make their own code run</small></li></ul> | From 13 May 2017 they used the flaw in the portal to run their own commands on it. |
+| Stay and hide | <ul><li>Persistence <span class="id">TA0003</span><br/><small>Keep access after a restart or a new password</small></li><li>Privilege Escalation <span class="id">TA0004</span><br/><small>Gain more rights</small></li><li>Stealth <span class="id">TA0005</span><br/><small>Look like normal activity</small></li><li>Defense Impairment <span class="id">TA0112</span><br/><small>Break or switch off the defences</small></li><li>Command and Control <span class="id">TA0011</span><br/><small>Send orders to the machines they hold</small></li></ul> | They hid inside encrypted traffic. The tool that should have checked it was blind, because its certificate had expired. |
+| Move around | <ul><li>Credential Access <span class="id">TA0006</span><br/><small>Steal names and passwords</small></li><li>Discovery <span class="id">TA0007</span><br/><small>Learn what is inside the network</small></li><li>Lateral Movement <span class="id">TA0008</span><br/><small>Go from one machine to the next</small></li></ul> | They found user names and passwords stored without encryption. With them they went from 3 databases to 48 more. |
+| Reach the goal | <ul><li>Collection <span class="id">TA0009</span><br/><small>Gather the data they want</small></li><li>Exfiltration <span class="id">TA0010</span><br/><small>Carry the data out</small></li><li>Impact <span class="id">TA0040</span><br/><small>Destroy, change or block something</small></li></ul> | About 9,000 queries. Data of at least 145.5 million people left in small pieces, over about 76 days. |
+
+</RefTable>
+
+## What a defender can write down
+
+Knowing the stages tells you what to look for. "Someone is moving around" sounds vague, but it leaves a trace: one account suddenly opens many databases it has never used. That can be written as a rule. The log here is made up, and a real rule needs a longer history and a list of known exceptions.
+
+<CodeBlock caption="A small detection rule, in Python">
+
+```python
+from collections import defaultdict
+
+usual = {"portal": {"db1", "db2", "db3"}}  # the normal pattern
+log = [("portal", "db1"), ("portal", "db7"), ("portal", "db8"),
+       ("portal", "db9"), ("portal", "db12")]
+
+new = defaultdict(set)
+for account, database in log:
+    if database not in usual.get(account, set()):
+        new[account].add(database)
+    if len(new[account]) == 3:
+        print(account, "opened 3 databases it never used:", sorted(new[account]))
+        break
+```
+
+</CodeBlock>
+
+The limit of 3 is the difficult part. If it is lower, the rule warns about honest people who start a new task, and staff learn to ignore it. If it is higher, the attacker has more room. Much of the daily work in security is about choosing such limits.
+
+## What to take with you
+
+Read a case study with three questions. Which step gave the attackers their first foothold? What let them go from there to the thing they wanted? And at which point could someone have noticed? For Equifax the answers are a missed update, passwords that lay open in a network without inner walls, and an expired certificate. None of the three is exotic. In Mandiant's 2025 cases, too, using a flaw in software was the most common way in, at 32% of the cases where the way in was known.<Cite id="mt" />

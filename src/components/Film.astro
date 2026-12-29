@@ -1,0 +1,52 @@
+---
+/** A silent film drawn by src/films/<film>.ts. It never starts by itself and can always be read as text. */
+import type { Film } from '@/lib/film';
+interface Props {
+  film: string;
+  title: string;
+  lead?: string;
+}
+const { film, title, lead } = Astro.props;
+const all = import.meta.glob<{ default: Film }>('../films/*.ts', { eager: true });
+const f = all[`../films/${film}.ts`]?.default;
+if (!f) throw new Error(`There is no film src/films/${film}.ts`);
+---
+
+<section class="stage" aria-label={title}>
+  <div class="fig">
+    <p class="stage-title">{title}</p>
+    {lead && <p>{lead}</p>}
+    <div class="film" data-film={film}>
+      <svg viewBox="0 0 640 360" role="img" aria-label={f.alt} set:html={f.draw(f.poster)} />
+      <p class="cue">{f.cues.findLast((c) => f.poster >= c[0])![1]}</p>
+      <div class="ctl" hidden>
+        <button class="play" type="button">
+          Play, {f.len} seconds
+        </button>
+        <input
+          type="range"
+          min="0"
+          max={f.len}
+          step="0.1"
+          value="0"
+          aria-label="Position in the film"
+        />
+        <span class="clock"></span>
+      </div>
+      <details>
+        <summary>Read the film as text</summary>
+        <ol>
+          {f.cues.map((c) => (
+            <li>{c[1]}</li>
+          ))}
+        </ol>
+      </details>
+    </div>
+  </div>
+</section>
+<script>
+  import { mountFilm, type Film } from '../lib/film';
+  const all = import.meta.glob<{ default: Film }>('../films/*.ts');
+  for (const el of document.querySelectorAll<HTMLElement>('[data-film]'))
+    all[`../films/${el.dataset.film}.ts`]?.().then((m) => mountFilm(el, m.default));
+</script>

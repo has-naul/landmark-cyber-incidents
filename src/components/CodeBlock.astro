@@ -1,0 +1,12 @@
+---
+/** Caption above a fenced code block in the slot. */
+interface Props {
+  caption: string;
+}
+const { caption } = Astro.props;
+---
+
+<figure class="src">
+  <figcaption>{caption}</figcaption>
+  <slot />
+</figure>

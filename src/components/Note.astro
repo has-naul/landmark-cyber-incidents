@@ -1,0 +1,16 @@
+---
+/** A word with an explanation in the margin, or under a tap on a small screen: <Note term="port">...</Note> */
+interface Props {
+  term: string;
+}
+const { term } = Astro.props;
+const id = `note-${term.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const cap = term[0].toUpperCase() + term.slice(1);
+---
+
+<button class="term" type="button" aria-expanded="false" aria-controls={id}>
+  {term}
+</button>
+<span class="note" id={id}>
+  <b>{cap}.</b> <slot />
+</span>

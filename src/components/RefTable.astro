@@ -1,0 +1,19 @@
+---
+/** Caption and phone layout for a Markdown or HTML table in the slot. The first column names the row. */
+interface Props {
+  caption: string;
+}
+const { caption } = Astro.props;
+---
+
+<figure class="tab">
+  <figcaption>{caption}</figcaption>
+  <slot />
+</figure>
+<script>
+  for (const t of document.querySelectorAll('.tab table')) {
+    const heads = [...t.querySelectorAll('thead th')].map((h) => h.textContent ?? '');
+    for (const r of t.querySelectorAll('tbody tr'))
+      [...r.children].forEach((c, i) => c.setAttribute('data-l', heads[i] ?? ''));
+  }
+</script>

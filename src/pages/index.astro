@@ -1,0 +1,24 @@
+---
+/* First version. The platform developer replaces this page following docs/PRD.md. */
+import Base from '@/layouts/Base.astro';
+import { SECTIONS } from '@/lib/topics';
+import { chapterLink } from '@/lib/paths';
+---
+
+<Base title="How cyber attacks work" description="An explainer about how cyber attacks work.">
+  <div class="wrap">
+    <h1>How cyber attacks work</h1>
+    {SECTIONS.map((s) => (
+      <section id={s.id}>
+        <h2>{s.title}</h2>
+        <ul>
+          {s.topics.map((t) => (
+            <li>
+              <a href={chapterLink(t.id)}>{t.title}</a> {t.line}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

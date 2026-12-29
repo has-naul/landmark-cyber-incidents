@@ -1,0 +1,14 @@
+---
+/** Link to another chapter by its id: <Ch id="worm">worms</Ch> */
+import { chapterLink } from '@/lib/paths';
+import { topic } from '@/lib/topics';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+topic(id);
+---
+
+<a href={chapterLink(id)}>
+  <slot />
+</a>
