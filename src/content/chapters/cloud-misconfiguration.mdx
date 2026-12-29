@@ -1,0 +1,218 @@
+---
+title: Cloud misconfiguration
+section: technique
+lead: "In a cloud, one setting can stand between a private archive and the whole internet. This chapter follows a theft at Capital One through the settings that made it possible, and shows how to check a permission before someone else does."
+attack: [T1190, T1552.005, T1078.004, T1530]
+related: [software-flaws, credential-theft, data-theft-and-extortion]
+sources:
+  - id: shared
+    title: "The shared responsibility model for security"
+    publisher: "Amazon Web Services"
+    url: https://docs.aws.amazon.com/wellarchitected/latest/framework/sec-shared-responsibility.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: report
+    title: "Capital One Cyber Incident Report, document 380-2 in United States v. Thompson"
+    publisher: "CourtListener"
+    date: '2019'
+    url: https://www.courtlistener.com/docket/16126823/380/2/united-states-v-thompson
+    accessed: '2026-12-29'
+    kind: primary
+  - id: capone
+    title: "Information on the Capital One cyber incident"
+    publisher: "Capital One"
+    url: https://www.capitalone.com/digital/facts2019
+    accessed: '2026-12-29'
+    kind: primary
+  - id: super
+    title: "United States v. Thompson, superseding indictment (PDF)"
+    publisher: "US Department of Justice"
+    date: '2021-06-17'
+    url: https://www.justice.gov/usao-wdwa/page/file/1405446/dl?inline=
+    accessed: '2026-12-29'
+    kind: primary
+  - id: convict
+    title: "Former Seattle tech worker convicted of wire fraud and computer intrusions"
+    publisher: "US Attorney, Western District of Washington"
+    date: '2022-06-17'
+    url: https://www.justice.gov/usao-wdwa/pr/former-seattle-tech-worker-convicted-wire-fraud-and-computer-intrusions
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cyberscoop
+    title: "Court reimposes original sentence for Capital One hacker"
+    publisher: "CyberScoop"
+    date: '2025-11-05'
+    url: https://cyberscoop.com/court-reimposes-original-sentence-for-capital-one-hacker
+    accessed: '2026-12-29'
+    kind: news
+  - id: t1552
+    title: "T1552.005 Cloud Instance Metadata API"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1552/005
+    accessed: '2026-12-29'
+    kind: reference
+  - id: imds
+    title: "Add defense in depth against open firewalls, reverse proxies, and SSRF vulnerabilities"
+    publisher: "Amazon Web Services"
+    date: '2019-11-19'
+    url: https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service
+    accessed: '2026-12-29'
+    kind: primary
+  - id: occ
+    title: "OCC Assesses $80 Million Civil Money Penalty Against Capital One"
+    publisher: "US Office of the Comptroller of the Currency"
+    date: '2020-08-06'
+    url: https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: toyota
+    title: "More than 2 million Toyota users face risk of vehicle data leak in Japan"
+    publisher: "Reuters"
+    date: '2023-05-12'
+    url: https://www.reuters.com/business/autos-transportation/toyota-flags-possible-leak-more-than-2-mln-users-vehicle-data-japan-2023-05-12
+    accessed: '2026-12-29'
+    kind: news
+  - id: wiz
+    title: "38TB of data accidentally exposed by Microsoft AI researchers"
+    publisher: "Wiz"
+    date: '2023-09-18'
+    url: https://www.wiz.io/blog/38-terabytes-of-private-data-accidentally-exposed-by-microsoft-ai-researchers
+    accessed: '2026-12-29'
+    kind: research
+  - id: msrc
+    title: "Microsoft mitigated exposure of internal information in a storage account due to overly-permissive SAS token"
+    publisher: "Microsoft Security Response Center"
+    date: '2023-09'
+    url: https://msrc.microsoft.com/blog/2023/09/microsoft-mitigated-exposure-of-internal-information-in-a-storage-account-due-to-overly-permissive-sas-token
+    accessed: '2026-12-29'
+    kind: primary
+  - id: s3
+    title: "Amazon S3 now applies two security best practices to all new buckets by default"
+    publisher: "Amazon Web Services"
+    date: '2023-04-28'
+    url: https://aws.amazon.com/about-aws/whats-new/2023/04/amazon-s3-security-best-practices-buckets-default
+    accessed: '2026-12-29'
+    kind: primary
+  - id: deny
+    title: "How AWS enforcement code logic evaluates requests to allow or deny access"
+    publisher: "Amazon Web Services"
+    url: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1530
+    title: "T1530 Data from Cloud Storage"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1530
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+## Rented computers, own settings
+
+A cloud provider rents out computers, storage and databases by the hour. A customer orders them on a web page or with a few lines of code, and they are ready in minutes. There is no server room, no cable and no locked door. What takes their place is settings: who may reach this machine, who may read this file, which program may do what.
+
+A <Note term="misconfiguration">A setting that works but allows more than intended. The program itself has no bug, so there is no update that repairs it.</Note> is easy to make and hard to see. The website runs, the files load, and nobody receives an error because strangers can load them too. An ordinary server behind a company firewall forgives some of this carelessness. A cloud service is built to be reached from everywhere.
+
+## Who is responsible for what
+
+The largest provider, Amazon Web Services, describes the division in one short formula. It is responsible for security "of" the cloud, and the customer for security "in" the cloud.<Cite id="shared" /> Where the line runs depends on the service. The more the provider runs, the less is left to the customer. One part never moves: the data, and the decision about who may read it.
+
+<RefTable caption="Who looks after what, for two services of AWS">
+
+| Task | Virtual server | File storage |
+| --- | --- | --- |
+| Buildings, machines, network cables | Provider | Provider |
+| Operating system and its updates | Customer | Provider |
+| Firewall rules of the machine | Customer | Provider |
+| The customer's data and its encryption settings | Customer | Customer |
+| Who may read, change and delete | Customer<Cite id="shared" /> | Customer<Cite id="shared" /> |
+
+</RefTable>
+
+Most cases in this chapter happened in the last row.
+
+## Capital One, March 2019
+
+Capital One, a large US bank, had moved many of its systems to AWS. On 17 July 2019 an outsider wrote to its address for security reports. Someone had posted a file on the internet that described how to get at the bank's data.<Cite id="report" /> The theft was then almost four months old.
+
+The bank's own report was later shown in court. It describes a first probe on 12 March 2019. On 22 and 23 March the attacker listed the names of 746 storage areas and copied 816.6 gigabytes from 229 of them.<Cite id="report" /> The company said that about 100 million people in the United States and 6 million in Canada were affected. Most of the data came from applications for credit cards. It included about 140,000 US social security numbers and 80,000 bank account numbers.<Cite id="capone" />
+
+The attacker was Paige Thompson, a former software engineer. According to the indictment she had written programs that searched the cloud for firewalls with a certain wrong setting.<Cite id="super" /> She had not selected the bank. Her tool found an opening, and the bank was behind it. The jury heard that more than 30 organisations were affected.<Cite id="convict" /> In 2022 it convicted her of wire fraud and computer crimes. After an appeal, a court confirmed in 2025 a sentence of time served and five years of supervision, and ordered her to pay $40.7 million.<Cite id="cyberscoop" />
+
+## Three settings in a row
+
+The way in had three steps, and each needed a different setting.
+
+The first was a <Note term="web application firewall">Often shortened to WAF. A server in front of a website that inspects requests and refuses suspicious ones. Every visitor's request passes through it.</Note>. A protective device was itself the opening. Because of a wrong setting, an outsider could make it carry out requests on the inside.<Cite id="report" />
+
+The second was the <Note term="metadata service">A small internal service that tells a cloud server facts about itself, including temporary keys for the role it has been given. It answers only requests that come from that server.</Note>. Programs on a cloud server need keys in order to use other services. It would be unwise to write these keys into the program, so the server asks the metadata service and receives temporary ones. The service trusted any request that came from the server. When the firewall asked on the attacker's behalf, it got an answer. MITRE lists this as a technique of its own.<Cite id="t1552" />
+
+The third was the <Note term="role">A set of permissions that is lent to a program or a server for a limited time. Whoever holds its temporary keys can do everything that the role allows.</Note>. The keys belonged to a role made for the firewall. A firewall needs to do its own work and perhaps write a log. This role could list the bank's storage and read a large part of it.
+
+Switch the three settings on and off. It takes only one to stop or shrink the theft.
+
+<Stage figure="cloud-path" title="One path, three chances to stop it" lead="Each small square is one of the 746 storage areas that the attacker could list. The defences are a simplified model.">
+With no defence, the path runs from the outsider through the firewall and the metadata service to the role, and 229 of 746 storage areas are copied. A corrected firewall or a metadata service that demands a token ends the path early. A narrow role leaves one storage area within reach.
+</Stage>
+
+The model shows each defence working perfectly. In practice each has gaps, which is why a careful team uses all three.
+
+## What changed afterwards
+
+In November 2019 AWS presented a second version of its metadata service. A program must now first ask for a token, with a kind of request that many wrongly configured firewalls and proxies do not pass on. The service also refuses requests that carry the usual mark of a proxy.<Cite id="imds" /> The old version did not disappear at once, since existing programs used it. Whether a server still accepts it is worth checking.
+
+The US bank regulator fined Capital One $80 million in 2020. Its criticism was not about one firewall. The bank had moved to the cloud without an effective assessment of the risks, and had not repaired known weaknesses in good time.<Cite id="occ" /> A wrong setting is a small event. That nobody looks for wrong settings is a decision.
+
+## Storage that anyone can read
+
+No firewall trick is needed if the storage is open. Many websites and programs keep their files in a <Note term="bucket">The name for a storage area in Amazon's S3 service. Each bucket has its own rules about who may list, read and write files.</Note>, and one rule can open all files to everyone. This is useful for the pictures of a public website, and a disaster for a backup.
+
+Two examples show how long it can last. Toyota said in 2023 that a cloud system with data on 2.15 million customers in Japan had been set to public instead of private. That lasted from November 2013 until April 2023. A spokesperson said that the company had no active way to detect such a mistake. It knew of no misuse.<Cite id="toyota" />
+
+At Microsoft, researchers shared training data through a link in 2020. The link opened far more than intended, 38 terabytes in all, with copies of two employees' computers and more than 30,000 internal chat messages. It would have worked until 2051. The security company Wiz found it in June 2023, and it was blocked two days later.<Cite id="wiz" /> Microsoft said that no customer data was exposed.<Cite id="msrc" /> A link like this carries its permission in itself, so it appears in no list of users.
+
+Providers have learned from this. Since April 2023 every new S3 bucket blocks public access unless the owner changes that.<Cite id="s3" /> Older buckets kept their settings.
+
+## Read a permission like an attacker
+
+AWS checks each request against written policies. Three rules decide. Without a policy the answer is no. A policy that allows can turn it into yes. A policy that denies beats all others.<Cite id="deny" /> The usual mistake is therefore an "allow" that is too wide, and the sign for that is a star, which stands for anything.
+
+<CodeBlock caption="A small check of a made-up policy, in Python">
+
+```python
+policy = [
+    {"id": "Logs", "effect": "Allow", "who": "role/firewall",
+     "action": "s3:PutObject", "resource": "kite-logs/*"},
+    {"id": "Quick fix", "effect": "Allow", "who": "role/firewall",
+     "action": "s3:*", "resource": "*"},
+    {"id": "Website", "effect": "Allow", "who": "*",
+     "action": "s3:GetObject", "resource": "kite-backup/*"},
+]
+
+def findings(policy):
+    for rule in policy:
+        if rule["effect"] != "Allow":
+            continue
+        if rule["who"] == "*":
+            yield rule["id"], "anyone on the internet"
+        if rule["action"] == "*" or rule["action"].endswith(":*"):
+            yield rule["id"], "every kind of action"
+        if rule["resource"] == "*":
+            yield rule["id"], "every storage area"
+
+for name, problem in findings(policy):
+    print(f"{name}: {problem}")
+# Quick fix: every kind of action
+# Quick fix: every storage area
+# Website: anyone on the internet
+```
+
+</CodeBlock>
+
+The check cannot know what was intended. A public website is supposed to be open, and only a person can say that the backup is not. So the useful question for each finding is: who needs this, and what would break without it? If nobody can answer, take it away and watch.
+
+Such a check belongs in two places. One is before a change goes live, since most cloud systems are described in files that can be tested. The other is a daily search of what really exists, because someone will change a setting by hand. Logs should also show unusual reading. A firewall that suddenly opens hundreds of storage areas is easy to notice if somebody asks. ATT&amp;CK lists that last step as Data from Cloud Storage, T1530.<Cite id="t1530" />
+
+## What to take with you
+
+When you read about a leak from a cloud, look for three things: what was reachable from outside, which identity stood behind it, and what that identity was allowed to do. The third usually decides the size of the damage. A wrong setting on one server is an incident for one server, as long as its role is small. And ask how long it went on. A setting does not fail loudly, so somebody has to go and look.
