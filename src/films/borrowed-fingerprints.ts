@@ -10,7 +10,7 @@ const suspects: [string, number][] = [
 const clues: [string, number, number, number, number][] = [
   ['Wiping code', 8, 0, 0, 34],
   ['Login tool', 14, 1, 0, 21],
-  ['Key code', 16, 1, 1, 21],
+  ['Key code', 16, 1, 1, 99],
   ['File label', 26, 0, 1, 34],
   ['Servers', 41, 2, 0, 99],
   ['Indictment', 49, 2, 1, 99],

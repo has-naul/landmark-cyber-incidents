@@ -176,7 +176,7 @@ A VPN moves this problem instead of removing it. The cafe sees only that you tal
 
 The last line is easy to forget. A padlock says that you are connected to the name in the address bar. It does not say that the name belongs to your bank. A fraudster can get a perfectly valid certificate for a false name, and the chapter on <Ch id="phishing">phishing</Ch> is full of such cases.
 
-## All of it in six lines
+## All of it in a few lines
 
 For programmers the layers are easy to see, because each has its own line. This Python program looks up a name, opens a TCP connection, starts TLS on it, and prints who has vouched for the server.
 
@@ -185,9 +185,13 @@ For programmers the layers are easy to see, because each has its own line. This 
 ```python
 import socket, ssl
 
-context = ssl.create_default_context()      # loads the list of trusted authorities
-with socket.create_connection(("example.com", 443)) as stream:              # DNS, then TCP
-    with context.wrap_socket(stream, server_hostname="example.com") as tls:   # proof
+context = ssl.create_default_context()  # knows the trusted authorities
+name = "example.com"
+
+# looks up the name with DNS, then greets the server with TCP
+with socket.create_connection((name, 443)) as stream:
+    # checks the certificate and starts to encrypt
+    with context.wrap_socket(stream, server_hostname=name) as tls:
         print(tls.version(), tls.getpeercert()["issuer"])
 ```
 

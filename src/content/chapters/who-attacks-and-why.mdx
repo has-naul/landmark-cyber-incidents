@@ -175,7 +175,8 @@ belongs_to = {"runtime 6": "toolset 1998", "runtime 10": "toolset 2010"}
 
 def label_fits(sample):
     needed = {belongs_to[part] for part in sample["parts"]}
-    return needed <= set(sample["label"])       # every part needs its tool on the label
+    # every part needs its tool on the label
+    return needed <= set(sample["label"])
 
 old_sample = {"label": ["toolset 1998"], "parts": ["runtime 6"]}
 new_sample = {"label": ["toolset 1998"], "parts": ["runtime 10"]}

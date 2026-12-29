@@ -156,19 +156,23 @@ import hashlib, hmac, os
 password = b"summer2012"
 
 # As in 2012: fast, and the same for everybody who chose it
-print(hashlib.sha1(password).hexdigest() == hashlib.sha1(password).hexdigest())  # True
+first = hashlib.sha1(password).hexdigest()
+second = hashlib.sha1(password).hexdigest()
+print(first == second)                    # True
+
+def slow_hash(text, salt):
+    return hashlib.scrypt(text, salt=salt, n=2**17, r=8, p=1, maxmem=2**28)
 
 def store(password):
-    salt = os.urandom(16)                                  # different for every person
-    return salt, hashlib.scrypt(password, salt=salt, n=2**17, r=8, p=1, maxmem=2**28)
+    salt = os.urandom(16)                 # different for every person
+    return salt, slow_hash(password, salt)
 
 def check(typed, salt, stored):
-    result = hashlib.scrypt(typed, salt=salt, n=2**17, r=8, p=1, maxmem=2**28)
-    return hmac.compare_digest(result, stored)
+    return hmac.compare_digest(slow_hash(typed, salt), stored)
 
 mina, tariq = store(password), store(password)
-print(mina[1] == tariq[1])                                 # False
-print(check(password, *mina))                              # True
+print(mina[1] == tariq[1])                # False
+print(check(password, *mina))             # True
 ```
 
 </CodeBlock>

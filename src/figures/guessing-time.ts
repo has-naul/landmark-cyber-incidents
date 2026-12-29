@@ -50,7 +50,7 @@ export function mount(el: HTMLElement) {
       <div><p>Stored with SHA-1, 51 billion tries per second <b></b></p><div class="track"><span></span></div></div>
       <div><p>Stored with bcrypt, 7,500 tries per second <b></b></p><div class="track"><span class="guessing-time-slow"></span></div></div>
     </div></div>
-    <p class="small">The bars use a scale on which each equal step is a thousand times longer. They run from one second to a billion billion years.</p>`;
+    <p class="small">The bars run from one second to a billion billion years. To fit that in, each further tenth of a bar stands for about 350 times as long.</p>`;
   const input = el.querySelector('input')!;
   const times = el.querySelectorAll('.guessing-time-bars b');
   const bars = el.querySelectorAll<HTMLElement>('.guessing-time-bars .track span');

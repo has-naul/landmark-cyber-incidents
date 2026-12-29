@@ -149,7 +149,8 @@ The manual page for `gets` today begins with the words "Never use this function"
 
 ```python
 def go_back_to(typed, limit=None):
-    memory = list("........") + list("0240")  # 8 places for a name, 4 for the way back
+    # 8 places for a name, 4 for the way back
+    memory = list("........") + list("0240")
     for place, letter in enumerate(typed[:limit]):
         memory[place] = letter                # nobody asks if there is room
     return "".join(memory[8:])
