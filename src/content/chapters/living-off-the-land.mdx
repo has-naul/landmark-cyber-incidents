@@ -1,0 +1,206 @@
+---
+title: Living off the land
+section: technique
+lead: "An intruder who uses only the tools that are already on a computer brings nothing that a scanner could find. This chapter shows why that is hard to tell from normal work, and what the search for a group called Volt Typhoon taught defenders."
+attack: [T1078, T1003.003, T1218]
+related: [fileless, lateral-movement, credential-theft]
+sources:
+  - id: record
+    title: "Volt Typhoon hackers were in Massachusetts utility's systems for 10 months"
+    publisher: "The Record"
+    date: '2025-03-12'
+    url: https://therecord.media/volt-typhoon-hackers-utility-months
+    accessed: '2026-12-29'
+    kind: news
+  - id: secweek
+    title: "China's Volt Typhoon Hackers Dwelled in US Electric Grid for 300 Days"
+    publisher: "SecurityWeek"
+    date: '2025-03-12'
+    url: https://www.securityweek.com/chinas-volt-typhoon-hackers-dwelled-in-us-electric-grid-for-300-days
+    accessed: '2026-12-29'
+    kind: news
+  - id: lolbas
+    title: "LOLBAS: Living Off The Land Binaries, Scripts and Libraries"
+    publisher: "LOLBAS Project, GitHub"
+    url: https://github.com/LOLBAS-Project/LOLBAS
+    accessed: '2026-12-29'
+    kind: reference
+  - id: aa23
+    title: "AA23-144A: People's Republic of China State-Sponsored Cyber Actor Living off the Land to Evade Detection"
+    publisher: "CISA and partners"
+    date: '2023-05-24'
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-144a
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1218
+    title: "T1218 System Binary Proxy Execution"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1218/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: ms
+    title: "Volt Typhoon targets US critical infrastructure with living-off-the-land techniques"
+    publisher: "Microsoft"
+    date: '2023-05-24'
+    url: https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure
+    accessed: '2026-12-29'
+    kind: research
+  - id: aa24
+    title: "AA24-038A: PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure"
+    publisher: "CISA, NSA and FBI"
+    date: '2024-02-07'
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a
+    accessed: '2026-12-29'
+    kind: primary
+  - id: mfa
+    title: "Spokesperson's Remarks on Report Revealing Truths of US Hyping up of Volt Typhoon"
+    publisher: "Ministry of Foreign Affairs of China"
+    date: '2024-10-15'
+    url: https://www.mfa.gov.cn/eng/wjb/zzjg_663340/jks_665232/jkxw_665234/202410/t20241015_11507722.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: trellix
+    title: "Chinese cyber agency accused of 'false and baseless' claims about US interfering in Volt Typhoon research"
+    publisher: "The Record"
+    date: '2024-07-11'
+    url: https://therecord.media/china-cyber-agency-claims-us-interference-volt-typhoon-research
+    accessed: '2026-12-29'
+    kind: news
+  - id: t1003
+    title: "T1003.003 NTDS"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1003/003
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1078
+    title: "T1078 Valid Accounts"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1078/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: kv
+    title: "U.S. Government Disrupts Botnet People's Republic of China Used to Conceal Hacking of Critical Infrastructure"
+    publisher: "US Department of Justice"
+    date: '2024-01-31'
+    url: https://www.justice.gov/opa/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical
+    accessed: '2026-12-29'
+    kind: primary
+  - id: lotl
+    title: "Identifying and Mitigating Living Off the Land Techniques (PDF)"
+    publisher: "CISA and partners"
+    date: '2024-02-07'
+    url: https://www.cisa.gov/sites/default/files/2025-03/Joint-Guidance-Identifying-and-Mitigating-LOTL508.pdf
+    accessed: '2026-12-29'
+    kind: primary
+---
+
+In November 2023 the FBI phoned a small utility in Littleton, Massachusetts, that supplies electricity and water. Its network, the caller said, had probably been broken into.<Cite id="record" /> The investigation showed that the intruders had been inside since February, more than 300 days in total.<Cite id="secweek" />
+
+According to US authorities the intruders belonged to a group known as Volt Typhoon, and such cases were found all over the country. What the reports describe is remarkably plain. There is little malware in them. There are ordinary accounts and ordinary Windows commands, used by the wrong people.
+
+## Using what is already there
+
+Every Windows computer comes with many small programs for administration. They show the settings of the network, start a program on another computer or make a copy of a disk. An intruder with the right login can use them just as an administrator can. Defenders call this living off the land. The phrase was coined by two security researchers in a talk at the conference DerbyCon.<Cite id="lolbas" />
+
+The advantages for an attacker are easy to see. Nothing has to be brought along, so nothing can be recognised by a scanner. The tools are signed by Microsoft and allowed nearly everywhere. The US agency CISA and its partners wrote in 2023 that this lets the actor blend in with normal activity and avoid products that warn about foreign programs. It also limits what ends up in the logs with standard settings.<Cite id="aa23" />
+
+A public list called LOLBAS collects programs of Windows that can be misused in this way. Defenders use it to know what to watch.<Cite id="lolbas" /> ATT&amp;CK has a number for one common form, T1218. There a signed system program is made to start something else.<Cite id="t1218" />
+
+<RefTable caption="Three built-in tools that public advisories name often">
+
+| Tool | What administrators do with it | What a defender should ask |
+| --- | --- | --- |
+| `wmic` | Ask a computer about its state, also from a distance | Does this account manage that computer? |
+| `vssadmin` | Manage copies of a disk that backups use | Is this the backup, at its usual time? |
+| `ntdsutil` | Maintain the database with all logins of the network | Did anybody plan maintenance today? |
+
+</RefTable>
+
+## Volt Typhoon
+
+Microsoft published the first detailed report in May 2023. The group had been active since the middle of 2021 and had reached organisations in Guam and elsewhere in the United States. In most cases it signed in with valid accounts. Microsoft described it as a state-sponsored actor based in China. It assessed with "moderate confidence" that the aim was to be able to disrupt communications between the United States and Asia in a future crisis.<Cite id="ms" />
+
+In February 2024 CISA, the NSA and the FBI went further. They wrote with "high confidence" that the group was placing itself in networks in order to disrupt them later. It had been found in communications, energy, transport and water systems. In some it had had access for at least five years.<Cite id="aa24" />
+
+This is unusual. Spies normally look for information. Here the agencies saw access to places that hold little worth reading, but that control water and power. At Littleton the intruders were interested in data about the operation of the grid.<Cite id="secweek" /> No sensitive customer data was taken.<Cite id="record" />
+
+China rejects all this. Its foreign ministry said in October 2024 that Volt Typhoon was an international ransomware group, and that the United States had made up the story.<Cite id="mfa" /> The ministry referred to reports by Chinese agencies, which quoted Western security companies. One of those companies, Trellix, called the use of its work false.<Cite id="trellix" />
+
+## One case in slow motion
+
+The advisory of 2024 describes the typical course. The first step is a flaw in a device at the edge of the network, such as a firewall. Then the intruders look for the login of an administrator. With it they move to a <Note term="domain controller">The server that holds the accounts of a Windows network and checks every login. Whoever controls it controls the network.</Note>.<Cite id="aa24" />
+
+There they are after one file, <Note term="NTDS.dit">The database of a domain controller. It contains the names of all accounts and a scrambled form of each password.</Note>. It cannot simply be copied while the server is running. But Windows has tools for backing it up, and those are the tools the group used.<Cite id="aa24" /> ATT&amp;CK lists this theft as T1003.003 and names Volt Typhoon there.<Cite id="t1003" /> After that the passwords can be worked on somewhere else, in peace. Everything that follows is a normal login, T1078.<Cite id="t1078" />
+
+In one water company the agencies could follow the group for nine months. In another network it had copied the database from three domain controllers within four years.<Cite id="aa24" /> Between such visits there was often silence. Someone who has working passwords does not need to be there every day.
+
+The connections did not give the group away either. They came through home and office routers that had been taken over. In December 2023 the FBI removed the harmful program from hundreds of such routers in the United States, with the permission of a court.<Cite id="kv" /> A login from a router in the same region looks like someone working from home.
+
+## The same command, twice
+
+This is the core of the difficulty. A scanner decides about a thing: this file is harmful, that one is not. Here the thing is the same in both cases. The backup program calls `vssadmin` every night. An intruder calls it once. The command does not tell you which one you are looking at.
+
+Only the surroundings can. Who does it, on which machine, at what time, and has this account ever done it before? To answer that you need a <Note term="baseline">A record of what is normal in one particular network: which account uses which tool, on which machines and when.</Note>. The figure shows what each of these questions adds, and what it costs.
+
+<Stage figure="lotl-baseline" title="One account, two people" lead="A made-up log of one day. Someone has asha's password and uses it for three steps in the middle of the morning. Choose the questions, and look at what is found, what is missed and how many warnings are false.">
+The made-up log has 12 events, and 3 of them are the intruder's. Warning about every use of a built-in tool gives 12 warnings, 9 of them false. Asking whether the tool is new for the account leaves 3 warnings, 1 of them false. Asking also whether the machine holds all logins leaves 2, both real, but the first step of the intruder is missed.
+</Stage>
+
+Try the usual hours alone. They find nothing, because the intruder works in the middle of the day, while two honest people work late. The advisory says that the group may avoid using stolen accounts outside normal working hours for this reason.<Cite id="aa24" />
+
+Also notice what each question takes away. Every condition lowers the number of false warnings, and each one can hide a real step. The data here is tidy. In a real network a baseline is built from millions of events, people change jobs, and new tools arrive every month.
+
+## A rule that starts a search
+
+A good answer is to use the strict rule as an alarm and not as the whole search. If something matches, a person looks at everything the same account did around that time.
+
+<CodeBlock caption="Warn on the strict rule, then show the surroundings, in Python">
+
+```python
+usual = {"asha": {"powershell", "wmic", "netsh"}, "backup": {"vssadmin"}}
+important = {"dc-1"}
+
+log = [  # made up: (minutes since midnight, account, tool, machine)
+    (120,  "backup", "vssadmin",   "dc-1"),
+    (530,  "asha",   "powershell", "file-1"),
+    (640,  "asha",   "wmic",       "dc-1"),
+    (644,  "asha",   "vssadmin",   "dc-1"),
+    (651,  "asha",   "ntdsutil",   "dc-1"),
+    (690,  "asha",   "netsh",      "pc-22"),
+]
+
+def clock(m):
+    return f"{m // 60:02}:{m % 60:02}"
+
+alarms = [e for e in log if e[2] not in usual[e[1]] and e[3] in important]
+for account, machine in sorted({(e[1], e[3]) for e in alarms}):
+    first = min(e[0] for e in alarms if (e[1], e[3]) == (account, machine))
+    print(f"{account} on {machine}, first alarm at {clock(first)}. Around it:")
+    for time, who, tool, where in log:
+        if (who, where) == (account, machine) and abs(time - first) <= 60:
+            print("  ", clock(time), tool)
+```
+
+</CodeBlock>
+
+The rule itself matches the events at 10:44 and 10:51. The search around them also brings up `wmic` at 10:40, which looked normal on its own. Then the simplest test follows, and it is not a technical one. Someone calls Asha and asks.
+
+## How it differs from fileless malware
+
+The two words overlap, but they answer different questions. <Ch id="fileless">Fileless malware</Ch> is about where harmful code is stored: in memory or in a setting, and not as a file of its own. Living off the land is about whose tools are used. In the cases above there may be no harmful code on the computer at all.
+
+That is why the defences differ. Against fileless malware it helps to look into memory and into scripts. Against someone who types ordinary commands with a real password, it helps to know your own network.
+
+## What helps
+
+In 2024 the agencies published a common guide. It says openly that there is no foolproof solution, and that many organisations have no baseline at all.<Cite id="lotl" /> Its advice can be put in an order that a small company can follow too.
+
+1. **Record more.** Standard settings leave out too much. Switch on the recording of commands, and keep it for a long time.
+2. **Send the records away.** Volt Typhoon deleted log entries selectively.<Cite id="aa24" /> Copies on another machine, which nobody can change, survive that.
+3. **Write down what is normal.** Which accounts are for administration, which tools do they use, and from which computers?<Cite id="lotl" />
+4. **Make normal narrower.** If administrators work only from certain machines, any other use stands out. Block tools that nobody needs.
+5. **Close the first door.** Update devices at the edge of the network, replace those that no longer get updates, and ask for a second proof at every login from outside.
+
+The fourth point is easy to overlook. You do not only have to get better at finding what is strange. You can also arrange the network so that less looks ordinary. In a company where anyone may use any tool anywhere, the intruder has the easiest time.
+
+Take this along from Littleton: the utility did not notice by itself, and a careful intruder will not set off an alarm that was never installed. The question to ask on a quiet day is who would notice if one of your administrators were two people.
