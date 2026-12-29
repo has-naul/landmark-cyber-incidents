@@ -1,0 +1,53 @@
+name: 'Log4Shell'
+date: '2021-12-09'
+dateLabel: 'Made public on 9 December 2021'
+kinds: [software-flaw]
+target: 'Programs that use Log4j, a free Java component for keeping logs'
+what: >-
+  Log4Shell is a flaw, and many different attackers used it. Log4j writes down what a program
+  does. If a logged message contained a certain kind of text, Log4j treated it as an
+  instruction. It could then fetch code from an attacker's server and run it. The flaw got the
+  highest possible score, 10 out of 10. [apache]
+showed: >-
+  Many organisations did not know where they were using Log4j, because it sat inside other
+  products. A US review board called it an "endemic" flaw that would remain in systems for a
+  decade or longer. [csrb]
+impact: >-
+  The board had learned of no significant attack on critical infrastructure by July 2022, and
+  less use of the flaw than many experts expected. Repairing it was the larger cost. One US
+  government department reported 33,000 hours of work. [csrb]
+attribution: >-
+  Nobody planted it. An engineer at Alibaba in China reported it in November 2021, and the board
+  found no evidence that hostile states had used it before it became public. [csrb] Afterwards
+  Microsoft saw groups from China, Iran, North Korea and Turkey using it, and criminals too.
+  [ms] US agencies say that Iranian government-sponsored hackers entered a federal network with
+  it. [cisa]
+chapters: [software-flaws, weakness-exploit-payload-patch, supply-chain]
+sources:
+  - id: apache
+    title: 'Security, Apache Logging Services'
+    publisher: 'Apache Software Foundation'
+    url: https://logging.apache.org/security.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: csrb
+    title: 'Review of the December 2021 Log4j Event'
+    publisher: 'US Cyber Safety Review Board'
+    date: '2022-07-11'
+    url: https://www.cisa.gov/sites/default/files/publications/CSRB-Report-on-Log4-July-11-2022_508.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ms
+    title: 'Guidance for preventing, detecting, and hunting for exploitation of the Log4j 2 vulnerability'
+    publisher: 'Microsoft'
+    date: '2021-12-11'
+    url: https://www.microsoft.com/security/blog/2021/12/11/guidance-for-preventing-detecting-and-hunting-for-cve-2021-44228-log4j-2-exploitation
+    accessed: '2026-12-29'
+    kind: research
+  - id: cisa
+    title: 'Iranian Government-Sponsored APT Actors Compromise Federal Network, Deploy Crypto Miner, Credential Harvester'
+    publisher: 'US Cybersecurity and Infrastructure Security Agency'
+    date: '2022-11'
+    url: https://www.cisa.gov/uscert/ncas/alerts/aa22-320a
+    accessed: '2026-12-29'
+    kind: primary

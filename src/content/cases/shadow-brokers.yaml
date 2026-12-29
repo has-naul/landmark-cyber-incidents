@@ -1,0 +1,53 @@
+name: 'Shadow Brokers leak'
+date: '2016-08'
+dateLabel: 'August 2016'
+kinds: [data-theft, espionage]
+target: 'Hacking tools believed to belong to the US National Security Agency'
+what: >-
+  This was a leak of attack tools, and only its consequences were attacks on the public. In
+  August 2016 an unknown group offered stolen code in an online auction and published samples.
+  The code was said to come from the Equation Group, which is widely believed to be the NSA.
+  [mit] The group later gave many of the tools away. [techcrunch] A release in April 2017
+  contained EternalBlue, which breaks into Windows computers through file sharing. [mandiant]
+showed: >-
+  It is the standard example in the argument over whether governments should keep flaws secret.
+  Once such a tool escapes, anyone can use it. Microsoft had repaired the main Windows flaws a
+  month before the April release. [ars] Many computers did not have the repair.
+impact: >-
+  No reliable total exists. The clearest measure is what others did with the tools. The WannaCry
+  ransomware used EternalBlue to spread within a month of its release. [mandiant]
+attribution: >-
+  The group has not been identified. Nobody has been charged with the leak, TechCrunch reported
+  in 2026. It wrote that the most widely credited theory points to a Russian spy agency, while
+  former NSA staff suspected an insider. Harold Martin, an NSA contractor, was arrested for
+  taking secret files but never charged with this leak. [techcrunch]
+chapters: [weakness-exploit-payload-patch, zero-days, worm]
+sources:
+  - id: mit
+    title: 'Hackers Claim to Be Selling Secret U.S. Spy Software'
+    publisher: 'MIT Technology Review'
+    date: '2016-08-16'
+    url: https://www.technologyreview.com/2016/08/16/70408/hackers-claim-to-be-selling-secret-us-spy-software
+    accessed: '2026-12-29'
+    kind: news
+  - id: techcrunch
+    title: 'Ghost hackers: the cybersecurity mystery that nobody has solved'
+    publisher: 'TechCrunch'
+    date: '2026-05-26'
+    url: https://techcrunch.com/2026/05/26/ghost-hackers-the-cybersecurity-mystery-that-nobody-has-solved
+    accessed: '2026-12-29'
+    kind: news
+  - id: mandiant
+    title: 'WannaCry Malware Profile'
+    publisher: 'Mandiant'
+    date: '2017-05-23'
+    url: https://cloud.google.com/blog/topics/threat-intelligence/wannacry-malware-profile
+    accessed: '2026-12-29'
+    kind: research
+  - id: ars
+    title: 'Mysterious Microsoft patch killed 0-days released by NSA-leaking Shadow Brokers'
+    publisher: 'Ars Technica'
+    date: '2017-04-15'
+    url: https://arstechnica.com/information-technology/2017/04/purported-shadow-brokers-0days-were-in-fact-killed-by-mysterious-patch
+    accessed: '2026-12-29'
+    kind: news

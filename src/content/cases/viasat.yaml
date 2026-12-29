@@ -1,0 +1,54 @@
+name: 'Viasat KA-SAT attack'
+date: '2022-02-24'
+dateLabel: '24 February 2022'
+kinds: [sabotage]
+target: 'Users of the KA-SAT satellite internet network, above all in Ukraine'
+what: >-
+  The attackers entered the network of the satellite operator Viasat through a badly configured
+  remote-access device. They moved to the part that manages customers' modems and sent real
+  management commands to many of them at once. These overwrote the modems' memory, so that they
+  could not connect. [viasat] Researchers found the wiper that did this and named it AcidRain.
+  [sentinel]
+showed: >-
+  It began about an hour before Russia's full invasion of Ukraine. [ncsc] It is a clear example
+  of a cyber attack timed with a military one. It also showed that such an attack does not stop
+  at a border.
+impact: >-
+  Viasat counts several thousand customers in Ukraine and tens of thousands elsewhere in Europe.
+  It shipped nearly 30,000 replacement modems. [viasat] In Germany 5,800 wind turbines kept
+  turning but lost their remote control. [sentinel]
+attribution: >-
+  In May 2022 the US, the UK and the EU blamed Russia. [aj] Britain's cyber security centre
+  assessed that Russia was "almost certainly" responsible. [ncsc] SentinelOne saw similarities
+  with older malware tied to Russia, with medium confidence. [sentinel] Russia routinely denies
+  that it carries out offensive cyber operations. [aj]
+chapters: [wiper, who-attacks-and-why, lateral-movement]
+sources:
+  - id: viasat
+    title: 'KA-SAT Network cyber attack overview'
+    publisher: 'Viasat'
+    date: '2022-03-30'
+    url: https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview
+    accessed: '2026-12-29'
+    kind: primary
+  - id: sentinel
+    title: 'AcidRain: A Modem Wiper Rains Down on Europe'
+    publisher: 'SentinelOne'
+    date: '2022-03-31'
+    url: https://www.sentinelone.com/labs/acidrain-a-modem-wiper-rains-down-on-europe
+    accessed: '2026-12-29'
+    kind: research
+  - id: ncsc
+    title: 'Russia behind cyber attack with Europe-wide impact an hour before Ukraine invasion'
+    publisher: 'UK National Cyber Security Centre'
+    date: '2022-05-10'
+    url: https://www.ncsc.gov.uk/news/russia-behind-cyber-attack-with-europe-wide-impact-hour-before-ukraine-invasion
+    accessed: '2026-12-29'
+    kind: primary
+  - id: aj
+    title: 'Russia downed satellite internet in Ukraine: Western officials'
+    publisher: 'Al Jazeera'
+    date: '2022-05-10'
+    url: https://www.aljazeera.com/news/2022/5/10/russia-behind-cyberattack-against-internet-network-in-ukraine
+    accessed: '2026-12-29'
+    kind: news

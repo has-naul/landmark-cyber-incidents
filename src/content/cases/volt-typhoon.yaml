@@ -1,0 +1,60 @@
+name: 'Volt Typhoon'
+date: '2023-05-24'
+dateLabel: 'Made public on 24 May 2023'
+kinds: [espionage]
+target: 'Communications, energy, transport and water companies in the US and Guam'
+what: >-
+  Volt Typhoon is the name that Microsoft gave to a group of intruders. They entered through
+  devices at the edge of a network and took real logins. After that they worked almost only with
+  tools already present on the machines, so there was little malware to find. They sent their
+  traffic through hijacked home and small-office routers, which made it look ordinary. [ms]
+showed: >-
+  US agencies say that the choice of targets does not fit ordinary spying. They assess with high
+  confidence that the group prepares to disrupt services in a crisis. [cisa] Defenders had to
+  learn to look for strange behaviour, since there were few strange files.
+impact: >-
+  No blackout or other damage is described in these reports. The US agencies found access that
+  had lasted at least five years in some networks. [cisa] In December 2023 a court-approved
+  operation removed malware from hundreds of US routers that the group had used. [doj]
+attribution: >-
+  Microsoft and US agencies say that China's state is behind it. [ms] [cisa] China's foreign
+  ministry says that Volt Typhoon is really "an international ransomware group" and accuses the
+  US of disinformation. [mfa] In 2025 the Wall Street Journal reported an indirect admission by
+  Chinese officials at a private meeting. [sw]
+chapters: [living-off-the-land, credential-theft, who-attacks-and-why]
+sources:
+  - id: ms
+    title: 'Volt Typhoon targets US critical infrastructure with living-off-the-land techniques'
+    publisher: 'Microsoft'
+    date: '2023-05-24'
+    url: https://www.microsoft.com/en-us/security/blog/2023/05/24/volt-typhoon-targets-us-critical-infrastructure
+    accessed: '2026-12-29'
+    kind: research
+  - id: cisa
+    title: 'PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure'
+    publisher: 'US Cybersecurity and Infrastructure Security Agency'
+    date: '2024-02-07'
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: "U.S. Government Disrupts Botnet People's Republic of China Used to Conceal Hacking of Critical Infrastructure"
+    publisher: 'US Department of Justice'
+    date: '2024-01-31'
+    url: https://www.justice.gov/opa/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical?mod=article_inline
+    accessed: '2026-12-29'
+    kind: primary
+  - id: mfa
+    title: "Spokesperson's Remarks on Report Revealing Truths of US Hyping up of 'Volt Typhoon'"
+    publisher: 'Ministry of Foreign Affairs of China'
+    date: '2024-10-15'
+    url: https://www.mfa.gov.cn/eng/wjb/zzjg_663340/jks_665232/jkxw_665234/202410/t20241015_11507722.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: sw
+    title: 'China Admitted to Volt Typhoon Cyberattacks on US Critical Infrastructure: Report'
+    publisher: 'SecurityWeek'
+    date: '2025-04-11'
+    url: https://www.securityweek.com/china-admitted-to-us-that-it-conducted-volt-typhoon-attacks-report/
+    accessed: '2026-12-29'
+    kind: news

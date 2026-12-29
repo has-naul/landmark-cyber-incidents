@@ -1,0 +1,55 @@
+name: 'Mirai and the attack on Dyn'
+date: '2016-10-21'
+dateLabel: '21 October 2016'
+kinds: [ddos]
+target: 'Dyn, a US company that looked up internet addresses for large websites'
+what: >-
+  Mirai searched the internet for cameras, video recorders and home routers, and tried a list of
+  62 factory-set names and passwords. Devices that let it in joined a botnet. [usenix] On 21
+  October a botnet of this kind flooded Dyn, whose servers translate website names into
+  addresses. Sites that relied on Dyn could no longer be found, although their own machines
+  still ran. [doj]
+showed: >-
+  It showed that cheap household devices with default passwords can together disturb the
+  internet, and that many large sites shared one supplier. The author had published the source
+  code three weeks earlier, and competing versions followed. [usenix]
+impact: >-
+  Twitter, Amazon, PayPal, Netflix and others were unreachable or unreliable for several hours.
+  Sony put its loss at about $2.7 million in revenue. [doj] Dyn estimated 100,000 attacking
+  devices. [cw] Researchers counted 107,500 addresses in Dyn's data, and a peak of 600,000
+  infections across all Mirai botnets. [usenix]
+attribution: >-
+  One person, a minor at the time, pleaded guilty in 2020. Court papers say that the group's
+  real aim was Sony's PlayStation Network. [doj] The three men who created Mirai pleaded guilty
+  in 2017 to other crimes. The authorities said that they did not carry out the attack on Dyn.
+  [reuters]
+chapters: [botnet, ddos, password-attacks]
+sources:
+  - id: usenix
+    title: 'Understanding the Mirai Botnet'
+    publisher: 'USENIX Security Symposium'
+    date: '2017-08'
+    url: https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-antonakakis.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: doj
+    title: 'Individual Pleads Guilty to Participating in Internet-of-Things Cyberattack in 2016'
+    publisher: 'US Department of Justice'
+    date: '2020-12-09'
+    url: https://www.justice.gov/archives/opa/pr/individual-pleads-guilty-participating-internet-things-cyberattack-2016
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cw
+    title: 'DDoS attack on Dyn came from 100,000 infected devices'
+    publisher: 'Computerworld'
+    date: '2016-10-26'
+    url: https://www.computerworld.com/article/1669928/ddos-attack-on-dyn-came-from-100000-infected-devices.html
+    accessed: '2026-12-29'
+    kind: news
+  - id: reuters
+    title: 'Three U.S. men plead guilty to crimes tied to 2016 botnet attacks'
+    publisher: 'Reuters'
+    date: '2017-12-13'
+    url: https://www.reuters.com/article/us-usa-cyber/three-men-to-plead-guilty-to-crimes-tied-to-2016-botnet-attacks-idUSKBN1E71ZB
+    accessed: '2026-12-29'
+    kind: news

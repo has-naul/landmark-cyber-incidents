@@ -1,0 +1,75 @@
+name: 'WannaCry'
+date: '2017-05-12'
+dateLabel: '12 May 2017'
+kinds: [worm, ransomware]
+target: 'Windows computers everywhere, among them hospitals in England'
+what: >-
+  WannaCry was ransomware that spread as a worm. It entered Windows computers through a flaw in
+  file sharing, using the leaked tool EternalBlue, and needed no click. It locked files and
+  demanded $300 or $600 in bitcoin. Before starting, it tried to reach a certain web address and
+  stopped if that worked. [mandiant] A researcher activated this "kill switch" and halted the
+  spread. [nao]
+showed: >-
+  It showed how much harm comes from repairs that are not installed. Microsoft had published one
+  two months earlier. [ms] It also showed that a hospital service can be hit without being the
+  target.
+impact: >-
+  The US Treasury counts about 300,000 computers in at least 150 countries, and a cost to the
+  NHS of more than $112 million. [treasury] In England at least 81 of 236 hospital trusts were
+  affected. NHS England found 6,912 cancelled appointments and estimated more than 19,000 in
+  all. No NHS body paid. [nao]
+attribution: >-
+  The US, UK and others blamed North Korea in December 2017. [treasury] Britain's cyber security
+  centre called it "highly likely" that the Lazarus Group was behind it. [fco] The US charged
+  Park Jin Hyok in 2018. [doj] North Korea says it had nothing to do with the attack. [sw]
+chapters: [worm, ransomware, weakness-exploit-payload-patch, software-flaws]
+sources:
+  - id: mandiant
+    title: 'WannaCry Malware Profile'
+    publisher: 'Mandiant'
+    date: '2017-05-23'
+    url: https://cloud.google.com/blog/topics/threat-intelligence/wannacry-malware-profile
+    accessed: '2026-12-29'
+    kind: research
+  - id: nao
+    title: 'Investigation: WannaCry cyber attack and the NHS'
+    publisher: 'UK National Audit Office'
+    date: '2017-10-27'
+    url: https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ms
+    title: 'Security Bulletin MS17-010'
+    publisher: 'Microsoft'
+    date: '2017-03-14'
+    url: https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010
+    accessed: '2026-12-29'
+    kind: primary
+  - id: treasury
+    title: 'Treasury Sanctions North Korean State-Sponsored Malicious Cyber Groups'
+    publisher: 'US Department of the Treasury'
+    date: '2019-09-13'
+    url: https://home.treasury.gov/news/press-releases/sm774
+    accessed: '2026-12-29'
+    kind: primary
+  - id: fco
+    title: 'Foreign Office Minister condemns North Korean actor for WannaCry attacks'
+    publisher: 'UK Foreign Office'
+    date: '2017-12-19'
+    url: https://www.gov.uk/government/news/foreign-office-minister-condemns-north-korean-actor-for-wannacry-attacks
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: 'North Korean Regime-Backed Programmer Charged With Conspiracy to Conduct Multiple Cyber Attacks and Intrusions'
+    publisher: 'US Department of Justice'
+    date: '2018-09-06'
+    url: https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and
+    accessed: '2026-12-29'
+    kind: primary
+  - id: sw
+    title: 'North Korea Denies Role in WannaCry Ransomware Attack'
+    publisher: 'SecurityWeek'
+    date: '2017-12-21'
+    url: https://www.securityweek.com/north-korea-denies-role-wannacry-ransomware-attack
+    accessed: '2026-12-29'
+    kind: news
