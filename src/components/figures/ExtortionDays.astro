@@ -1,0 +1,44 @@
+---
+import Stage from '../Stage.astro';
+const DAYS = 11;
+const bars = [
+  ['Change Healthcare: intruders inside, not noticed', 0, 9, '12 to 21 February 2024'],
+  ['Change Healthcare: data being copied', 5, 9, '17 to 20 February'],
+  ['MOVEit: flaw in use, no repair available', 0, 4, '27 to 31 May 2023'],
+  ['MOVEit: thefts under way, no word from the group', 0, 10, '27 May to 6 June'],
+] as const;
+const marks = [
+  [0, 'Day 0', 'first'],
+  [5, 'Day 5', ''],
+  [10, 'Day 10', 'end'],
+] as const;
+---
+
+<Stage
+  title="Two thefts, day by day"
+  lead="Day 0 is the first day of each intrusion as far as it is known. All bars use the same scale."
+>
+  <div class="gantt">
+    {bars.map(([name, a, b, dates]) => (
+      <div>
+        <p>
+          {name} <b>{dates}</b>
+        </p>
+        <div class="track">
+          <span style={`left:${(a / DAYS) * 100}%;width:${((b - a) / DAYS) * 100}%`} />
+        </div>
+      </div>
+    ))}
+    <div class="months">
+      {marks.map(([day, label, edge]) => (
+        <i style={`left:${(day / DAYS) * 100}%`} class={edge}>
+          {label}
+        </i>
+      ))}
+    </div>
+  </div>
+  <p class="small">
+    At Change Healthcare the ransomware on 21 February was the first thing that the company noticed.
+    The MOVEit campaign relied on theft alone.
+  </p>
+</Stage>
