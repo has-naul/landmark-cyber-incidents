@@ -67,10 +67,10 @@
 }
 @media (max-width: 480px) {
   .lotl-baseline table {
-    font-size: 14px;
+    font-size: 13px;
   }
   .lotl-baseline th,
   .lotl-baseline td {
-    padding: 6px 4px;
+    padding: 6px 2px;
   }
 }

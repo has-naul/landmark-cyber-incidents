@@ -129,7 +129,7 @@ The tool for remote access shows how thin the line can be. Support staff use pro
 
 Emotet was first discovered in 2014 as a banking trojan.<Cite id="europol" /> Its operators later found a better business. A program that sits on many computers and can install others is worth money to other criminals. By 2018 the US security agency CISA described Emotet as mainly a downloader or <Note term="dropper">A trojan whose job is to put another harmful program on the computer. If it fetches that program from the internet, it is also called a downloader or loader.</Note> of other banking trojans.<Cite id="cisa18" /> Europol says that it was offered for hire, and that access to the infected machines was sold to other groups. TrickBot and the <Ch id="ransomware">ransomware</Ch> Ryuk were among those that benefited.<Cite id="europol" />
 
-The wrapping was a Word document. Early versions came as invoices or shipping notices.<Cite id="europol" /> Later Emotet did something cleverer. It copied mails from the computers it had infected and wrote replies to them. In one case that researchers at Talos showed, two assistants of a mayor were discussing an event. One of them was infected, and Emotet answered the other in her name, with the real conversation quoted below and a document attached.<Cite id="talos" /> The usual advice, to distrust strangers, does not help here.
+The wrapping was a Word document. Some mails posed as invoices, shipping notices or information about COVID-19.<Cite id="europol" /> But Emotet also did something cleverer. It copied mails from the computers it had infected and wrote replies to them. In one case that researchers at Talos showed, two assistants of a mayor were discussing an event. One of them was infected, and Emotet answered the other in her name, with the real conversation quoted below and a document attached.<Cite id="talos" /> The usual advice, to distrust strangers, does not help here.
 
 <Film film="trojan-emotet-chain" title="In through the document, out through the update" lead="How Emotet arrived, what it brought along, and how the police used its own update to end it." />
 
@@ -178,6 +178,6 @@ The first defence is to take away the moment of decision. If macros in files fro
 
 The second is to expect that someone will open the file. Then it matters whether the computer can reach every other one, whether the same administrator password works everywhere, and whether somebody looks at the alarm. For yourself, the useful habit is small. Get programs from the maker or the official store. If a mail asks you to switch something on before you can read it, ask the sender by another way.
 
-## What to take with you
+## Look at the wrapping
 
 "Trojan" tells you how something got in: a person let it in, believing it was something else. So ask what the wrapping was and why it was believable. Then ask what came through the door afterwards, because the first program is often only the beginning. For Emotet the wrapping was a reply from a colleague, and what followed was decided by whoever paid.

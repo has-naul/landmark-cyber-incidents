@@ -20,7 +20,7 @@ attribution: >-
   In February 2020 the US charged four members of China's People's Liberation Army with the
   theft. They are presumed innocent unless convicted. [doj] China's foreign ministry denied it
   and said that Chinese institutions "never engage in cybertheft of trade secrets". [cns]
-chapters: [software-flaws, weakness-exploit-payload-patch, sql-injection, lateral-movement]
+chapters: [how-an-attack-unfolds, software-flaws, weakness-exploit-payload-patch, lateral-movement]
 sources:
   - id: gao
     title: 'Data Protection: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach'

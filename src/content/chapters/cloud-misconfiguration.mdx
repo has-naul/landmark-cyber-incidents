@@ -137,7 +137,7 @@ Capital One, a large US bank, had moved many of its systems to AWS. On 17 July 2
 
 The bank's own report was later shown in court. It describes a first probe on 12 March 2019. On 22 and 23 March the attacker listed the names of 746 storage areas and copied 816.6 gigabytes from 229 of them.<Cite id="report" /> The company said that about 100 million people in the United States and 6 million in Canada were affected. Most of the data came from applications for credit cards. It included about 140,000 US social security numbers and 80,000 bank account numbers.<Cite id="capone" />
 
-The attacker was Paige Thompson, a former software engineer. According to the indictment she had written programs that searched the cloud for firewalls with a certain wrong setting.<Cite id="super" /> She had not selected the bank. Her tool found an opening, and the bank was behind it. The jury heard that more than 30 organisations were affected.<Cite id="convict" /> In 2022 it convicted her of wire fraud and computer crimes. After an appeal, a court confirmed in 2025 a sentence of time served and five years of supervision, and ordered her to pay $40.7 million.<Cite id="cyberscoop" />
+The attacker was Paige Thompson, a former software engineer. According to the indictment she had written programs that searched the cloud for firewalls with a certain wrong setting.<Cite id="super" /> She had not selected the bank. Her tool found an opening, and the bank was behind it. The jury heard that more than 30 organisations were affected.<Cite id="convict" /> In 2022 it convicted her of wire fraud and computer crimes. She was sentenced to time served and five years of supervision. Prosecutors appealed, and a higher court threw the sentence out. In 2025 the trial judge imposed it again, with three years of home confinement, and kept the order to pay $40.7 million.<Cite id="cyberscoop" />
 
 ## Three settings in a row
 
@@ -213,6 +213,6 @@ The check cannot know what was intended. A public website is supposed to be open
 
 Such a check belongs in two places. One is before a change goes live, since most cloud systems are described in files that can be tested. The other is a daily search of what really exists, because someone will change a setting by hand. Logs should also show unusual reading. A firewall that suddenly opens hundreds of storage areas is easy to notice if somebody asks. ATT&amp;CK lists that last step as Data from Cloud Storage, T1530.<Cite id="t1530" />
 
-## What to take with you
+## The role decides the damage
 
 When you read about a leak from a cloud, look for three things: what was reachable from outside, which identity stood behind it, and what that identity was allowed to do. The third usually decides the size of the damage. A wrong setting on one server is an incident for one server, as long as its role is small. And ask how long it went on. A setting does not fail loudly, so somebody has to go and look.

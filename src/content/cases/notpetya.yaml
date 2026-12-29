@@ -13,15 +13,15 @@ showed: >-
   also showed how much damage one trusted update can do. The White House called it the most
   destructive and costly cyber attack in history. [wh]
 impact: >-
-  Maersk expected to lose $200 million to $300 million. [cweekly] Its chairman said that 45,000
-  PCs and 4,000 servers had to be set up again. [sw] US prosecutors count nearly $1 billion for
+  Maersk expected to lose $200 million to $300 million. [cweekly] A former technology chief later put the cost at $350 million. [inl] Its chairman said that 45,000
+  PCs and 4,000 servers had to be set up again. [sw] A later study says 49,000 computers and 3,500 servers. [inl] US prosecutors count nearly $1 billion for
   three victims alone. [doj] An often quoted estimate of the total is $10 billion. [inl]
 attribution: >-
   The US said in 2018 that the Russian military did it. [wh] In October 2020 a US grand jury
   charged six officers of its intelligence service, the GRU, who are presumed innocent unless
   convicted. [doj] The Kremlin called the charges "rampant Russophobia" and said that Russia had
   never carried out hacker attacks. [peskov]
-chapters: [wiper, supply-chain, worm, lateral-movement]
+chapters: [wiper, supply-chain, worm, lateral-movement, weakness-exploit-payload-patch]
 sources:
   - id: cisa
     title: 'Petya Ransomware'

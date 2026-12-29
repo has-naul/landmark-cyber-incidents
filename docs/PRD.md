@@ -87,12 +87,12 @@ Full case studies, accounts, comments, search over the full text, translations, 
 
 ## 4. How it is checked
 
-| Requirements                                                     | Checked by                                          |
-| ---------------------------------------------------------------- | --------------------------------------------------- |
-| C1, C2 (length), C3 (presence), C5 to C7, T3, T5, A1, A2, L1, L2 | `tests/content/`                                    |
-| S2, A3, A4, P1 to P6, P8                                         | `tests/e2e/`                                        |
-| C2 (tone), C4, C8, T1, T2, T4, S1, P7                            | A reader with fresh eyes, against the opened source |
-| E1 to E4                                                         | Continuous integration and review                   |
+| Requirements                                                                         | Checked by                                          |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| C1, C2 (length), C3 (presence), C5 to C7, T3, T5 (number of sources), A1, A2, L1, L2 | `tests/content/`                                    |
+| S2, A3, A4, P1 to P6, P8                                                             | `tests/e2e/`                                        |
+| C2 (tone), C4, C8, T1, T2, T4, T5 (independence), S1, P7                             | A reader with fresh eyes, against the opened source |
+| E1 to E4                                                                             | Continuous integration and review                   |
 
 The work has separate roles. One role owns this document and writes the tests. Builders write pages and may not change the tests. Testers, who have not seen the building, check the result against this document and the sources. Then the first role checks the whole.
 

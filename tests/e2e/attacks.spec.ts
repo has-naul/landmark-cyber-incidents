@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(({ page }) => page.goto('attacks/', { waitUntil: 'networkidle' }));
@@ -36,4 +37,11 @@ test('A4: an incident has its own address, and its chapter links back', async ({
   await expect(page.locator('#wannacry')).toBeInViewport();
   await page.goto('learn/worm/');
   await expect(page.locator('main a[href$="/attacks/#wannacry"]').first()).toBeAttached();
+});
+test('P3: open entries have no accessibility violations', async ({ page }) => {
+  await page.getByRole('button', { name: 'Open all entries' }).click();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.filter((v) => v.tags.some((t) => /^wcag2/.test(t))).map((v) => v.id)).toEqual(
+    [],
+  );
 });

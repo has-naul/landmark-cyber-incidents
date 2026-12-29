@@ -45,7 +45,7 @@ export const ERAS: { id: string; from: number; years: string; title: string; int
     years: '2007 to 2012',
     title: 'Countries and industries as targets',
     intro:
-      'In these years the list moves from random victims to chosen ones: the websites of a country, technology companies, an oil producer, and machines in a uranium enrichment plant. Several of these attacks were blamed on governments. Who says so, and how sure they were, differs from case to case. Conficker is the exception, a worm in the older manner.',
+      'In these years the list moves from random victims to chosen ones: the websites of a country, Google and other large companies, a uranium enrichment plant, an issuer of security certificates and an oil producer. Several of these attacks were blamed on governments. Who says so, and how sure they were, differs from case to case. Conficker is the exception, a worm in the older manner.',
   },
   {
     id: 'records',
@@ -61,7 +61,7 @@ export const ERAS: { id: string; from: number; years: string; title: string; int
     years: '2016 and 2017',
     title: 'Leaked tools and wide damage',
     intro:
-      'Nine entries fall into two years. Attack tools that had been kept secret were published, and the flaw behind one of them was soon used by both WannaCry and NotPetya. Other entries concern the payments of a central bank, a political party, phones, household devices and the safety system of an industrial plant.',
+      'Nine entries fall into two years. Attack tools that had been kept secret were published, and the flaw behind one of them was soon used by both WannaCry and NotPetya. Other entries concern the payments of a central bank, a political party, phones, household devices, the credit records of about 147 million people and the safety system of an industrial plant.',
   },
   {
     id: 'suppliers',
@@ -69,7 +69,7 @@ export const ERAS: { id: string; from: number; years: string; title: string; int
     years: '2020 to 2024',
     title: 'Shared software and essential services',
     intro:
-      'Four of these eight entries concern software that many organisations had in common, so that one weak point opened a way to all of them. The others touch services that people rely on every day, such as fuel, satellite internet and payments in health care. The last entry was found before the altered software had spread widely.',
+      'Four of these eight entries concern software that many organisations had in common, so that one weak point could open a way to many of them at once. The others touch services that people rely on every day, such as fuel, satellite internet and payments in health care. The last entry was found before the altered software had spread widely.',
   },
 ];
 export const eraOf = (c: Case) => ERAS.findLast((e) => Number(c.data.date.slice(0, 4)) >= e.from)!;

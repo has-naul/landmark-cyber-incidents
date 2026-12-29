@@ -11,8 +11,7 @@ what: >-
 showed: >-
   Rival companies, researchers and domain registries joined forces to block those addresses
   before the author could use them. The author answered with a version that chose from 50,000
-  addresses a day. The group kept him from using the worm for major harm, but it could not clean
-  the infected machines. [cwg]
+  addresses a day. The group's own report says that it largely kept him from doing major harm with the worm, but could not clean the infected machines. [cwg]
 impact: >-
   The counts differ widely. The Conficker Working Group reported between five and 13 million
   infected computers after one year. An estimate by F-Secure for the peak was 15 million. [cwg]

@@ -100,7 +100,11 @@ export function mount(el: HTMLElement) {
         320,
         315,
         size
-          ? `Chance of a hit: 1 in ${short(all / LIMIT)}`
+          ? all / LIMIT < 1e18
+            ? all / LIMIT < 1e18
+              ? `Chance of a hit: 1 in ${short(all / LIMIT)}`
+              : 'Chance of a hit: practically none'
+            : 'Chance of a hit: practically none'
           : safe
             ? 'The account is locked before this place'
             : 'Found before the limit is reached',

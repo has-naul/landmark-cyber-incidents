@@ -10,14 +10,14 @@ const steps: [number, number][] = [
   [10, 5],
   [15, 5.4],
   [18, 7],
-  [25, 8.6],
-  [27, 11],
+  [24, 8.6],
+  [25, 11],
   [31, 12],
   [35, 15],
   [40, 15.4],
   [43, 16],
-  [46, 16.4],
-  [49, 20],
+  [48.9, 16.9],
+  [51, 20],
   [56, 20],
 ];
 const dayAt = (t: number) => {
@@ -42,7 +42,7 @@ export default {
     [0, 'An engineer at Alibaba Cloud reports a flaw in Log4j to the Apache Software Foundation.'],
     [
       7,
-      'Volunteers at Apache review code for a repair from 29 November. Very few people know about the flaw.',
+      'Volunteers at Apache review code for a repair from 29 November. They work in public, but no security notice goes out.',
     ],
     [
       15,

@@ -32,7 +32,7 @@ export default {
     ],
     [
       26,
-      'Kaspersky finds a hidden label in the file. It matches Lazarus exactly, and nobody else.',
+      'Kaspersky reports a hidden label in the file. It matches Lazarus exactly, and nobody else.',
     ],
     [
       32.5,

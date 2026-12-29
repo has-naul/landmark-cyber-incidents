@@ -147,7 +147,7 @@ The macro did two different things, and it is worth keeping them apart. The firs
 
 The computer emergency team at Carnegie Mellon University, CERT, received its first confirmed reports on Friday 26 March. By Monday the virus had reached more than 100,000 computers at more than 300 organisations. One site reported 32,000 copies of the mail within 45 minutes, and some had to switch off their mail systems.<Cite id="faq" /><Cite id="gao" />
 
-Melissa did not delete files, but the harm went beyond full mailboxes. Once Normal.dot was infected, any document of yours could become the one that was sent. CERT warned that confidential texts could leak in this way.<Cite id="cert" /><Cite id="faq" /> The General Accounting Office, which audits the US government for Congress, noted that nobody had data on the cost in lost work.<Cite id="gao" />
+Melissa did not delete files, but the harm went beyond full mailboxes. Once Normal.dot was infected, any document of yours could become the one that was sent. CERT warned that confidential texts could leak in this way.<Cite id="cert" /><Cite id="faq" /> In April 1999 the General Accounting Office, which audits the US government for Congress, noted that there were no data yet on the cost in lost work.<Cite id="gao" /> In his later plea agreement the author acknowledged more than $80 million in damage.<Cite id="doj" />
 
 Smith was arrested on 1 April 1999, after a tip from AOL. He pleaded guilty that December, and in May 2002 he was sentenced to 20 months in prison and a fine of $5,000.<Cite id="fbi" /><Cite id="doj" />
 
@@ -175,7 +175,7 @@ There is a safe way to see whether a scanner works at all. The EICAR test file i
 
 ## The scanner in code
 
-This small scanner does what the figure does. It reads text from memory and changes nothing. The pattern allows up to 20 characters between its two halves, so it survives small changes in that place.
+This small scanner does what the figure does, with one difference. It reads text from memory and changes nothing. Its pattern is looser and allows up to 20 characters between its two halves, so it also finds the variant that the figure missed.
 
 <CodeBlock caption="Exact match and pattern match, in Python">
 
@@ -204,10 +204,10 @@ The hash finds only `minutes`. The looser pattern finds the first three. If you 
 
 ## What stops a virus
 
-A virus needs a host that may contain instructions, and a person who runs it. The strongest defences remove one of the two. In 2022 Microsoft began to block macros in Office files that come from the internet.<Cite id="msblock" /> The button that let the user switch them on with one click no longer appears for such files.<Cite id="msblog" /> In up-to-date versions this closes the road that Melissa took 23 years earlier.
+A virus needs a host that may contain instructions, and a person who runs it. The strongest defences remove one of the two. In 2022 Microsoft began to block macros in Office files that come from the internet.<Cite id="msblock" /> The button that let the user switch them on with one click no longer appears for such files.<Cite id="msblog" /> In up-to-date versions on Windows this largely closes the road that Melissa took 23 years earlier.
 
 People remain part of it. The General Accounting Office pointed to press reports that organisations which had trained and warned their staff came through Melissa much better.<Cite id="gao" /> And because a virus spreads into files, a clean-up has to include the templates, the shared folders and the backups. Otherwise the first document that somebody opens on Monday starts it again.
 
-## What to take with you
+## Host, person, route
 
-When a report says "virus", ask three things. What is the host? What must a person do for it to run? And how do copies reach the next person? For Melissa the answers are a Word document, opening it with macros allowed, and the victim's own address book. The last answer explains the speed. Trust between colleagues did the work that a technical flaw does for a worm.
+A report that says "virus" should tell you what the host is. It should also say what a person must do for it to run, and how copies reach the next person. For Melissa the answers are a Word document, opening it with macros allowed, and the victim's own address book. The last answer explains the speed. Trust between colleagues did the work that a technical flaw does for a worm.

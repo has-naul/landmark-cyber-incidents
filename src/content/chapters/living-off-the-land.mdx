@@ -124,7 +124,7 @@ In February 2024 CISA, the NSA and the FBI went further. They wrote with "high c
 
 This is unusual. Spies normally look for information. Here the agencies saw access to places that hold little worth reading, but that control water and power. At Littleton the intruders were interested in data about the operation of the grid.<Cite id="secweek" /> No sensitive customer data was taken.<Cite id="record" />
 
-China rejects all this. Its foreign ministry said in October 2024 that Volt Typhoon was an international ransomware group, and that the United States had made up the story.<Cite id="mfa" /> The ministry referred to reports by Chinese agencies, which quoted Western security companies. One of those companies, Trellix, called the use of its work false.<Cite id="trellix" />
+China rejects all this. Its foreign ministry said in October 2024 that Volt Typhoon was an international ransomware group, and that the United States had made up the story.<Cite id="mfa" /> The ministry referred to reports by Chinese agencies, which quoted Western security companies. One of those companies, Trellix, said that its work had been used to support a false conclusion.<Cite id="trellix" />
 
 ## One case in slow motion
 
@@ -132,7 +132,7 @@ The advisory of 2024 describes the typical course. The first step is a flaw in a
 
 There they are after one file, <Note term="NTDS.dit">The database of a domain controller. It contains the names of all accounts and a scrambled form of each password.</Note>. It cannot simply be copied while the server is running. But Windows has tools for backing it up, and those are the tools the group used.<Cite id="aa24" /> ATT&amp;CK lists this theft as T1003.003 and names Volt Typhoon there.<Cite id="t1003" /> After that the passwords can be worked on somewhere else, in peace. Everything that follows is a normal login, T1078.<Cite id="t1078" />
 
-In one water company the agencies could follow the group for nine months. In another network it had copied the database from three domain controllers within four years.<Cite id="aa24" /> Between such visits there was often silence. Someone who has working passwords does not need to be there every day.
+In one water company the agencies could follow the group for nine months. In another network it had probably copied the database from three domain controllers within four years.<Cite id="aa24" /> Between such visits there was often silence. Someone who has working passwords does not need to be there every day.
 
 The connections did not give the group away either. They came through home and office routers that had been taken over. In December 2023 the FBI removed the harmful program from hundreds of such routers in the United States, with the permission of a court.<Cite id="kv" /> A login from a router in the same region looks like someone working from home.
 

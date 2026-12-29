@@ -590,3 +590,8 @@ figcaption {
 .head .time a {
   color: inherit;
 }
+
+/* a chapter may begin without a heading */
+.prose > p:first-child {
+  padding-top: clamp(32px, 4vw, 48px);
+}

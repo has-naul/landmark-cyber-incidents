@@ -160,13 +160,13 @@ A signature is often taken for a promise that the program is good. It says somet
 
 SolarWinds is a company in Texas. Its product Orion watches over the networks of large organisations, and it was widely used in the US government.<Cite id="gao" /> Such a program needs to see everything and may sign in almost everywhere, which makes it a very good place to hide.
 
-The earliest suspicious activity that investigators found inside SolarWinds dates from September 2019. In October a version of Orion went out with harmless changes in it. They appear to have been a test of whether an insertion would be noticed. From 20 February 2020 the real thing was inserted.<Cite id="sec2" />
+In January 2021 SolarWinds dated the earliest suspicious activity in its systems to September 2019.<Cite id="sec2" /> Its chief executive later said that the break-in began as early as January 2019.<Cite id="gao" /> In October 2019 a version of Orion went out with harmless changes in it. They appear to have been a test of whether an insertion would be noticed. From 20 February 2020 the real thing was inserted.<Cite id="sec2" />
 
 The way it was done is the interesting part. A program, later named SUNSPOT, sat on the build machine and waited. When it saw that Orion was being built, it swapped one source file for a changed one. As soon as the build had finished, it put the original back. It also checked that the original was the exact version it expected, so that the build would not fail and make someone look.<Cite id="crowd" /> The stored source code was never touched.<Cite id="sec1" /> A programmer who read it would have found nothing.
 
 The result was signed like every other version. Updates with the hidden part, called SUNBURST, were released between March and June 2020.<Cite id="sec1" /> After installation it kept still for up to two weeks, and only then asked for orders.<Cite id="mand" /> In June the attackers removed their tool from the build machine.<Cite id="sec2" />
 
-It took until December before anyone noticed. FireEye, a security company, found strangers in its own network and traced them back to Orion.<Cite id="npr" /> The case became public on 13 December.<Cite id="fact" />
+It took until November before anyone found it.<Cite id="gao" /> FireEye, a security company, discovered strangers in its own network and traced them back to Orion.<Cite id="npr" /> The case became public on 13 December.<Cite id="fact" />
 
 ## Eighteen thousand doors, about a hundred rooms
 
@@ -184,7 +184,7 @@ No check is enough by itself. Each one looks at a different piece of the road.
 
 ## XZ Utils, 2024: becoming the maker
 
-The second case took another way. XZ is a small tool that packs files. It comes with nearly every Linux system, and for years one volunteer looked after it. In October 2021 somebody using the name Jia Tan began to send in small, useful improvements. In 2022 other names, which nobody has met since, complained on the mailing list that everything was too slow. The volunteer replied that this was an unpaid hobby.<Cite id="cox" /> Jia Tan was given more and more of the work, and in the end made the releases.<Cite id="cox" />
+The second case took another way. XZ is a small tool that packs files. It comes with nearly every Linux system, and for years one volunteer looked after it. In October 2021 somebody using the name Jia Tan began to send in small, useful improvements. In 2022 other names, which were probably invented too, complained on the mailing list that everything was too slow. The volunteer replied that this was an unpaid hobby.<Cite id="cox" /> Jia Tan was given more and more of the work, and in the end made the releases.<Cite id="cox" />
 
 In February 2024 that person hid code in files that looked like test data. The part that woke it up was only in the finished download package, and not in the public source code.<Cite id="freund" /> The signature on the package was genuine, because Jia Tan was by then entitled to sign.<Cite id="tuk" /> The aim was a secret entrance to servers through SSH, the usual way to manage them from afar.
 
@@ -249,8 +249,8 @@ The program prints `True` and then `False`. Real signatures use a pair of keys, 
 
 Two more tools help. One is a record of origin: a signed note by the build machine on what it built, from which source, and how. The SLSA framework describes levels for this, up to machines that are hardened against tampering during the build.<Cite id="slsa" />
 
-The other is the <Note term="SBOM">Software bill of materials. A list of all parts in a program, with names and versions, in a form that a computer can read. It is much like the list of ingredients on food.</Note>. It would not have stopped SolarWinds or XZ, since the hidden parts were on no list. It answers a different question: a flaw was found in part X, so where do we have part X? The European Union's Cyber Resilience Act requires makers to draw up such a list, at least for the parts that they use directly.<Cite id="cra" /> Its use has to be learned as well. When a US board looked into <Ch id="zero-days">Log4Shell</Ch>, it met no organisation that had found the flaw through such lists.<Cite id="csrb" />
+The other is the <Note term="SBOM">Software bill of materials. A list of all parts in a program, with names and versions, in a form that a computer can read. It is much like the list of ingredients on food.</Note>. It would not have stopped SolarWinds or XZ, since the hidden parts were on no list. It answers a different question: a flaw was found in part X, so where do we have part X? From 11 December 2027 the European Union's Cyber Resilience Act will require makers to draw up such a list, at least for the parts that they use directly.<Cite id="cra" /> Its use has to be learned as well. When a US board looked into <Ch id="zero-days">Log4Shell</Ch>, it met no organisation that had found the flaw through such lists.<Cite id="csrb" />
 
-## What to take with you
+## Trust, with limits
 
 ATT&amp;CK lists these attacks under T1195, with T1195.002 for finished software and its updates.<Cite id="t1195" /> A customer cannot check every update, and leaving updates out would be worse, because then known flaws stay open. What a customer can do is limit what a trusted product may do. A tool that watches the network rarely needs to contact an unknown address, and the server it runs on can be forbidden to do so. Makers should treat the build machine as their most valuable one. And everyone who uses free parts may ask who looks after them, and whether that person has any help.

@@ -33,7 +33,7 @@ sources:
     accessed: '2026-12-29'
     kind: news
   - id: doj
-    title: "Charges and Guilty Pleas in Three Computer Crime Cases Involving Significant DDoS Attacks"
+    title: "Justice Department Announces Charges and Guilty Pleas in Three Computer Crime Cases Involving Significant DDoS Attacks"
     publisher: "US Department of Justice"
     date: '2017-12-13'
     url: https://www.justice.gov/opa/pr/justice-department-announces-charges-and-guilty-pleas-three-computer-crime-cases-involving
@@ -111,7 +111,7 @@ Researchers who watched unused parts of the internet could follow the growth, be
 
 The authors were Paras Jha, Josiah White and Dalton Norman, all from the United States and aged 20 or 21 at the time of the case. They pleaded guilty in December 2017. At its height their botnet had consisted of hundreds of thousands of devices, says the US Department of Justice.<Cite id="doj" /> Jha had put the source code on a criminal forum, and others built their own versions from it.<Cite id="doj" /> That is why "Mirai" is today the name of a family.
 
-After Mirai the three used infected devices for something less visible. More than 100,000 of them were used mainly for advertising fraud, in which machines pretend to be people who click on adverts.<Cite id="doj" /> Attacks make the news, but a quiet botnet earns longer.
+After Mirai, Jha and Norman turned to something less visible. They also pleaded guilty over a second botnet of more than 100,000 devices, used mainly for advertising fraud, in which machines pretend to be people who click on adverts.<Cite id="doj" /> Attacks make the news, but a quiet botnet earns longer.
 
 Mirai lived only in the memory of the device, and a restart removed it.<Cite id="usenix" /> That sounds like good news. But the search never stopped, and a device that kept its old password could be infected again within minutes.<Cite id="krebs" /> Worse, on some devices the password that the owner changes on the web page is not the one that Telnet uses.<Cite id="krebs" /> For those owners there was no good answer except to take the device off the internet.
 
@@ -122,7 +122,7 @@ The connection to the operator is called <Note term="command and control">Also C
 The figure lets you play the police. It is a model with 40 devices. In reality bots know spare addresses, and the operators react while you work.
 
 <Stage figure="botnet-takedown" title="Take the network apart" lead="Choose a shape and take machines away. In the first two shapes you seize servers. In the third you clean infected devices, the best connected first.">
-With one control server, taking it leaves 0 of 40 devices that can get orders. With eight servers, each one that is taken cuts off 5 devices. In the peer-to-peer model with three links per device, cleaning 10 devices still leaves the other 30 connected. Only after 18 are gone does the network fall into pieces.
+With one control server, taking it leaves 0 of 40 devices that can get orders. With eight servers, each one that is taken cuts off 5 devices. In the peer-to-peer model with three links per device, cleaning 10 devices still leaves the other 30 connected. Only when 17 are gone does the network begin to fall into pieces.
 </Stage>
 
 GameOver Zeus, a botnet that stole banking logins, was built without a centre. Researchers estimated between 500,000 and one million infected computers. A few thousand of them were promoted to relay orders and stolen data.<Cite id="decl" />
@@ -176,6 +176,6 @@ For a single device the steps are short. Disconnect it, restart it, change the p
 
 But millions of owners will never read such advice, and the fault was made earlier, in the factory. Since 29 April 2024 the United Kingdom has forbidden weak default passwords such as "admin" on connected consumer products, and the government named Mirai as an example of the harm.<Cite id="uk" /> That is the point at which one decision protects every buyer.
 
-## What to take with you
+## Recruiting and staying in touch
 
 In a report about a botnet, look for the two problems again. How did it recruit? How did it stay in touch? The first tells you what the owners or the makers could have done, and the second what the police could do. And read the numbers with care. "Taken down" usually means that the orders have stopped. It seldom means that the devices are clean.

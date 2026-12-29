@@ -31,7 +31,7 @@ export function mount(el: HTMLElement) {
   const draw = () => {
     const s = stops(l);
     const card = (title: string, why: string[]) =>
-      `<div class="${why.length ? 'shut' : 'open'}"><p>${title}</p><b>${why.length ? 'Refused' : 'Let in'}</b><p>${why.length ? `Because ${why.join(', and ')}.` : 'Nothing tells the thief from the owner.'}</p></div>`;
+      `<div class="${why.length ? 'infostealer-locks-shut' : 'infostealer-locks-open'}"><p>${title}</p><b>${why.length ? 'Refused' : 'Let in'}</b><p>${why.length ? `Because ${why.join(', and ')}.` : 'Nothing tells the thief from the owner.'}</p></div>`;
     el.querySelector('.infostealer-locks-out')!.innerHTML =
       card('Thief uses the stolen password', s.password) +
       card('Thief uses the stolen session cookie', s.cookie);

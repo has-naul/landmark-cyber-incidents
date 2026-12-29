@@ -126,7 +126,7 @@ The hashes had been made with SHA-1, a calculation designed to be fast. And they
 
 Without salt, the same password always has the same hash. One attempt can therefore be compared with the whole list. Whoever computes the hash of `linkedin` once finds everybody who chose it. A site that traded in stolen data later claimed that just 50 easy passwords accounted for more than 2.2 million accounts.<Cite id="krebs" /> With salt, each account has to be attacked on its own. For a list of 6.5 million that means 6.5 million times the work for the same result.
 
-A few days later LinkedIn announced that all passwords were now salted.<Cite id="li12" /> But the story was not over. In May 2016 another part of the same theft came on the market, this time with email addresses. LinkedIn spoke of more than 100 million members, and set out to invalidate the passwords that were affected.<Cite id="li16" /> Reports put the number at 117 million.<Cite id="krebs" /> For four years users had not known that their old password was in circulation. Anyone who used it elsewhere was at risk there too, as the chapter on <Ch id="password-attacks">password attacks</Ch> explains.
+A few days later LinkedIn announced that all passwords were now salted.<Cite id="li12" /> But the story was not over. In May 2016 another part of the same theft came on the market, this time with email addresses. LinkedIn spoke of more than 100 million members, and set out to invalidate the passwords that were affected.<Cite id="li16" /> Reports put the number at 117 million.<Cite id="krebs" /> In 2012 LinkedIn had reset only the passwords that it believed were affected, and had advised everybody else to change theirs.<Cite id="li16" /> Those who did not follow the advice had used an exposed password for four years. Anyone who used it elsewhere was at risk there too, as the chapter on <Ch id="password-attacks">password attacks</Ch> explains.
 
 How did the thief get in? According to the evidence at the later trial, he took over a LinkedIn employee's computer with malware. Then he used that person's login for the company network. In 2020 a court in San Francisco sentenced Yevgeniy Nikulin to 88 months in prison for this and two other break-ins.<Cite id="doj" /> So the theft of the list of proofs began with one stolen proof.
 
@@ -140,7 +140,7 @@ The second number depends on the website. One powerful graphics card, measured i
 A random password of 8 characters from all 95 on the keyboard lasts 36 hours against one graphics card if it was stored with SHA-1. With bcrypt at 7,500 tries per second it lasts 28,000 years. With small letters only, 8 characters last 4 seconds with SHA-1, and 15 characters last 1,000 years.
 </Stage>
 
-The figure is kinder than reality in two ways. An attacker can use a hundred cards. And people do not choose at random. They take a word, a year and an exclamation mark, and cracking programs try such patterns first. A password of 12 characters that follows a pattern can fall very quickly, although the figure promises centuries. One consultant cracked a password of 15 characters from the LinkedIn list. It was the top row of the keyboard.<Cite id="ars" />
+The figure is kinder than reality in two ways. An attacker can use a hundred cards. And people do not choose at random. They take a word, a year and an exclamation mark, and cracking programs try such patterns first. A password of 12 characters that follows a pattern can fall very quickly, although the figure promises 340,000 years for one chosen at random. One consultant cracked a password of 15 characters from the LinkedIn list. It was the top row of the keyboard.<Cite id="ars" />
 
 But one lesson from the figure does survive. The user controls the length, and the website controls the speed. You cannot see from outside which method it uses. That is the best argument for a <Note term="password manager">A program that invents a long random password for each website, stores them all, and fills them in. You remember only one.</Note>, which makes every password long, random and different.
 
@@ -205,7 +205,7 @@ A <Note term="passkey">A pair of keys made for one account on one website. The p
 
 You do not prove yourself again for each click. After signing in, the website gives your browser a long random value, the <Note term="session token">A random value that the browser sends with each request, so that the website recognises you. It is usually kept in a cookie.</Note>, and from then on the browser shows it every time. Whoever has the token is you, as far as the website knows. It does not matter how strong the proof at the door was. The guidelines treat it accordingly, as a short-lived secret that may travel only over encrypted connections.<Cite id="session" /> Thieves have noticed, and the chapter on <Ch id="credential-theft">credential theft</Ch> describes how they collect tokens instead of passwords.
 
-## What to take with you
+## Reading a report of stolen passwords
 
 Read reports of stolen passwords with three questions. Which method was used, and was there salt? How long ago did it happen? And did the thieves get only the list, or also sessions that were still open? The word "encrypted" in a press release answers none of them.
 

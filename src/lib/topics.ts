@@ -11,7 +11,7 @@ export const SECTIONS: { id: SectionId; title: string; intro: string; topics: To
   {
     id: 'start',
     title: 'Start here',
-    intro: 'Six short chapters with the ideas that all the others use.',
+    intro: 'Six chapters with the ideas that all the others use.',
     topics: [
       {
         id: 'how-programs-run',

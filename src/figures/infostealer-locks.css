@@ -49,11 +49,11 @@
   font-size: 26px;
   margin-bottom: 8px;
 }
-.infostealer-locks-out .open {
+.infostealer-locks-out .infostealer-locks-open {
   background: var(--hot);
   color: #2a0b04;
 }
-.infostealer-locks-out .shut {
+.infostealer-locks-out .infostealer-locks-shut {
   background: var(--yellow);
   color: var(--dark);
 }

@@ -13,6 +13,7 @@ for (const dir of dirs)
 
 const gone = [];
 const refused = [];
+const noHost = [];
 const queue = [...where.keys()];
 async function worker() {
   for (let url = queue.pop(); url; url = queue.pop()) {
@@ -27,11 +28,14 @@ async function worker() {
       else if (!r.ok) refused.push(`${r.status} ${url}`);
       await r.body?.cancel();
     } catch (e) {
-      refused.push(`${e.cause?.code ?? e.name} ${url}`);
+      const line = `${e.cause?.code ?? e.name} ${url}`;
+      (e.cause?.code === 'ENOTFOUND' ? noHost : refused).push(line);
     }
   }
 }
 await Promise.all(Array.from({ length: 12 }, worker));
+// A host without an address is gone, unless most of them are: then this machine has no network.
+(noHost.length > where.size / 2 ? refused : gone).push(...noHost);
 console.log(`${where.size} links, ${gone.length} gone, ${refused.length} could not be checked`);
 if (refused.length) console.log(`\nOpen these by hand:\n${refused.sort().join('\n')}`);
 if (gone.length) console.log(`\nGone:\n${gone.sort().join('\n')}`);

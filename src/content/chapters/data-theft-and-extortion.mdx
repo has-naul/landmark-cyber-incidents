@@ -94,24 +94,17 @@ sources:
     url: https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf
     accessed: '2026-12-29'
     kind: primary
-  - id: chc
-    title: "HIPAA Website Substitute Notice"
-    publisher: "Change Healthcare"
-    date: '2024-06-20'
-    url: https://www.changehealthcare.com/hipaa-substitute-notice?udm=14
+  - id: wittyqa
+    title: "Responses to questions for the record, Andrew Witty (PDF)"
+    publisher: "US Senate Committee on Finance"
+    date: '2024'
+    url: https://www.finance.senate.gov/imo/media/doc/responses_for_questions_for_the_record_to_andrew_witty.pdf
     accessed: '2026-12-29'
     kind: primary
   - id: hhs
     title: "Change Healthcare Cybersecurity Incident Frequently Asked Questions"
     publisher: "US Department of Health and Human Services"
     url: https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html
-    accessed: '2026-12-29'
-    kind: primary
-  - id: wittyqa
-    title: "Responses to questions for the record, Andrew Witty (PDF)"
-    publisher: "US Senate Committee on Finance"
-    date: '2024'
-    url: https://www.finance.senate.gov/imo/media/doc/responses_for_questions_for_the_record_to_andrew_witty.pdf
     accessed: '2026-12-29'
     kind: primary
   - id: power
@@ -198,11 +191,11 @@ In practice it takes longer, but the order of size is right. A weekend is enough
 
 ## Change Healthcare, February 2024
 
-The US company Change Healthcare handles payments between doctors, pharmacies and insurers. On 12 February 2024 intruders signed in to a remote access page with stolen credentials. The page did not ask for a second factor. Nine days later they started ransomware.<Cite id="witty" /> Between 17 and 20 February they had copied the data.<Cite id="chc" /> About 192.7 million people were affected.<Cite id="hhs" />
+The US company Change Healthcare handles payments between doctors, pharmacies and insurers. On 12 February 2024 intruders signed in to a remote access page with stolen credentials. The page did not ask for a second factor. Nine days later they started ransomware.<Cite id="witty" /> Only then did the company notice them.<Cite id="wittyqa" /> Between 17 and 20 February they had copied the data.<Cite id="wittyqa" /> About 192.7 million people were affected.<Cite id="hhs" />
 
 <ExtortionDays />
 
-Andrew Witty, the head of the parent company, told the US Senate that the decision to pay was his, and one of the hardest he had ever made.<Cite id="witty" /> The payment was $22 million in bitcoin.<Cite id="wittyqa" /> In April a second group, RansomHub, said that it had the data and wanted money too. It claimed that the first group had kept the whole ransom and cheated the partner who did the work.<Cite id="wired" /> The company had paid one criminal for a promise that another criminal did not feel bound by.
+Andrew Witty, the head of the parent company, told the US Senate that the decision to pay was his, and one of the hardest he had ever made.<Cite id="witty" /> The payment was $22 million in bitcoin.<Cite id="wittyqa" /> In April a second group, RansomHub, said that it had the data and wanted money too. It claimed that the first group had cheated its partner out of a share of the ransom, and that the data was still with the partner. WIRED could not verify this.<Cite id="wired" /> The company had paid one criminal for a promise that another criminal did not feel bound by.
 
 ## Does paying help?
 
@@ -255,6 +248,6 @@ The rule would miss a thief who copies a little every day, and it speaks only at
 
 After a theft, the first task is to find out what was taken, from your own logs and not from the thieves. This decides who must be warned, and it removes a reason to negotiate. In ATT&amp;CK the demand itself is listed as Financial Theft, T1657.<Cite id="t1657" />
 
-## What to take with you
+## A copy cannot be called back
 
 Encryption can be undone, but a copy cannot be called back. In a case study, look for the day on which the data left, since it usually comes before the day on which anyone noticed. Ask how much of it needed to be there at all. And when a victim says that it received "assurances" of deletion, remember who gave them.

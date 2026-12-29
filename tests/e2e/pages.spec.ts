@@ -31,6 +31,17 @@ for (const path of pages) {
         await expect(f).toHaveAttribute('data-ready', '');
       expect(problems).toEqual([]);
     });
+    test('P4: fits at every width in between', async ({ page }, info) => {
+      test.skip(info.project.name !== 'desktop');
+      await page.goto(path, { waitUntil: 'networkidle' });
+      for (const width of [320, 480, 768, 1000, 1160, 1440]) {
+        await page.setViewportSize({ width, height: 800 });
+        const wide = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(wide, `${width} wide`).toBeLessThanOrEqual(0);
+      }
+    });
     for (const scheme of ['light', 'dark'] as const)
       test(`P3: no accessibility violations, ${scheme}`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: scheme });

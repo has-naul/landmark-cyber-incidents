@@ -6,9 +6,7 @@ target: 'Three regional electricity companies in Ukraine'
 what: >-
   Emails with infected attachments had opened the office networks months before. The attackers
   stole logins there and used them to reach the control systems. The remote access appears to
-  have had no second check. Then they opened the breakers of the substations from afar. They
-  also damaged equipment, wiped computers and flooded the call centre, so that customers could
-  not report the outage. [sans]
+  have had no second check. Then they opened the breakers of the substations from afar. They also damaged equipment and wiped computers. One company's call centre was flooded with calls, so that customers could not get through. The analysts think that this was meant to frustrate them. [sans]
 showed: >-
   The analysts call it the first publicly acknowledged cyber attack to cause a power cut. Staff
   got the power back by switching to manual control. [sans]

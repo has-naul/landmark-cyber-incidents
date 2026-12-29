@@ -22,7 +22,7 @@ attribution: >-
   Microsoft saw groups from China, Iran, North Korea and Turkey using it, and criminals too.
   [ms] US agencies say that Iranian government-sponsored hackers entered a federal network with
   it. [cisa]
-chapters: [software-flaws, weakness-exploit-payload-patch, supply-chain]
+chapters: [zero-days, software-flaws, weakness-exploit-payload-patch, supply-chain]
 sources:
   - id: apache
     title: 'Security, Apache Logging Services'

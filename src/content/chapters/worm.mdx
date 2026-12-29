@@ -11,6 +11,13 @@ sources:
     url: https://www.fbi.gov/history/famous-cases/morris-worm
     accessed: '2026-12-28'
     kind: primary
+  - id: gao
+    title: "Computer Security: Virus Highlights Need for Improved Internet Management"
+    publisher: "US General Accounting Office"
+    date: '1989-06'
+    url: https://www.gao.gov/assets/imtec-89-57.pdf
+    accessed: '2026-12-29'
+    kind: primary
   - id: slammer
     title: "Inside the Slammer Worm"
     publisher: "CAIDA"
@@ -74,7 +81,7 @@ A worm is a program that copies itself from one computer to another and starts i
 
 To start itself on another computer, a worm needs a door that is open and a flaw behind that door. The door is a <Note term="port">A number that tells a computer which program a message is for. Web pages usually arrive at port 443 and Windows file sharing at port 445. A program listens at a port and answers what comes in.</Note>, where some program is listening for messages. The flaw is a mistake in that program that lets a specially made message take control of it. If both are there, the victim does not have to do anything wrong. Being switched on and connected is enough.
 
-The first worm that the wider public heard of appeared on 2 November 1988. It was released from a computer at the Massachusetts Institute of Technology. Within 24 hours it had reached an estimated 6,000 of the roughly 60,000 computers that were on the internet at that time.<Cite id="fbi" /> It destroyed no files. The machines were simply so busy with copies of the worm that they could do little else.
+The first worm that the wider public heard of appeared on 2 November 1988. It was released from a computer at the Massachusetts Institute of Technology. The FBI gives an estimate of 6,000 of the roughly 60,000 computers that were on the internet at that time, reached within 24 hours.<Cite id="fbi" /> The number is uncertain, and a Harvard researcher put it at 1,000 to 3,000.<Cite id="gao" /> It destroyed no files. The machines were simply so busy with copies of the worm that they could do little else.
 
 ## Slammer, and the arithmetic of guessing
 
@@ -118,7 +125,7 @@ It was luck, and it had limits. The stop only worked for copies that could reach
 
 | Worm | When | How it spread | Known for |
 | --- | --- | --- | --- |
-| Morris | 2 November 1988 | Between computers on the early internet | About 6,000 of 60,000 machines within 24 hours<Cite id="fbi" /> |
+| Morris | 2 November 1988 | Between computers on the early internet | An estimated 6,000 of 60,000 machines within 24 hours<Cite id="fbi" /> |
 | Code Red | 19 July 2001 | Random addresses | More than 359,000 machines. It doubled about every 37 minutes<Cite id="slammer" /> |
 | Slammer | 25 January 2003 | Random addresses, one packet each, no waiting | More than 90% of vulnerable machines within 10 minutes<Cite id="sapphire" /> |
 | WannaCry | 12 May 2017 | SMB, on the local network and at random addresses | Locked files for ransom. Slowed by a registered web address<Cite id="wcm" /> |
@@ -153,4 +160,4 @@ In the early phase `targets` hardly changes, so growth is exponential. The growt
 
 ## What stops a worm
 
-Every defence attacks one term in that sum. Updates lower the number of vulnerable machines. A firewall that closes unneeded ports does the same, without touching the machines. Splitting a network into separate parts lowers the number of addresses that one infected machine can reach. Watching for a computer that suddenly contacts thousands of others finds it while the curve is still flat. After that, as Slammer showed, there may be only minutes.
+Every defence attacks one term in that sum. Updates lower the number of vulnerable machines. A firewall that closes unneeded ports does the same, without touching the machines. Splitting a network into separate parts lowers the number of addresses that one infected machine can reach. Watching for a computer that suddenly contacts thousands of others finds it while the curve is still flat. After that, as Slammer showed, there may be only minutes. When you read about a worm, ask first how long the repair had been available before it appeared.

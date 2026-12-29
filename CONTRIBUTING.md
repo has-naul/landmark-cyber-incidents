@@ -7,6 +7,6 @@ The way of working is described in [docs/WORKFLOW.md](docs/WORKFLOW.md): one iss
 - **A page does not work.** Use the form "Problem with a page".
 - **You want to write.** Read [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) first. Open and read every source that you cite. Working attack code is never accepted.
 
-Run `npm run verify` before you open a pull request.
+Run `npm run verify` before you open a pull request. The first time, run `npx playwright install chromium` before it.
 
 No licence has been chosen yet, so please open an issue before you put work into a larger change.

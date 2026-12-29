@@ -147,7 +147,7 @@ The mistake was added in December 2011 and reached the public with a new version
 
 Researchers later estimated that between 24% and 55% of the popular websites with encryption had been open to it at first. The first attempt that they could see in their recordings came 21 hours and 29 minutes after the announcement. They found no sign that anyone had used the flaw before.<Cite id="imc" /> That is not proof. The discoverers warned that the flaw leaves no trace in a server's logs.<Cite id="hb" />
 
-One early victim was the tax agency of Canada. It closed its online services late on 8 April.<Cite id="cbc" /> Somebody had already been there. Over six hours the social insurance numbers of about 900 people were taken.<Cite id="bbc" /> Police charged a 19-year-old student a few days later.<Cite id="cbc" />
+One early victim was the tax agency of Canada. It closed parts of its website late on 8 April.<Cite id="cbc" /> Somebody had already been there. Over six hours the social insurance numbers of about 900 people were taken.<Cite id="bbc" /> Police charged a 19-year-old student a few days later.<Cite id="cbc" />
 
 The clean-up shows why such a flaw costs more than one update. A server that had leaked its secret key needed a new one, or anybody with the old key could still pretend to be that server. Of the sites that were still open two days after the news, 73% had been repaired within a month. Only about 10% had replaced their certificates. Of those, 14% used the same secret key again, which gained them nothing.<Cite id="imc" />
 
@@ -161,7 +161,7 @@ Think of a hotel that forgets to cancel an old room key. The former guest can st
 
 Not every flaw has to do with memory. In a logic error, each instruction is valid and the plan is wrong. In February 2014, weeks before Heartbleed, Apple had to repair one in the code that checks the identity of websites. One line, which jumps to the end of the check, stood there twice. The second copy was always carried out. The program jumped past the last test and reported success, so the test could never fail.<Cite id="apple" />
 
-Others are simpler still. A shop checks that you are logged in, but not that the order you ask for is yours. This is called missing authorisation, and it was in fourth place on the 2025 list, up from ninth.<Cite id="cwe" /> No tool can see it from the code alone. It has to know who is meant to see what.
+Others are simpler still. A shop checks that you are logged in, but not that the order you ask for is yours. This is called missing authorisation, and it was in fourth place on the 2025 list, up from ninth.<Cite id="cwe" /> Tools often miss it, because the code alone does not say who is meant to see what.
 
 <RefTable caption="Common kinds of flaw, and what stops each">
 

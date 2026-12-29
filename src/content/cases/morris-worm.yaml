@@ -14,8 +14,8 @@ showed: >-
   DARPA set up the first Computer Emergency Response Team, at Carnegie Mellon University. [gao]
   The case also tested a new computer crime law from 1986. [fbi]
 impact: >-
-  The FBI gives an estimate of 6,000 of about 60,000 connected computers within 24 hours. [fbi]
-  The US General Accounting Office found that this figure was extrapolated from one university.
+  The FBI estimates 6,000 of about 60,000 connected computers within 24 hours. [fbi]
+  The US General Accounting Office wrote that this figure was reportedly extrapolated from one university.
   A Harvard researcher put the number at 1,000 to 3,000. [gao] No files were destroyed. [fbi]
   Cleaning up cost each site between $200 and more than $53,000, according to the appeal court.
   [court]
@@ -25,7 +25,7 @@ attribution: >-
   hours of community service and a fine of $10,050. He argued that the state had to prove that
   he meant to cause harm. The appeal court disagreed. It described his goal as showing how weak
   security was. [court]
-chapters: [worm, software-flaws, password-attacks]
+chapters: [worm, how-programs-run, software-flaws, password-attacks]
 sources:
   - id: fbi
     title: 'Morris Worm'
