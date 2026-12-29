@@ -44,7 +44,7 @@ Full case studies, accounts, comments, search over the full text, translations, 
 ### Truth
 
 - **T1** Every date, number, name and claim about a real event has its own citation right after it.
-- **T2** Every cited source was opened and read for this project. Its link and the day it was opened are recorded. Sources that cannot be opened are not cited.
+- **T2** Every cited source was opened for this project, and the passage behind the claim was read. Long documents were often read only in part. Its link and the day it was opened are recorded. Sources that cannot be opened are not cited.
 - **T3** Wikipedia is never cited. No reference, quote or figure is invented.
 - **T4** Attribution says who made the claim and how sure they were. Where sources disagree, both are given.
 - **T5** Every chapter has at least four sources, and the central claims about its main incident have two independent ones.

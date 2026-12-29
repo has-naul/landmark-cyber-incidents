@@ -18,6 +18,7 @@ This is called GitHub Flow. It fits a small project with one published version. 
 
 - **Branch rule for `main`:** require a pull request, require the check called `verify`, block force pushes.
 - **Pages:** Settings, Pages, Source: GitHub Actions. Then set the repository variable `PUBLISH_PAGES` to `true`.
+  On a free GitHub account, Pages works only while the repository is public.
 - **Merging:** allow squash merging only, and delete branches after a merge.
 
 ## Correcting a fact
