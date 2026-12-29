@@ -14,10 +14,10 @@ concurrency:
   group: pages
 jobs:
   build:
-    # Switched on with the repository variable PUBLISH_PAGES, see docs/WORKFLOW.md.
+    # Only a public repository is published, see docs/WORKFLOW.md.
     # "push" keeps out pull requests from a branch that is also called main.
     if: >-
-      vars.PUBLISH_PAGES == 'true' &&
+      !github.event.repository.private &&
       (github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
