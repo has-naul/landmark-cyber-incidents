@@ -1,0 +1,181 @@
+---
+title: Botnets
+section: malware
+lead: "Hundreds of thousands of cameras and routers can belong to a stranger without their owners noticing. This chapter explains how such a network finds its members, how it takes orders, and why \"taken down\" does not mean that the devices are clean."
+attack: [T1584.005, T1568.002]
+related: [ddos, password-attacks, worm]
+sources:
+  - id: t1584
+    title: "T1584.005 Compromise Infrastructure: Botnet"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1584/005/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: usenix
+    title: "Understanding the Mirai Botnet (PDF)"
+    publisher: "Antonakakis and others, USENIX Security"
+    date: '2017'
+    url: https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-antonakakis.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: cisa
+    title: "Heightened DDoS Threat Posed by Mirai and Other Botnets"
+    publisher: "CISA"
+    date: '2016-10-14'
+    url: https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets
+    accessed: '2026-12-29'
+    kind: primary
+  - id: krebs
+    title: "Who Makes the IoT Things Under Attack?"
+    publisher: "Krebs on Security"
+    date: '2016-10'
+    url: https://krebsonsecurity.com/2016/10/who-makes-the-iot-things-under-attack
+    accessed: '2026-12-29'
+    kind: news
+  - id: doj
+    title: "Charges and Guilty Pleas in Three Computer Crime Cases Involving Significant DDoS Attacks"
+    publisher: "US Department of Justice"
+    date: '2017-12-13'
+    url: https://www.justice.gov/opa/pr/justice-department-announces-charges-and-guilty-pleas-three-computer-crime-cases-involving
+    accessed: '2026-12-29'
+    kind: primary
+  - id: decl
+    title: "Declaration in the case against GameOver Zeus (PDF)"
+    publisher: "US Department of Justice"
+    date: '2014-05-30'
+    url: https://www.justice.gov/sites/default/files/opa/legacy/2014/05/30/declaration.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1568
+    title: "T1568.002 Domain Generation Algorithms"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1568/002/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: delft
+    title: "Post-Mortem of a Zombie: Conficker Cleanup After Six Years"
+    publisher: "Asghari, Ciere and van Eeten, TU Delft"
+    date: '2015-08'
+    url: https://repository.tudelft.nl/file/File_3f4fd3f9-4f5f-499c-8ed8-def06614af92
+    accessed: '2026-12-29'
+    kind: research
+  - id: update
+    title: "Update on GameOver Zeus and Cryptolocker Disruption"
+    publisher: "US Department of Justice"
+    date: '2014-07-11'
+    url: https://www.justice.gov/opa/pr/department-justice-provides-update-gameover-zeus-and-cryptolocker-disruption
+    accessed: '2026-12-29'
+    kind: primary
+  - id: uk
+    title: "New laws to protect consumers from cyber criminals come into force in the UK"
+    publisher: "UK Government"
+    date: '2024-04-29'
+    url: https://www.gov.uk/government/news/new-laws-to-protect-consumers-from-cyber-criminals-come-into-force-in-the-uk
+    accessed: '2026-12-29'
+    kind: primary
+---
+
+## Many machines, one will
+
+A botnet is a network of infected devices that follow orders. Each device is a <Note term="bot">Short for robot. An infected device that waits for orders. Its owner usually notices nothing, because the device goes on working.</Note>, and its owner rarely knows. One home router is of little use to a criminal. A hundred thousand of them can send spam, guess passwords, hide where an attack comes from, or flood a website with traffic, which the chapter on <Ch id="ddos">DDoS</Ch> explains.
+
+How the devices were infected does not matter for the word. It may have been a <Ch id="worm">worm</Ch>, a <Ch id="trojan">trojan</Ch> or a weak password. What makes a botnet is what comes after: the devices report somewhere and wait. ATT&amp;CK defines it as a network of compromised systems that can be told to perform coordinated tasks, and lists the building of one as T1584.005.<Cite id="t1584" />
+
+So a botnet has two problems to solve. It has to find new members, and it has to keep in touch with them. The first explains why it grows. The second decides whether anyone can stop it.
+
+## Mirai, and the passwords that nobody changed
+
+Mirai began to spread on 1 August 2016. Its targets were not computers but things with a small computer inside: home routers, internet cameras and digital video recorders.<Cite id="usenix" /><Cite id="cisa" /> Such devices are always on, seldom updated, and nobody looks at them.
+
+It used no clever flaw at first. Many of the devices could be reached through <Note term="Telnet">An old way to log in to a machine over the network and type commands. It sends everything unencrypted, including the password.</Note>, and they still had the user name and password that the factory had set. Mirai carried a list of 62 such pairs.<Cite id="usenix" /><Cite id="cisa" /> The journalist Brian Krebs counted 68 in the published code.<Cite id="krebs" /> It knocked at random addresses, and when a device answered, it tried 10 pairs picked from the list.<Cite id="usenix" />
+
+<Film film="botnet-mirai-recruits" title="How a camera is recruited" lead="Four roles share the work: the infected device, a report server, a loader and the control server." />
+
+The division of labour was efficient. The infected devices only searched and reported. A separate program, the loader, logged in with the reported password, found out what kind of processor the device had, and installed the version that fitted.<Cite id="usenix" /> That is how one botnet could hold hundreds of different products. Mirai then ended programs that used the same entrances, among them competing malware.<Cite id="usenix" />
+
+Researchers who watched unused parts of the internet could follow the growth, because every infected device knocks at their addresses too. The figures in the table are theirs.
+
+<RefTable caption="Mirai's size over time, as measured by researchers">
+
+| When | Infected devices |
+| --- | --- |
+| First 10 minutes, 1 August 2016 | About 11,000<Cite id="usenix" /> |
+| After 20 hours | 64,500. In the early phase the number doubled about every 75 minutes<Cite id="usenix" /> |
+| September 2016 | Between 200,000 and 300,000<Cite id="usenix" /> |
+| End of November 2016, the peak | About 600,000, after variants also used a flaw in routers<Cite id="usenix" /> |
+| End of February 2017 | About 100,000<Cite id="usenix" /> |
+
+</RefTable>
+
+## Three young men and a published program
+
+The authors were Paras Jha, Josiah White and Dalton Norman, all from the United States and aged 20 or 21 at the time of the case. They pleaded guilty in December 2017. At its height their botnet had consisted of hundreds of thousands of devices, says the US Department of Justice.<Cite id="doj" /> Jha had put the source code on a criminal forum, and others built their own versions from it.<Cite id="doj" /> That is why "Mirai" is today the name of a family.
+
+After Mirai the three used infected devices for something less visible. More than 100,000 of them were used mainly for advertising fraud, in which machines pretend to be people who click on adverts.<Cite id="doj" /> Attacks make the news, but a quiet botnet earns longer.
+
+Mirai lived only in the memory of the device, and a restart removed it.<Cite id="usenix" /> That sounds like good news. But the search never stopped, and a device that kept its old password could be infected again within minutes.<Cite id="krebs" /> Worse, on some devices the password that the owner changes on the web page is not the one that Telnet uses.<Cite id="krebs" /> For those owners there was no good answer except to take the device off the internet.
+
+## Staying in touch
+
+The connection to the operator is called <Note term="command and control">Also C2 or C&C. The servers and messages through which an attacker directs infected machines.</Note>. The simplest form is one server that all bots know. It is easy to run, and it has one weak point. Several servers spread the risk. In a <Note term="peer-to-peer">A network without a centre. Each member knows a few others and passes messages on to them.</Note> network there is no centre at all. The bots pass the orders on to each other.
+
+The figure lets you play the police. It is a model with 40 devices. In reality bots know spare addresses, and the operators react while you work.
+
+<Stage figure="botnet-takedown" title="Take the network apart" lead="Choose a shape and take machines away. In the first two shapes you seize servers. In the third you clean infected devices, the best connected first.">
+With one control server, taking it leaves 0 of 40 devices that can get orders. With eight servers, each one that is taken cuts off 5 devices. In the peer-to-peer model with three links per device, cleaning 10 devices still leaves the other 30 connected. Only after 18 are gone does the network fall into pieces.
+</Stage>
+
+GameOver Zeus, a botnet that stole banking logins, was built without a centre. Researchers estimated between 500,000 and one million infected computers. A few thousand of them were promoted to relay orders and stolen data.<Cite id="decl" />
+
+## Names that change every day
+
+A server needs an address, and defenders can block an address. Many botnets therefore calculate new ones. A <Note term="domain generation algorithm">A calculation that turns the date into a list of web addresses. Bot and operator run the same calculation and get the same list.</Note> turns the current date into a long list of names. The operator needs to register only one of them. The defenders would have to deal with all of them, every day. ATT&amp;CK lists this as T1568.002.<Cite id="t1568" />
+
+The worm Conficker showed the scale. Its first versions tried 250 names a day under eight endings such as .com. When defenders began to register these in advance, a new version raised the number to 50,000 a day across more than a hundred endings.<Cite id="delft" />
+
+The trick has a cost for the attacker, though. Names made by calculation look odd, and most of them do not exist. One computer that asks for dozens of unknown names is easy to notice. This rule looks for that sign, with a made-up log.
+
+<CodeBlock caption="Finding a computer that asks for names that do not exist, in Python">
+
+```python
+from collections import defaultdict
+
+# made-up log: (computer, name it asked for, does the name exist?)
+log = [
+    ("pc-07", "news.example", True), ("pc-07", "nwes.example", False),
+    ("pc-31", "qkzjvtaw.example", False), ("pc-31", "bxoupfhe.example", False),
+    ("pc-31", "wmtrzqnd.example", False), ("pc-31", "hyclevsj.example", False),
+    ("pc-31", "mail.example", True),
+]
+
+failed = defaultdict(set)
+for computer, name, exists in log:
+    if not exists:
+        failed[computer].add(name)
+
+for computer, names in failed.items():
+    if len(names) >= 4:                 # one typing error is normal
+        print(computer, "asked for", len(names), "unknown names")
+```
+
+</CodeBlock>
+
+The rule reports `pc-31` and leaves `pc-07`, whose user made a typing error, alone. A real network has printers, old programs and browsers that also ask for unknown names, so the limit has to be found by watching normal days.
+
+## How a botnet is taken down
+
+Predictable names help both sides. If defenders work out the calculation, they know tomorrow's list as well, and can register a name before the operator does. The bots then report to a <Note term="sinkhole">A server run by defenders at an address that infected devices contact. It gives no orders. It counts who calls, so that owners can be warned.</Note>. This was done with Conficker<Cite id="delft" /> and, with a court order, with GameOver Zeus. American registries had to point the calculated names to a substitute server.<Cite id="decl" />
+
+Less than six weeks later the Department of Justice reported that all or nearly all active computers of that botnet were out of the criminals' control. The number of infected computers had fallen by 31%.<Cite id="update" /> The two sentences describe different things. The network had lost its head at once. The devices were still infected, and cleaning them went slowly.
+
+Conficker shows how slowly. Six years after its names had been taken over, nearly a million machines were still infected.<Cite id="delft" /> They took no orders any more, but the holes through which the worm had come were open. A sinkhole ends the control. The cleaning is up to each owner.
+
+## What stops the recruiting
+
+For a single device the steps are short. Disconnect it, restart it, change the password, and only then connect it again. Switch off remote access that you do not need, and install updates.<Cite id="cisa" /> For a company it helps to keep cameras and printers in a network of their own, and to notice when one of them starts to contact thousands of strangers.
+
+But millions of owners will never read such advice, and the fault was made earlier, in the factory. Since 29 April 2024 the United Kingdom has forbidden weak default passwords such as "admin" on connected consumer products, and the government named Mirai as an example of the harm.<Cite id="uk" /> That is the point at which one decision protects every buyer.
+
+## What to take with you
+
+In a report about a botnet, look for the two problems again. How did it recruit? How did it stay in touch? The first tells you what the owners or the makers could have done, and the second what the police could do. And read the numbers with care. "Taken down" usually means that the orders have stopped. It seldom means that the devices are clean.
