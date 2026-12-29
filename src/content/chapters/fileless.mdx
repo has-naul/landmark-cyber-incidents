@@ -1,0 +1,200 @@
+---
+title: Fileless malware
+section: malware
+lead: "Some attacks never place a harmful program on the disk, so a scanner that checks files has nothing to find. This chapter explains where the code is instead, what it still leaves behind, and why the word fileless promises more than it keeps."
+attack: [T1027.011, T1620, T1059.001]
+related: [living-off-the-land, rootkit, infostealer]
+sources:
+  - id: kaspfile
+    title: "Fileless attacks against enterprise networks"
+    publisher: "Kaspersky, Securelist"
+    date: '2017-02-08'
+    url: https://securelist.com/fileless-attacks-against-enterprise-networks/77403
+    accessed: '2026-12-29'
+    kind: research
+  - id: kasppdf
+    title: "Fileless attacks against enterprise networks (PDF)"
+    publisher: "Kaspersky"
+    date: '2017-02'
+    url: http://media.kaspersky.com/en/business-security/fileless-attacks-against-enterprise-networks.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: cyberscoop
+    title: "New malware works only in memory, leaves no trace"
+    publisher: "CyberScoop"
+    date: '2017-02-09'
+    url: https://cyberscoop.com/kaspersky-fileless-malware-memory-attribution-detection
+    accessed: '2026-12-29'
+    kind: news
+  - id: t1620
+    title: "T1620 Reflective Code Loading"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1620/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1059
+    title: "T1059.001 PowerShell"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1059/001/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: atmitch
+    title: "ATMitch: remote administration of ATMs"
+    publisher: "Kaspersky, Securelist"
+    date: '2017-04-04'
+    url: https://securelist.com/atmitch-remote-administration-of-atms/77918
+    accessed: '2026-12-29'
+    kind: research
+  - id: msfile
+    title: "Fileless threats"
+    publisher: "Microsoft Learn"
+    url: https://learn.microsoft.com/en-us/defender-endpoint/malware/fileless-threats
+    accessed: '2026-12-29'
+    kind: reference
+  - id: gdata
+    title: "Poweliks: the persistent malware without a file"
+    publisher: "G DATA"
+    date: '2014-07-31'
+    url: https://blog.gdatasoftware.com/2014/07/23947-poweliks-the-persistent-malware-without-a-file
+    accessed: '2026-12-29'
+    kind: research
+  - id: carvey
+    title: "The Myth of \"Fileless\" Malware"
+    publisher: "Windows Incident Response"
+    date: '2024-06-03'
+    url: https://windowsir.blogspot.com/2024/06/the-myth-of-fileless-malware.html
+    accessed: '2026-12-29'
+    kind: research
+  - id: t1027
+    title: "T1027.011 Fileless Storage"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1027/011/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: zeltser
+    title: "The History of Fileless Malware - Looking Beyond the Buzzword"
+    publisher: "Lenny Zeltser"
+    date: '2018-10-12'
+    url: https://zeltser.com/fileless-malware-beyond-buzzword
+    accessed: '2026-12-29'
+    kind: research
+  - id: keeping
+    title: "Keeping PowerShell: Security Measures to Use and Embrace (PDF)"
+    publisher: "NSA, CISA, NCSC-UK and NCSC-NZ"
+    date: '2022-06-22'
+    url: https://media.defense.gov/2022/Jun/22/2003021689/-1/-1/1/CSI_KEEPING_POWERSHELL_SECURITY_MEASURES_TO_USE_AND_EMBRACE_20220622.PDF
+    accessed: '2026-12-29'
+    kind: primary
+  - id: amsi
+    title: "How AMSI helps you defend against malware"
+    publisher: "Microsoft Learn"
+    url: https://learn.microsoft.com/en-us/windows/win32/amsi/how-amsi-helps
+    accessed: '2026-12-29'
+    kind: reference
+  - id: pslog
+    title: "about_Logging"
+    publisher: "Microsoft Learn"
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging?view=powershell-5.1
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+The security staff of a bank found something in the memory of a server that should not have been there. The server was a domain controller, the machine that decides who may log in. In its memory was Meterpreter, a tool that lets someone control a computer from a distance. There was no matching program on the disk.<Cite id="kaspfile" />
+
+The bank asked Kaspersky for help. The company then looked for the same signs elsewhere and in February 2017 reported more than 100 affected company networks.<Cite id="kaspfile" /> A longer version of the report spoke of more than 140.<Cite id="kasppdf" /> Among them were banks, telecom companies and governments in 40 countries.<Cite id="cyberscoop" /> The press wrote about invisible malware. The report itself shows something more interesting, namely how it was found.
+
+## What a file scanner looks at
+
+A classic virus scanner reads files. When you open or save one, it compares the content with known harmful patterns and stops the ones that match. That works as long as the harmful program is a file at some moment.
+
+A computer does not run files, however. It loads a program into memory and runs it there, as the chapter on <Ch id="how-programs-run">how programs run</Ch> explains. Usually the memory is filled from a file. It can also be filled from the network, by a program that is already running. ATT&amp;CK calls one form of this T1620, Reflective Code Loading.<Cite id="t1620" /> The harmful code runs, and the disk never saw it.
+
+The program that does the loading can be a normal part of Windows. One example is <Note term="PowerShell">A command line and script language that comes with Windows. Administrators use it to manage many computers with short programs.</Note>. It can fetch text from the network and run it at once. ATT&amp;CK lists its use by attackers as T1059.001.<Cite id="t1059" /> A scanner that only asks whether PowerShell is a harmful file gets the correct answer: no.
+
+## The bank cases of 2017
+
+Kaspersky could put the steps together. The attackers had passwords of administrators and of accounts that services use. They used a standard Windows tool to create a new service on other machines. The command of that service started PowerShell with a script. The script reserved memory and loaded Meterpreter into it. With another standard tool the attackers forwarded the traffic, so that they could control the machine from outside.<Cite id="kaspfile" />
+
+<Film film="fileless-in-memory" title="Where the code is, and what is left after a restart" lead="Follow the harmful code from the network into memory. Then watch what a restart removes and what it does not." />
+
+Who it was stayed open. Kaspersky wrote that naming the attackers was almost impossible, because the tools were public and the web addresses no longer had owners on record. It named two known groups whose methods came closest, but it also said that it could not confirm that one group was behind all cases.<Cite id="kaspfile" />
+
+In April 2017 the company described what the attackers were after in one Russian bank. They controlled cash machines from a distance and made them pay out money. This part did use files. The attackers deleted them, but two log files stayed, and with them the names of the deleted programs.<Cite id="atmitch" /> Even in the best-known fileless attack there were files in the end.
+
+## Where the traces are
+
+"Nothing on the disk" is almost never the whole truth. Each step of the attack touched something that keeps a record.
+
+<RefTable caption="What an attack without its own files leaves behind">
+
+| Place | What can be found there | How long it stays |
+| --- | --- | --- |
+| Memory | The code itself, open connections | Until the computer is switched off or restarted |
+| Registry | Commands that start with the system or as a service | Until somebody removes them |
+| Event logs | New services, logins, scripts that ran | Until old entries are overwritten |
+| Network records | Connections to unusual addresses | As long as the company keeps them |
+| Disk | Remains of deleted or temporary files | Until other data is written over them |
+
+</RefTable>
+
+Kaspersky gives a similar picture. After one restart the memory is useless for an investigation. Logs are overwritten after some months. Remains on a hard disk may last up to a year, depending on how much the machine is used.<Cite id="kaspfile" />
+
+This changes the first reaction. Many people restart a computer that behaves strangely. Here that destroys the best evidence and does not remove the attacker, because the command in the <Note term="registry">A database in which Windows keeps settings, for example which programs and services start with the system. It is stored on the disk.</Note> starts everything again. It is better to cut the machine off from the network, leave it running and have the memory copied.
+
+## A word that misleads
+
+What does fileless mean, then? Microsoft says plainly that there is no single definition. It sorts the threats into three groups.<Cite id="msfile" />
+
+- **No file activity at all.** The code arrives over the network and stays in memory, or it sits in the device's own hardware. This is rare.
+- **No harmful file written directly.** The code hides in something that the system stores anyway, for example the registry. The bank cases belong here.
+- **Files needed as a start.** A document or shortcut begins the chain, and the rest happens in memory.
+
+The second group shows the problem. In 2014 the company G DATA described Poweliks, a program that lived only in the registry and survived every restart. The company called it persistent malware without a file.<Cite id="gdata" /> But the registry is itself kept in files on the disk, as the investigator Harlan Carvey points out.<Cite id="carvey" /> ATT&amp;CK's name for this is T1027.011, Fileless Storage.<Cite id="t1027" /> What is meant is that no separate, harmful file exists that you could scan or delete.
+
+The word is older than PowerShell. It was used around 2001 for the worm Code Red, which existed only in memory and disappeared with a restart. Lenny Zeltser, who traced its history, notes that "fileless malware sometimes has files".<Cite id="zeltser" /> When you read the word in a report, ask two things. Where is the code while it runs? And what starts it again tomorrow?
+
+## How it differs from living off the land
+
+The two terms are often used as if they were the same. Fileless is about the place of the harmful code: in memory or in a setting, and not in a file of its own. <Ch id="living-off-the-land">Living off the land</Ch> is about whose tools are used: those that are already there.
+
+An attacker can do one without the other. A program loaded from the network into memory is fileless, but it is still the attacker's own program. Someone who copies a password database with a built-in Windows tool brings no program at all, and yet writes a file. The bank cases were both. PowerShell and the service tool belonged to Windows. Meterpreter did not, and it was only in memory.
+
+## Reading what the system wrote down
+
+If the trace is a service with a strange command, a defender can search for just that. The rule below looks at three made-up events about new services. It marks those that start a script program with encoded text, and it decodes the text for the person who will read the warning. The hidden command here only prints a word.
+
+<CodeBlock caption="A detection rule for suspicious new services, in Python">
+
+```python
+import base64, re
+
+hidden = base64.b64encode("Write-Output hello".encode("utf-16-le")).decode()
+events = [  # made up: (computer, name of the new service, its command)
+    ("pc-14",  "PrinterHelp", r"C:\Program Files\Printer\help.exe"),
+    ("file-1", "Backup",      r"powershell.exe -File C:\Scripts\backup.ps1"),
+    ("dc-1",   "xkqzt",       "powershell.exe -EncodedCommand " + hidden),
+]
+
+script_program = re.compile(r"powershell|wscript|mshta", re.I)
+encoded = re.compile(r"[A-Za-z0-9+/=]{40,}")
+
+for computer, name, command in events:
+    text = encoded.search(command)
+    if script_program.search(command) and text:
+        plain = base64.b64decode(text.group()).decode("utf-16-le")
+        print(f"{computer}: service {name} hides the command: {plain}")
+```
+
+</CodeBlock>
+
+Only the third event is reported. The second also uses PowerShell, but openly and with a script that can be read. A real rule needs exceptions, because some honest programs use encoded commands as well. The rule also says nothing about a computer whose events nobody collects.
+
+## What helps
+
+Do not remove PowerShell. The security agencies of the United States, the United Kingdom and New Zealand advise against it, because defenders need the tool too. They advise to limit who may use it and to record what it does.<Cite id="keeping" />
+
+Two features matter most. The first is <Note term="AMSI">Antimalware Scan Interface. A connection in Windows through which PowerShell and other programs hand a script to the virus scanner just before it runs.</Note>. It lets the scanner see a script in memory after its disguise has been removed.<Cite id="amsi" /> The second is script block logging. PowerShell then writes the scripts it runs into the event log, under number 4104.<Cite id="pslog" /> The agencies note that the full version of this logging is switched off by default.<Cite id="keeping" /> Somebody has to turn it on before the attack.
+
+Send the logs to another machine at once, so that they outlive both the restart and an attacker who cleans up. Pay special attention to domain controllers. And practise how to copy the memory of a running computer, because in a real case there is no time to learn it.
+
+Take along a simple correction. Malware of this kind can be seen, but from a different place. The scanner looked at the files. The bank's staff looked at the memory, and there it was.

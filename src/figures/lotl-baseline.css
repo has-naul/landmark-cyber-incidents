@@ -1,0 +1,76 @@
+.lotl-baseline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  gap: 20px 36px;
+  margin-top: 12px;
+}
+.lotl-baseline fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.lotl-baseline legend {
+  color: var(--stage-soft);
+  padding: 0;
+  margin-bottom: 6px;
+}
+.lotl-baseline label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: #fff;
+  cursor: pointer;
+}
+.lotl-baseline input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--yellow);
+}
+.lotl-baseline .sum b {
+  color: var(--yellow);
+  font-size: 24px;
+}
+.lotl-baseline table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #fff;
+  font-size: 16px;
+}
+.lotl-baseline th,
+.lotl-baseline td {
+  text-align: left;
+  padding: 6px 10px;
+  height: 36px;
+  border-bottom: 2px solid var(--stage-lit);
+}
+.lotl-baseline th {
+  color: var(--stage-soft);
+  font-weight: 500;
+}
+.lotl-baseline .real td {
+  background: var(--hot);
+  color: #2a0b04;
+  font-weight: 600;
+}
+.lotl-baseline .false td {
+  background: var(--pale);
+  color: var(--dark);
+}
+@media (max-width: 820px) {
+  .lotl-baseline {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .lotl-baseline table {
+    font-size: 14px;
+  }
+  .lotl-baseline th,
+  .lotl-baseline td {
+    padding: 6px 4px;
+  }
+}

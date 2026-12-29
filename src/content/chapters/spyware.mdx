@@ -1,0 +1,244 @@
+---
+title: Spyware
+section: malware
+lead: "Spyware watches someone without their knowledge and sends what it sees to another person. This chapter follows one product, Pegasus, from a text message in 2016 to a court judgment in 2025, and looks at the traces that give such programs away."
+attack: [T1664, T1429, T1636]
+related: [zero-days, infostealer, fileless]
+sources:
+  - id: mansoor
+    title: "The Million Dollar Dissident: NSO Group's iPhone Zero-Days used against a UAE Human Rights Defender"
+    publisher: "The Citizen Lab"
+    date: '2016-08-24'
+    url: https://citizenlab.ca/2016/08/million-dollar-dissident-iphone-zero-day-nso-group-uae/
+    accessed: '2026-12-29'
+    kind: research
+  - id: s0289
+    title: "Pegasus for iOS, S0289"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/software/S0289/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: nso
+    title: "Transparency and Responsibility Report 2024 (PDF)"
+    publisher: "NSO Group"
+    date: '2025'
+    url: https://www.nsogroup.com/wp-content/uploads/2025/02/2024-Transparency-and-Responsibility-Report.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ftc
+    title: "FTC Bans SpyFone and CEO from Surveillance Business and Orders Company to Delete All Secretly Stolen Data"
+    publisher: "US Federal Trade Commission"
+    date: '2021-09-01'
+    url: https://ftc.gov/news-events/press-releases/2021/09/ftc-bans-spyfone-and-ceo-from-surveillance-business
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ncscspy
+    title: "The threat from commercial cyber proliferation"
+    publisher: "UK National Cyber Security Centre"
+    date: '2023-04-19'
+    url: https://www.ncsc.gov.uk/report/commercial-cyber-proliferation-assessment
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ftc25
+    title: "FTC Denies Petition from SpyFone App CEO to Vacate 2021 Order"
+    publisher: "US Federal Trade Commission"
+    date: '2025-12-08'
+    url: https://www.ftc.gov/news-events/news/press-releases/2025/12/ftc-denies-petition-spyfone-app-ceo-vacate-2021-order
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1664
+    title: "T1664 Exploitation for Initial Access"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1664/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: p0
+    title: "A deep dive into an NSO zero-click iMessage exploit: Remote Code Execution"
+    publisher: "Google Project Zero"
+    date: '2021-12-15'
+    url: https://projectzero.google/2021/12/a-deep-dive-into-nso-zero-click.html
+    accessed: '2026-12-29'
+    kind: research
+  - id: amnesty
+    title: "Forensic Methodology Report: How to catch NSO Group's Pegasus"
+    publisher: "Amnesty International"
+    date: '2021-07-18'
+    url: https://www.amnesty.org/en/latest/research/2021/07/forensic-methodology-report-how-to-catch-nso-groups-pegasus
+    accessed: '2026-12-29'
+    kind: research
+  - id: peer
+    title: "Independent Peer Review of Amnesty International's Forensic Methods for Identifying Pegasus Spyware"
+    publisher: "The Citizen Lab"
+    date: '2021-07-18'
+    url: https://citizenlab.ca/2021/07/amnesty-peer-review
+    accessed: '2026-12-29'
+    kind: research
+  - id: mvt
+    title: "Mobile Verification Toolkit"
+    publisher: "MVT Project, GitHub"
+    url: https://github.com/mvt-project/mvt
+    accessed: '2026-12-29'
+    kind: reference
+  - id: hrw
+    title: "UAE: Ahmed Mansoor's 15-Year Sentence Upheld"
+    publisher: "Human Rights Watch"
+    date: '2025-03-07'
+    url: https://www.hrw.org/news/2025/03/07/uae-ahmed-mansoors-15-year-sentence-upheld
+    accessed: '2026-12-29'
+    kind: primary
+  - id: commerce
+    title: "Commerce Adds NSO Group and Other Foreign Companies to Entity List for Malicious Cyber Activities"
+    publisher: "US Department of Commerce"
+    date: '2021-11-03'
+    url: https://www.commerce.gov/news/press-releases/2021/11/commerce-adds-nso-group-and-other-foreign-companies-entity-list
+    accessed: '2026-12-29'
+    kind: primary
+  - id: court24
+    title: "WhatsApp v. NSO Group, order on summary judgment (PDF)"
+    publisher: "US District Court, Northern District of California"
+    date: '2024-12-20'
+    url: https://www.govinfo.gov/content/pkg/USCOURTS-cand-4_19-cv-07123/pdf/USCOURTS-cand-4_19-cv-07123-24.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: judgment
+    title: "WhatsApp v. NSO Group, final judgment (PDF)"
+    publisher: "US District Court, Northern District of California"
+    date: '2025-11-12'
+    url: https://www.govinfo.gov/content/pkg/USCOURTS-cand-4_19-cv-07123/pdf/USCOURTS-cand-4_19-cv-07123-44.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: reutinj
+    title: "US court orders spyware company NSO to stop targeting WhatsApp, reduces damages"
+    publisher: "Reuters"
+    date: '2025-10-18'
+    url: https://www.reuters.com/sustainability/society-equity/us-court-orders-spyware-company-nso-stop-targeting-whatsapp-reduces-damages-2025-10-18
+    accessed: '2026-12-29'
+    kind: news
+  - id: docket
+    title: "WhatsApp Inc. v. NSO Group Technologies Limited, docket 25-7380"
+    publisher: "CourtListener"
+    date: '2026'
+    url: https://www.courtlistener.com/docket/72225369/whatsapp-et-al-v-nso-group-technologies-limited-et-al
+    accessed: '2026-12-29'
+    kind: primary
+  - id: apple
+    title: "About Lockdown Mode"
+    publisher: "Apple"
+    url: https://support.apple.com/en-us/105120
+    accessed: '2026-12-29'
+    kind: primary
+  - id: threat
+    title: "About Apple threat notifications and protecting against mercenary spyware"
+    publisher: "Apple"
+    date: '2026-08-13'
+    url: https://support.apple.com/en-us/102174
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ftcwhat
+    title: "Stalkerware: What To Know"
+    publisher: "US Federal Trade Commission"
+    date: '2021-05-10'
+    url: https://consumer.ftc.gov/articles/stalkerware-what-know
+    accessed: '2026-12-29'
+    kind: primary
+---
+
+On 10 August 2016 Ahmed Mansoor, a human rights defender in the United Arab Emirates, received a text message. It promised "new secrets" about people tortured in the country's prisons, and it had a link. A second message came the next day. Mansoor did not tap. He sent both messages to the Citizen Lab, a research group at the University of Toronto.<Cite id="mansoor" />
+
+He had reasons for being careful. In 2011 and 2012 he had already been targeted with spyware from two other companies.<Cite id="mansoor" /> The researchers opened the link on a test phone of their own and watched what happened. It was an ordinary iPhone with nothing changed on it. One page visit was enough to take it over.
+
+## Why a phone is the best place to listen
+
+A phone lies on the table in meetings and on the nightstand at home. It has a microphone, two cameras and a satellite receiver. It also holds messages, photos, contacts and a calendar. A person who controls the phone does not need to plant anything in the room.
+
+The program found by the Citizen Lab could use the camera and the microphone, record calls made with WhatsApp and Viber, log messages from chat apps and follow the phone's movements.<Cite id="mansoor" /> Encrypted chat apps do not help against this. Their <Note term="end-to-end encryption">Messages are locked on the sender's device and unlocked only on the receiver's. The company in between cannot read them.</Note> protects a message on its way. On the phone itself the message must be readable, because you want to read it. Spyware reads it in the same place as you do.
+
+MITRE ATT&amp;CK describes these abilities one by one. The page for Pegasus on iPhones lists, among others, T1429, Audio Capture, and T1636, for call logs and contacts.<Cite id="s0289" />
+
+## Three kinds of buyer
+
+The word spyware covers programs that differ a lot in price and in who uses them.
+
+<RefTable caption="Three kinds of spyware, by who buys it">
+
+| Kind | Who uses it | How it gets onto the phone | Example |
+| --- | --- | --- | --- |
+| Commercial spyware | Governments that buy from a company | Through flaws in the phone, from a distance | Pegasus<Cite id="nso" /> |
+| Stalkerware | A partner, relative or other person nearby | Often by someone who has the phone in their hands | SpyFone<Cite id="ftc" /> |
+| Data thieves | Criminals who want logins to sell | Through a download on a computer | See <Ch id="infostealer">infostealers</Ch> |
+
+</RefTable>
+
+The first kind is an industry. The UK's National Cyber Security Centre estimated in 2023 that at least 80 countries had bought such software in the previous ten years.<Cite id="ncscspy" /> It also judged it almost certain that some states had used it against journalists, activists, political opponents and foreign officials.<Cite id="ncscspy" />
+
+The second kind reaches far more ordinary lives. In 2021 the US Federal Trade Commission banned the maker of SpyFone from the surveillance business. According to its complaint, buyers of the app could secretly follow the photos, messages, web history and location of the person whose phone it was on.<Cite id="ftc" /> The head of the company asked for the ban to be lifted. The commission refused in December 2025.<Cite id="ftc25" />
+
+## The chain behind one tap
+
+A web page should not be able to take over a phone. The browser runs in a closed-off part of the system, and the core of the system checks what each program may do. The link sent to Mansoor led to a page that broke through these layers one after another. It used three flaws. The first was in the browser. The second revealed where the core of the system sat in memory, and the third gave control over it. The researchers called the set Trident.<Cite id="mansoor" />
+
+Apple did not know about any of the three. Such flaws are called <Ch id="zero-days">zero-days</Ch>. Apple released a repair about ten days after it was told.<Cite id="mansoor" /> ATT&amp;CK files this way in as T1664, Exploitation for Initial Access.<Cite id="t1664" />
+
+Trident still needed a person to tap. Later versions did not. In 2021 the Citizen Lab found an attack on the phone of a Saudi activist, and Google's Project Zero took it apart. The file arrived through iMessage and had a name ending in .gif, but it was a PDF. The phone opened it by itself to prepare a preview, before any message was shown. Inside was an image in an old format for scanned pages. More than 70,000 drawing commands in it were arranged so that together they behaved like a small computer.<Cite id="p0" />
+
+<Film film="pegasus-two-ways-in" title="Two ways into the same phone" lead="With the first, the owner still has a choice. With the second there is no moment to decide." />
+
+An attack of the second sort is called <Note term="zero-click">An attack that works without any action by the victim. The phone processes a message or a call by itself, and the flaw is in that processing.</Note>. It changes the advice you can give. "Do not tap on strange links" was right for Mansoor. For a target of a zero-click attack it is no help at all.
+
+## What the spyware forgot to delete
+
+Expensive spyware tries to remove its traces. In 2021 Amnesty International published how it finds them anyway. An iPhone keeps small databases about its own work. One of them records which programs used the network and how much. Amnesty found a program called "bh" in these records, active right after the phones had visited addresses that belonged to Pegasus.<Cite id="amnesty" />
+
+On some phones the name had been removed from the list of programs. The entries in a second table, which holds the network use, were still there. They pointed to a program that no longer existed. Amnesty had not seen that kind of mismatch on phones that were clean.<Cite id="amnesty" /> The Citizen Lab reviewed the methods independently and called them sound.<Cite id="peer" />
+
+<Stage figure="spyware-traces" title="A deleted name, and the entry that stayed" lead="Two small tables, made up for this page. Switch to the cleaned phone and look for the row without a name.">
+Table 1 names four programs, numbered 11 to 14. Table 2 says how much each one sent. After the spyware has deleted its own name, table 2 still says that number 13 sent 38.6 MB, and nothing in table 1 explains who that was.
+</Stage>
+
+The same check is a short question to a database. This is a defender's tool, and it runs on the made-up numbers from the figure.
+
+<CodeBlock caption="Finding network use without a program, in Python">
+
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.executescript("""
+  CREATE TABLE program (id INTEGER, name TEXT);
+  CREATE TABLE traffic (program_id INTEGER, sent_mb REAL);
+  INSERT INTO program VALUES (11, 'mail'), (12, 'photos'), (14, 'maps');
+  INSERT INTO traffic VALUES (11, 2.1), (12, 0.4), (13, 38.6), (14, 1.2);
+""")
+
+rows = db.execute("""
+  SELECT program_id, sent_mb FROM traffic
+  LEFT JOIN program ON program.id = traffic.program_id
+  WHERE program.name IS NULL
+""")
+for number, sent in rows:
+    print(f"program {number} sent {sent} MB and has no name")
+```
+
+</CodeBlock>
+
+A real examination compares many more records and also looks for known addresses and names. Amnesty released its tool for this, the Mobile Verification Toolkit. Its makers warn that public signs of infection are not enough to call a phone clean.<Cite id="mvt" /> A match says a lot. No match says little.
+
+## Who says what about Pegasus
+
+Pegasus is made by NSO Group, a company in Israel. The Citizen Lab wrote in 2016 that the evidence pointed to the UAE government as the likely operator in Mansoor's case.<Cite id="mansoor" /> That is a careful sentence, and it says nothing about proof in court. Mansoor himself was sentenced to ten years in prison in 2018, on charges related to his use of social media. In 2025 a further sentence of 15 years was upheld.<Cite id="hrw" />
+
+NSO says that it does not operate Pegasus. According to its own report it sells licences only to vetted intelligence and law enforcement agencies, never has access to the data they collect, and needs approval from the Israeli defence ministry for its exports. It says the product is for fighting terrorism and serious crime.<Cite id="nso" /> The US government took another view. In November 2021 it put NSO on its <Note term="Entity List">A list kept by the US Department of Commerce. American companies need a licence before they may sell technology to a company on it.</Note>. It cited evidence that the tools had been used to target officials, journalists, activists and others.<Cite id="commerce" />
+
+One case has been tested before a court in detail. WhatsApp sued NSO in October 2019 and said that about 1,400 phones had been attacked through its service. NSO answered that its clients operated the system. In December 2024 a federal judge in California found no merit in NSO's arguments and held it liable under computer crime laws and for breach of contract.<Cite id="court24" />
+
+A jury then awarded WhatsApp almost 168 million dollars. The judge reduced the total to about 4.4 million, and in November 2025 she forbade NSO permanently to target WhatsApp.<Cite id="judgment" /> NSO pointed out that the order does not bind its customers.<Cite id="reutinj" /> It appealed. The request to pause the order was refused in January 2026, and the docket showed no decision on the appeal when this page was written.<Cite id="docket" />
+
+## What you can do about it
+
+The right advice depends on which of the three kinds you fear.
+
+- **For everyone:** install updates quickly. The three flaws of 2016 stopped working on every phone that had the repair.
+- **If you may be a target of a state:** Apple's Lockdown Mode switches off features that such attacks have used. Apple says that very few people need it, and that some things will no longer work.<Cite id="apple" /> Apple also sends notifications to people it believes were attacked.<Cite id="threat" /> Take such a warning to specialists, and do not wipe the phone first. The traces are on it.
+- **If you fear someone close to you:** signs can be a battery that drains fast or a sudden rise in data use. Removing the app may alert the person who installed it. The Federal Trade Commission advises to think about safety first and to get help from a domestic violence advocate, using another device.<Cite id="ftcwhat" />
+
+What stays with you from this chapter should be the two tables. A program can delete its own name and still overlook a record somewhere else. The more a system writes down, and the longer it keeps it, the harder it is to be invisible. The same idea returns with <Ch id="fileless">fileless malware</Ch>.

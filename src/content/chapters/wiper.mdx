@@ -1,0 +1,255 @@
+---
+title: Wipers
+section: malware
+lead: "A wiper destroys data, and nobody can pay to get it back. This chapter shows what exactly is destroyed on a disk, why some wipers pretend to be ransomware, and how two companies with tens of thousands of dead computers recovered."
+attack: [T1485, T1561.002]
+related: [ransomware, worm, who-attacks-and-why]
+sources:
+  - id: spa
+    title: "Saudi Aramco Restarts All Main Internal Network Services Impacted By A Malicious Virus"
+    publisher: "Saudi Press Agency"
+    date: '2012-08-27'
+    url: https://www.spa.gov.sa/1024835
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cnn
+    title: "The inside story of the biggest hack in history"
+    publisher: "CNN, at WTKR"
+    date: '2015-08-06'
+    url: https://www.wtkr.com/2015/08/06/the-inside-story-of-the-biggest-hack-in-history
+    accessed: '2026-12-29'
+    kind: news
+  - id: symantec
+    title: "The Shamoon Attacks"
+    publisher: "Symantec"
+    date: '2012-08-16'
+    url: https://community.broadcom.com/symantecenterprise/communities/community-home/librarydocuments/viewdocument?CommunityKey=1ecf5f55-9545-44d6-b0f4-4e4a7f5f5e68&DocumentKey=281521ea-2d18-4bf9-9e88-8b1dc41cfdb6&tab=librarydocuments
+    accessed: '2026-12-29'
+    kind: research
+  - id: kasp2
+    title: "Shamoon The Wiper: Further Details (Part II)"
+    publisher: "Kaspersky, Securelist"
+    date: '2012-09-11'
+    url: https://securelist.com/shamoon-the-wiper-in-details/57784/
+    accessed: '2026-12-29'
+    kind: research
+  - id: t1485
+    title: "T1485 Data Destruction"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1485/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1561
+    title: "T1561.002 Disk Structure Wipe"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1561/002/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: reutaramco
+    title: "Saudi Aramco says most damage from computer attack fixed"
+    publisher: "Reuters"
+    date: '2012-08-26'
+    url: https://www.reuters.com/article/technology/saudi-aramco-says-most-damage-from-computer-attack-fixed-idUSBRE87P0B0
+    accessed: '2026-12-29'
+    kind: news
+  - id: survival
+    title: "The Cyber Attack on Saudi Aramco"
+    publisher: "Survival"
+    date: '2013'
+    url: https://tandfonline.com/doi/full/10.1080/00396338.2013.784468
+    accessed: '2026-12-29'
+    kind: research
+  - id: nyt
+    title: "In Cyberattack on Saudi Firm, U.S. Sees Iran Firing Back"
+    publisher: "The New York Times"
+    date: '2012-10-23'
+    url: https://www.nytimes.com/2012/10/24/business/global/cyberattack-on-saudi-oil-firm-disquiets-us.html
+    accessed: '2026-12-29'
+    kind: news
+  - id: panetta
+    title: "Remarks by Secretary Panetta on Cybersecurity to the Business Executives for National Security, New York City"
+    publisher: "US Department of Defense"
+    date: '2012-10-11'
+    url: https://content.govdelivery.com/accounts/USDOD/bulletins/571813
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ap
+    title: "Iran hackers behind Gulf oil cyberattacks, U.S. says"
+    publisher: "AP, at MPR News"
+    date: '2012-10-12'
+    url: https://www.mprnews.org/story/2012/10/12/iran-hackers-behind-gulf-oil-cyberattacks-us-says
+    accessed: '2026-12-29'
+    kind: news
+  - id: eset
+    title: "IsaacWiper and HermeticWizard: New wiper and worm targeting Ukraine"
+    publisher: "ESET"
+    date: '2022-03-01'
+    url: https://www.eset.com/blog/en/research/isaacwiper-hermeticwizard-wiper-worm-targeting-ukraine
+    accessed: '2026-12-29'
+    kind: research
+  - id: viasat
+    title: "KA-SAT Network cyber attack overview"
+    publisher: "Viasat"
+    date: '2022-03-30'
+    url: https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview
+    accessed: '2026-12-29'
+    kind: primary
+  - id: acid
+    title: "AcidRain | A Modem Wiper Rains Down on Europe"
+    publisher: "SentinelOne"
+    date: '2022-03-31'
+    url: https://www.sentinelone.com/labs/acidrain-a-modem-wiper-rains-down-on-europe
+    accessed: '2026-12-29'
+    kind: research
+  - id: doj
+    title: "United States v. Andrienko and others, indictment (PDF)"
+    publisher: "US Department of Justice"
+    date: '2020-10-15'
+    url: https://www.justice.gov/archives/opa/press-release/file/1328521/dl?inline=
+    accessed: '2026-12-29'
+    kind: primary
+  - id: securewipe
+    title: "ExPetr/Petya/NotPetya is a Wiper, Not Ransomware"
+    publisher: "Kaspersky, Securelist"
+    date: '2017-06-28'
+    url: https://securelist.com/expetrpetyanotpetya-is-a-wiper-not-ransomware/78902
+    accessed: '2026-12-29'
+    kind: research
+  - id: dojpr
+    title: "Six Russian GRU Officers Charged in Connection with Worldwide Deployment of Destructive Malware and Other Disruptive Actions in Cyberspace"
+    publisher: "US Department of Justice"
+    date: '2020-10-19'
+    url: https://www.justice.gov/archives/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and
+    accessed: '2026-12-29'
+    kind: primary
+  - id: wired
+    title: "The Untold Story of NotPetya, the Most Devastating Cyberattack in History"
+    publisher: "WIRED"
+    date: '2018-08-21'
+    url: https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world
+    accessed: '2026-12-29'
+    kind: news
+  - id: sipa
+    title: "NotPetya: A Columbia University Case Study (PDF)"
+    publisher: "Columbia SIPA"
+    date: '2021'
+    url: https://www.sipa.columbia.edu/sites/default/files/2022-11/NotPetya%20Final.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: ncsc
+    title: "Offline backups in an online world"
+    publisher: "UK National Cyber Security Centre"
+    date: '2019-08-13'
+    url: https://www.ncsc.gov.uk/blog-post/offline-backups-in-an-online-world
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cisaback
+    title: "#StopRansomware Guide"
+    publisher: "US Cybersecurity and Infrastructure Security Agency"
+    url: https://www.cisa.gov/stopransomware/ransomware-guide
+    accessed: '2026-12-29'
+    kind: primary
+---
+
+On the morning of 15 August 2012 computers at Saudi Aramco, the state oil company of Saudi Arabia, began to fail. The company later said that about 30,000 workstations had been affected.<Cite id="spa" /> The date fell in Ramadan, when many employees were away.<Cite id="cnn" />
+
+The program behind it was named Shamoon. The security company Symantec described it the next day. Shamoon overwrote files with a piece of a picture, then overwrote the part of the disk that a computer needs for starting. It asked for nothing. A small extra part only reported back how many files it had destroyed.<Cite id="symantec" />
+
+## Three ways to destroy a disk
+
+To see what a wiper does you need a rough idea of a disk. A disk is a long row of numbered blocks. The first block holds the <Note term="master boot record">The first block of a disk on older computers. It says how the disk is divided and where the system starts. Newer computers use another format for the same purpose.</Note>. Another area holds an index, which says which blocks belong to which file. The rest is the content.
+
+Deleting a file normally touches only the index. The line for that file is removed and its blocks are marked as free. The content stays until something else is written there, which is why recovery programs work. A wiper overwrites. Then the old content is gone, and no program can calculate it back.
+
+It does not have to overwrite much. Kaspersky took Shamoon apart and found that on a test disk of 3 GB it wrote 192 kilobytes, skipped ahead to the next 16-megabyte step, and wrote again.<Cite id="kasp2" /> That is about 1.2 percent of the disk. A thief of data needs time to copy everything. Someone who only wants to destroy is done much sooner.
+
+<Stage figure="wiper-disk" title="How little is needed" lead="A toy disk with 53 blocks and four files. Compare what is overwritten with what can still be used.">
+The toy disk has 1 start record, 4 lines of index and 4 files of 12 blocks. Overwriting the start record touches 1 block of 53, and the computer no longer starts, although every file is still there. Overwriting 9 blocks also takes the index and the beginning of each file. Only a copy elsewhere helps after all 53 are gone.
+</Stage>
+
+The toy leaves things out. Real disks keep some copies of their index, and specialists can sometimes rebuild files from fragments. On modern solid-state disks even deleted data may disappear quickly, because the disk clears free blocks by itself. ATT&amp;CK separates the two aims. T1485, Data Destruction, is about the files.<Cite id="t1485" /> T1561.002, Disk Structure Wipe, is about the part that makes the computer start.<Cite id="t1561" />
+
+## Two weeks on typewriters
+
+Shamoon copied itself to other computers through shared network folders. To write directly to the disk it used a driver with a valid signature from a legitimate company.<Cite id="symantec" /> The picture was a burning US flag, although a mistake in the program meant that only its first 1,024 bytes were used. Kaspersky's researcher found several such errors and called the authors "skillful amateurs".<Cite id="kasp2" /> The damage was no smaller for it.
+
+Aramco kept producing oil. It said that its production systems ran on separate, isolated networks.<Cite id="reutaramco" /> The offices had a harder time. A former adviser to the company told CNN that staff pulled cables out of servers at data centres all over the world, that reports were written on typewriters, and that tank trucks had to be turned away because the payment system was down. She also said that the company bought 50,000 hard drives at once.<Cite id="cnn" /> These details come from one person. The company's own statement was short: the main network services were back by 27 August.<Cite id="spa" />
+
+A study in the journal Survival gives nearly two weeks for the recovery. It adds that some drilling and production data was probably lost.<Cite id="survival" />
+
+## Who was it
+
+A group calling itself the "Cutting Sword of Justice" claimed the attack. US intelligence officials told the New York Times that Iran was behind it, but offered no specific evidence.<Cite id="nyt" /> The defence secretary at the time, Leon Panetta, called Shamoon "probably the most destructive attack that the private sector has seen to date".<Cite id="panetta" /> In that speech he did not directly say that Iran had done it.<Cite id="ap" /> Iran denied it.<Cite id="survival" /> No court has examined the question, so Iran remains the main suspect and not more than that.
+
+The possible motive is part of the story. In the years before, Iran's own nuclear programme had been attacked by the <Ch id="worm">worm</Ch> Stuxnet, and the study in Survival places Shamoon in that context.<Cite id="survival" />
+
+## Why a state would destroy instead of steal
+
+A criminal gains nothing from a dead disk. Wipers are therefore found where the damage itself is the aim, and that usually means a conflict between states. A wiper can hurt a country's economy without a shot. It can be denied. It can also be timed.
+
+On 23 February 2022, hours before Russian troops entered Ukraine, a wiper called HermeticWiper hit hundreds of computers in at least five Ukrainian organisations.<Cite id="eset" /> The next day tens of thousands of satellite modems in Europe stopped working after their memory had been overwritten.<Cite id="viasat" /> The modems served homes and companies far beyond Ukraine. In Germany 5,800 wind turbines lost their remote connection.<Cite id="acid" /> The effects of a wiper do not stop at the border that its author had in mind.
+
+## A wiper that looked like ransomware
+
+On 27 June 2017 a program spread through Ukraine and out into the world within hours. It had been hidden in an update of M.E.Doc, a Ukrainian tax program, which makes it a <Ch id="supply-chain">supply chain</Ch> attack too.<Cite id="doj" /> The screens showed a ransom note, with an amount and an address for the payment. It became known as NotPetya.
+
+<Ch id="ransomware">Ransomware</Ch> only works as a business if the victim can get the files back. For that, the attacker must be able to find the right key for each victim. NotPetya showed every victim a long identification code to send along with the money. Kaspersky found that this code was plain random data, with no connection to any key. Nobody could have used it to unlock anything, not even the authors.<Cite id="securewipe" />
+
+US prosecutors called the ransom note a ruse. They charged six officers of the Russian military intelligence service in 2020.<Cite id="dojpr" /> The charges have not been tested in court. According to the department, the losses of only three of the victims came to nearly one billion dollars.<Cite id="dojpr" />
+
+<RefTable caption="Wiper or ransomware? What to look at">
+
+| Question | Ransomware | Wiper dressed as ransomware |
+| --- | --- | --- |
+| Is there a key? | Yes, the attacker keeps it | None, or none that belongs to you |
+| Can the victim be told apart? | Yes, by a code linked to the key | In NotPetya the code was random<Cite id="securewipe" /> |
+| What does paying change? | Sometimes something | Nothing |
+| What gets you back to work? | Copies, sometimes a key | Copies only |
+
+</RefTable>
+
+## One computer in Ghana
+
+The shipping company Maersk was hit through one of its offices in Ukraine. According to WIRED it had to set up 4,000 servers and 45,000 PCs again in ten days.<Cite id="wired" />
+
+Most data could be restored from copies. One thing was missing. The company's roughly 150 <Note term="domain controller">A server that holds the accounts and passwords of a Windows network and decides who may log in where. Without one, nobody can log in.</Note> machines copied their data to each other. If one failed, another could take over. When all of them were wiped together, none was left to copy from.<Cite id="sipa" /> After a search the staff found a single one that had survived. It stood in Ghana, and a power cut had taken it off the network before the attack.<Cite id="wired" />
+
+That story contains the most useful lesson of this chapter. Copies that are connected to each other protect you against a broken machine. They do not protect you against a program that reaches all of them. The Ghana server survived because it was not connected, and nobody had planned that.
+
+## The difference in code
+
+This toy has a disk of four blocks and touches no real files. It shows why deleting and overwriting are different, and what restoring needs.
+
+<CodeBlock caption="Delete, overwrite and restore on a toy disk, in Python">
+
+```python
+index  = {"letter": [0, 1], "photo": [2, 3]}
+blocks = ["Dear", "Ana", "sky", "sea"]
+offline_copy = ({name: list(b) for name, b in index.items()}, list(blocks))
+
+def read(name):
+    if name not in index:
+        return "not in the index"
+    return " ".join(blocks[b] for b in index[name])
+
+del index["photo"]                  # an ordinary delete
+print(read("photo"), "| but on the disk:", blocks[2:])
+
+blocks[:] = ["xxxx"] * len(blocks)  # overwritten
+print(read("letter"))
+
+index, blocks = offline_copy        # restore from the copy
+print(read("letter"), "|", read("photo"))
+```
+
+</CodeBlock>
+
+The last step works because `offline_copy` was made before the damage and nothing in between could reach it. If it had been only a second name for `blocks`, it would have been overwritten too. This is the mistake of a backup that is always plugged in.
+
+## What helps
+
+The UK's National Cyber Security Centre has a simple rule for this. Keep at least one copy <Note term="offline">Not connected to the network or to any computer, except for the short time when the copy is made.</Note> at any moment. It also recommends the older rule known as 3-2-1: three copies, on two kinds of device, with one of them in another place.<Cite id="ncsc" /> At home, a USB disk that lies in a drawer after the copy is made does the job.
+
+A company needs a few things more. Test the restoring, because a copy that nobody has ever read back is only a hope. Include the servers that hold the logins, and prepare images of ready-made systems so that machines can be rebuilt in numbers.<Cite id="cisaback" /> Separate networks, so that an office computer cannot reach the machines in a plant. And watch the hours before. Both Shamoon and NotPetya had to spread first, and spreading is visible.
+
+If you remember one question, let it be this one. If everything connected to your network were gone tomorrow, what would you start from?

@@ -1,0 +1,207 @@
+---
+title: Infostealers
+section: malware
+lead: "An infostealer needs a few minutes on one computer to copy every login that the browser has saved. This chapter explains what it takes, where the loot is sold, and how old logins from private laptops led to thefts from about 165 companies in 2024."
+attack: [T1555.003, T1539, T1078]
+related: [credential-theft, trojan, data-theft-and-extortion]
+sources:
+  - id: mandiant
+    title: "UNC5537 Targets Snowflake Customer Instances for Data Theft and Extortion"
+    publisher: "Mandiant"
+    date: '2024-06-10'
+    url: https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion
+    accessed: '2026-12-29'
+    kind: research
+  - id: t1539
+    title: "T1539 Steal Web Session Cookie"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1539
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1555
+    title: "T1555.003 Credentials from Web Browsers"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1555/003
+    accessed: '2026-12-29'
+    kind: reference
+  - id: appbound
+    title: "Improving the security of Chrome cookies on Windows"
+    publisher: "Google Security Blog"
+    date: '2024-07-30'
+    url: https://security.googleblog.com/2024/07/improving-security-of-chrome-cookies-on.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: elastic
+    title: "Katz and Mouse Game: MaaS Infostealers Adapt to Patched Chrome Defenses"
+    publisher: "Elastic Security Labs"
+    date: '2024-10-28'
+    url: https://www.elastic.co/security-labs/katz-and-mouse-game
+    accessed: '2026-12-29'
+    kind: research
+  - id: rapid7
+    title: "Inside Russian Market: Uncovering the Botnet Empire"
+    publisher: "Rapid7"
+    date: '2025-10-07'
+    url: https://www.rapid7.com/blog/post/tr-inside-russian-market-uncovering-the-botnet-empire
+    accessed: '2026-12-29'
+    kind: research
+  - id: acm
+    title: "Malware Finances and Operations: a Data-Driven Study of the Value Chain for Infections and Compromised Access"
+    publisher: "ACM, ARES 2023"
+    date: '2023'
+    url: https://dl.acm.org/doi/fullHtml/10.1145/3600160.3605047
+    accessed: '2026-12-29'
+    kind: research
+  - id: lumma
+    title: "Disrupting Lumma Stealer: Microsoft leads global action against favored cybercrime tool"
+    publisher: "Microsoft"
+    date: '2025-05-21'
+    url: https://blogs.microsoft.com/on-the-issues/2025/05/21/microsoft-leads-global-action-against-favored-cybercrime-tool/
+    accessed: '2026-12-29'
+    kind: primary
+  - id: att
+    title: "Form 8-K, 12 July 2024"
+    publisher: "AT&T, at the US Securities and Exchange Commission"
+    date: '2024-07-12'
+    url: https://www.sec.gov/Archives/edgar/data/732717/000073271724000046/t-20240506.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: attbleep
+    title: "Massive AT&T data breach exposes call logs of 109 million customers"
+    publisher: "BleepingComputer"
+    date: '2024-07-12'
+    url: https://www.bleepingcomputer.com/news/security/massive-atandt-data-breach-exposes-call-logs-of-109-million-customers
+    accessed: '2026-12-29'
+    kind: news
+  - id: plea
+    title: "Canadian Man Pleads Guilty to Hacking U.S. Cloud Storage Provider and Extorting Its Customers for Millions"
+    publisher: "US Department of Justice"
+    date: '2026-08-05'
+    url: https://www.justice.gov/opa/pr/canadian-man-pleads-guilty-hacking-us-cloud-storage-provider-and-extorting-its-customers
+    accessed: '2026-12-29'
+    kind: primary
+  - id: mdocket
+    title: "United States v. Moucka, docket 2:24-cr-00180"
+    publisher: "CourtListener"
+    date: '2026-11-17'
+    url: https://www.courtlistener.com/docket/69362701/united-states-v-moucka
+    accessed: '2026-12-29'
+    kind: primary
+  - id: dbsc
+    title: "Protecting Cookies with Device Bound Session Credentials"
+    publisher: "Google"
+    date: '2026-04-09'
+    url: https://blog.google/security/protecting-cookies-with-device-bound-session-credentials
+    accessed: '2026-12-29'
+    kind: primary
+  - id: snow
+    title: "Snowflake Will Default to Multi-Factor Authentication"
+    publisher: "Snowflake"
+    date: '2024-09-13'
+    url: https://www.snowflake.com/en/blog/multi-factor-identification-default/
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1078
+    title: "T1078 Valid Accounts"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1078/
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+In the spring of 2024 a group stole data from the customers of Snowflake, a company that stores large amounts of data for other companies. Investigators looked for the hole in Snowflake's own systems and found none. The thieves had logged in with real user names and passwords.<Cite id="mandiant" />
+
+Some of those passwords had been stolen years before, by small programs on other people's computers.<Cite id="mandiant" /> Programs of this kind are called infostealers. They do not lock anything and they do not stay long. Many victims never learn that one was there.
+
+## What your browser knows
+
+A browser saves things so that you have less to type. It keeps user names and passwords if you allow it. It fills in addresses and card numbers. It also keeps cookies, and these deserve the closest look.
+
+When you log in, the website checks your password and perhaps a code from your phone. It cannot repeat that for every click. So it gives your browser a <Note term="session cookie">A long random text that a website gives your browser after login. The browser sends it with every request, and the site uses it to recognise you.</Note>. From then on the cookie stands for the whole login. Whoever holds it is you, as far as the website can tell.
+
+This is why a stolen cookie can be worth more than a stolen password. ATT&amp;CK lists the theft as T1539, and notes that it can get around some kinds of <Note term="multi-factor authentication">A login that asks for a second proof next to the password, such as a code or a key. Often shortened to MFA.</Note>, because the login has already happened.<Cite id="t1539" /> Reading saved passwords out of a browser has its own number, T1555.003.<Cite id="t1555" />
+
+## Why the browser cannot simply lock them away
+
+The browser does encrypt what it saves. But it has to be able to read it again without asking you, and that is the weak point. On Windows, Chrome used a service of the system that protects the data from other users of the same computer. Google explains that it does not protect against a harmful program that runs as you.<Cite id="appbound" /> For the system, that program is you.
+
+In July 2024 Google added another layer, so that only Chrome itself should be able to unlock its cookies.<Cite id="appbound" /> By October the security company Elastic had found that several infostealers had new versions with a way around it.<Cite id="elastic" /> The layer still has a use. The new methods are more unusual, and unusual behaviour is easier to notice. It does not make a computer safe on which the harmful program is already running.
+
+## The market for logs
+
+The loot from one computer is packed into a bundle that criminals call a <Note term="log">In this trade: everything an infostealer took from one computer, such as passwords, cookies and facts about the system. It has nothing to do with the log files of an administrator.</Note>. The people who spread the program are often not the people who use the logs. They sell them.
+
+The prices are low. On one large marketplace the usual price in the first half of 2025 was around ten dollars.<Cite id="rapid7" /> Researchers who studied an older one, Genesis Market, found that 91 percent of the offers cost between one and twenty dollars.<Cite id="acm" /> The numbers of victims are high. For a single infostealer called Lumma, Microsoft counted more than 394,000 infected Windows computers in two months of 2025.<Cite id="lumma" />
+
+Most logs contain a gaming account and a web shop. A few contain the login to a company. A buyer can search for those, and this turns a careless download at home into a problem at work.
+
+<Film film="infostealer-log-journey" title="The long way of one password" lead="From a download on a laptop to the data of a company, in the steps that investigators described in 2024. The laptop in the film is an example." />
+
+## Snowflake, 2024
+
+Mandiant, a security company owned by Google, investigated the thefts together with Snowflake. In June 2024 it had warned about 165 organisations that might be affected. It found no evidence that Snowflake itself had been broken into.<Cite id="mandiant" /> The cases it handled had three things in common. The accounts did not ask for a second proof. The stolen passwords still worked, some of them years later. And the accounts accepted connections from any network.<Cite id="mandiant" />
+
+The oldest infection that Mandiant could link to a login used in the thefts dated from November 2020. Several of the infected computers belonged to contractors, and some of them had also been used for games and pirated software.<Cite id="mandiant" /> One contractor may work for several companies. One such laptop can therefore open several doors.
+
+AT&amp;T gives an idea of what was behind them. In July 2024 it reported that records of calls and texts of nearly all its mobile customers had been copied from "a third-party cloud platform". The records covered about six months of 2022.<Cite id="att" /> The company confirmed to reporters that the platform was Snowflake, and about 109 million customers were affected.<Cite id="attbleep" />
+
+In August 2026 a 26-year-old Canadian, Connor Moucka, pleaded guilty in the United States. The Department of Justice says that at least 165 customers were affected, that the group received more than 2.5 million dollars in ransom, and that data about at least 100 million people was taken.<Cite id="plea" /> The sentence was set for October and then moved to 27 January 2027.<Cite id="mdocket" />
+
+Mandiant pointed out that the method was neither new nor especially clever.<Cite id="mandiant" /> The success came from the number of old logins on sale and from locks that had been left open.
+
+## Which lock would have helped
+
+The figure lets you try the defences yourself. It treats two stolen things separately, because they do not fail in the same way.
+
+<Stage figure="infostealer-locks" title="A password and a cookie, both stolen" lead="Switch on one defence at a time. The model assumes that changing the password leaves open sessions running, which is how some services work.">
+With no defence, the thief gets in with the password and with the cookie. A second check at login stops the stolen password but not the cookie. A list of known networks stops both. A session tied to the device stops only the cookie. In this model only the list of networks stops both, and it is of little use to people who work from many places.
+</Stage>
+
+A second check at login would have mattered most in the Snowflake cases, because passwords were used there. For the cookie you need something else. The code shows why.
+
+<CodeBlock caption="How a server recognises a session, and a check that notices theft, in Python">
+
+```python
+sessions = {"k7Qx2": {"user": "asha", "network": "198.51.100"}}
+
+def who_is(cookie):                   # what many servers do
+    s = sessions.get(cookie)
+    return s["user"] if s else None
+
+def who_is_checked(cookie, address):  # with one more question
+    s = sessions.get(cookie)
+    if s is None:
+        return "please log in"
+    if not address.startswith(s["network"] + "."):
+        del sessions[cookie]          # end the session for everyone
+        return "ended: this session moved to another network"
+    return s["user"]
+
+print(who_is("k7Qx2"))                          # owner or thief?
+print(who_is_checked("k7Qx2", "198.51.100.7"))  # the owner
+print(who_is_checked("k7Qx2", "203.0.113.50"))  # someone else
+print(who_is_checked("k7Qx2", "198.51.100.7"))  # the owner, afterwards
+```
+
+</CodeBlock>
+
+The user, the cookie and the addresses are made up. The first function only looks the text up in a list. It has no way of knowing who sent it. The second one asks where the request comes from. This is a rough test. A phone that changes from Wi-Fi to the mobile network would be thrown out as well, so real services weigh several signs together.
+
+A stronger idea is to tie the session to the device. The browser creates a pair of keys, and one of them never leaves a chip in the computer. The site gives out cookies that last only a short time, and renews them only for a browser that can prove it still has the key. A copied cookie soon stops working. Google brought this to Chrome on Windows in 2026.<Cite id="dbsc" /> Websites have to support it before it helps you.
+
+## What helps
+
+For you at home, the first step is the download. The infected laptops in these cases had been used for games and pirated programs, and an offer like that is a common disguise for a <Ch id="trojan">trojan</Ch>. Keep work logins off a computer that children or friends also use. Log out of important sites when you are done, because that ends the session on most of them.
+
+If you think an infostealer was on your computer, the order matters:
+
+1. Take another, clean device.
+2. End all open sessions of your accounts there. Many services have a button for this.
+3. Change the passwords, beginning with your email.
+4. Set the infected computer up again before you log in on it.
+
+If you change the password on the infected computer, you may hand over the new one.
+
+Companies have more to check. Snowflake made the second check the default for new customer accounts from October 2024.<Cite id="snow" /> For other services somebody must switch it on. It should cover contractors and also accounts used by programs. Companies can limit which networks may connect, replace passwords that appear in stolen logs, and shorten sessions. The use of a real login by the wrong person is T1078, Valid Accounts, in ATT&amp;CK.<Cite id="t1078" /> It is hard to see, because nothing is broken. <Ch id="credential-theft">Credential theft and MFA bypass</Ch> goes deeper into that.
+
+The point to take along is about time. The infection may last minutes, but what it took keeps working until somebody ends it. A password that was stolen in 2020 and never changed was still a key in 2024.
