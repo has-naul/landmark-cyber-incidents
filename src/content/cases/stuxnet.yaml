@@ -9,7 +9,7 @@ what: >-
   operators. [symantec] Its settings match the speeds of the centrifuges at Natanz, which it
   drove too fast and then almost to a stop. [isis]
 showed: >-
-  It is a leading example of software built to break machines. Symantec found that it was the
+  Symantec found that it was the
   first malware to use four unknown flaws at once and to hide code inside industrial
   controllers. [symantec] The plant's controls were not connected to the internet, so being
   offline was not enough. A USB stick could carry the worm across. [isis]
