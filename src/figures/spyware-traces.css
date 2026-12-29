@@ -1,0 +1,41 @@
+.spyware-traces-pair {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 16px 36px;
+  margin-top: 20px;
+}
+.spyware-traces-pair .lbl {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.spyware-traces-pair table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #fff;
+}
+.spyware-traces-pair th,
+.spyware-traces-pair td {
+  text-align: left;
+  padding: 8px 10px;
+  height: 44px;
+  border-bottom: 2px solid var(--stage-lit);
+}
+.spyware-traces-pair th {
+  color: var(--stage-soft);
+  font-weight: 500;
+}
+.spyware-traces-pair .gone td {
+  color: var(--stage-soft);
+  border: 2px dashed var(--stage-line);
+}
+.spyware-traces-pair .odd td {
+  background: var(--hot);
+  color: #2a0b04;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .spyware-traces-pair {
+    grid-template-columns: 1fr;
+  }
+}
