@@ -48,7 +48,7 @@ export function mount(el: HTMLElement) {
           .join(''),
       );
     el.querySelector('.sum')!.textContent = cleaned
-      ? 'Program 13 sent 38.6 MB and has no name. A phone does not write such a row by itself.'
+      ? 'Program 13 sent 38.6 MB and has no name. Researchers had not seen such a row on clean phones.'
       : 'Every number in table 2 has a name in table 1. The name bh is known from other infected phones.';
     for (const b of el.querySelectorAll<HTMLElement>('[data-c]'))
       b.setAttribute('aria-pressed', String((b.dataset.c === '1') === cleaned));

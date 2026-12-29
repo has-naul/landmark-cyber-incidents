@@ -109,7 +109,7 @@ A classic virus scanner reads files. When you open or save one, it compares the 
 
 A computer does not run files, however. It loads a program into memory and runs it there, as the chapter on <Ch id="how-programs-run">how programs run</Ch> explains. Usually the memory is filled from a file. It can also be filled from the network, by a program that is already running. ATT&amp;CK calls one form of this T1620, Reflective Code Loading.<Cite id="t1620" /> The harmful code runs, and the disk never saw it.
 
-The program that does the loading can be a normal part of Windows. PowerShell is a <Note term="PowerShell">A command line and script language that comes with Windows. Administrators use it to manage many computers with short programs.</Note> tool that every administrator knows, and it can fetch text from the network and run it at once. ATT&amp;CK lists its use by attackers as T1059.001.<Cite id="t1059" /> A scanner that only asks whether PowerShell is a harmful file gets the correct answer: no.
+The program that does the loading can be a normal part of Windows. One example is <Note term="PowerShell">A command line and script language that comes with Windows. Administrators use it to manage many computers with short programs.</Note>. It can fetch text from the network and run it at once. ATT&amp;CK lists its use by attackers as T1059.001.<Cite id="t1059" /> A scanner that only asks whether PowerShell is a harmful file gets the correct answer: no.
 
 ## The bank cases of 2017
 

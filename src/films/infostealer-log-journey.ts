@@ -26,7 +26,7 @@ export default {
       weight: 600,
       fill: C.yellow,
     });
-    s += pc(90, 100, sick ? C.hot : C.pale, '', 1.25) + text(90, 178, 'Laptop', { size: 23 });
+    s += pc(90, 100, sick ? C.hot : C.pale, '', 1.25) + text(90, 188, 'Laptop', { size: 23 });
     if (t < 5) s += file(mix(20, 90, ease(t, 1, 4)), mix(30, 92, ease(t, 1, 4)), C.yellow, 0.7);
     if (t >= 8 && t < 17)
       ['Passwords', 'Cookies'].forEach((w, i) => {
@@ -51,16 +51,16 @@ export default {
     if (t >= 30) s += person(550, 104, C.hot, 1.3) + text(550, 178, 'Buyer', { size: 23 });
     if (t >= 36) {
       const open = t >= 41;
-      s += `<rect x="236" y="222" width="380" height="116" rx="12" fill="${C.lit}"/>`;
-      for (let i = 0; i < 3; i++) s += db(272 + i * 52, 278, open ? C.hot : C.pale, 0.9);
+      s += `<rect x="220" y="222" width="404" height="116" rx="12" fill="${C.lit}"/>`;
+      for (let i = 0; i < 3; i++) s += db(262 + i * 52, 278, open ? C.hot : C.pale, 0.9);
       s +=
-        text(410, 262, 'Company data', { anchor: 'start', size: 23 }) +
-        text(410, 294, open ? 'Password: accepted' : 'Password?', {
+        text(396, 262, 'Company data', { anchor: 'start', size: 23 }) +
+        text(396, 294, open ? 'Password: accepted' : 'Password?', {
           anchor: 'start',
           size: 21,
           fill: open ? '#fff' : C.soft,
         }) +
-        text(410, 324, 'Second check: none', { anchor: 'start', size: 21, fill: C.yellow });
+        text(396, 324, 'Second check: none', { anchor: 'start', size: 21, fill: C.yellow });
       if (!open) s += lock(585, 250, 0.9, C.pale);
       s += key(mix(550, 420, ease(t, 37, 40)), mix(150, 210, ease(t, 37, 40)), C.yellow, 1);
     }

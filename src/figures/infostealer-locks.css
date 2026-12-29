@@ -40,7 +40,7 @@
   padding: 16px 18px;
   min-height: 210px;
 }
-.infostealer-locks-out p {
+.infostealer-locks .infostealer-locks-out p {
   color: inherit;
   margin: 0 0 8px;
 }

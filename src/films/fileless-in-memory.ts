@@ -64,7 +64,8 @@ export default {
       s +=
         `<rect x="${mix(60, 356, q)}" y="${mix(90, 76, q)}" width="248" height="${t >= 28 ? 130 : 56}" rx="10" fill="#fff" opacity="${mix(0.3, 1, q)}"/>` +
         text(mix(184, 480, q), mix(126, 112, q), 'PowerShell', { size: 23, fill: C.dark });
-      if (t >= 20 && t < 26) s += eye(276, 108, C.stage);
+      if (t >= 20 && t < 26)
+        s += `<g transform="translate(268 108) scale(.75)">${eye(0, 0, C.stage)}</g>`;
       if (t >= 21 && t < 25.5) s += text(480, 176, 'Scanner: allowed', { size: 23 });
     }
     if (t >= 25 && t < 34) {
