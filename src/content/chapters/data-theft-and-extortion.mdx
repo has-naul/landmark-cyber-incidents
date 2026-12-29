@@ -1,0 +1,260 @@
+---
+title: Data theft and extortion
+section: technique
+lead: "A good backup brings back encrypted files. It does nothing about a copy in someone else's hands. This chapter explains how large amounts of data leave a network, how thieves turn them into money, and what is known about paying."
+attack: [T1567, T1041, T1537, T1657, T1190]
+related: [ransomware, sql-injection, zero-days, supply-chain]
+sources:
+  - id: maze
+    title: "Ransomware Evolved: Double Extortion"
+    publisher: "Check Point Research"
+    date: '2020-04-16'
+    url: https://research.checkpoint.com/2020/ransomware-evolved-double-extortion/
+    accessed: '2026-12-29'
+    kind: research
+  - id: bleep
+    title: "Allied Universal Breached by Maze Ransomware, Stolen Data Leaked"
+    publisher: "BleepingComputer"
+    date: '2019-11-21'
+    url: https://www.bleepingcomputer.com/news/security/allied-universal-breached-by-maze-ransomware-stolen-data-leaked
+    accessed: '2026-12-29'
+    kind: news
+  - id: cisa158
+    title: "AA23-158A: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability"
+    publisher: "US Cybersecurity and Infrastructure Security Agency"
+    date: '2023-06-07'
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a
+    accessed: '2026-12-29'
+    kind: primary
+  - id: mandiant
+    title: "Zero-Day Vulnerability in MOVEit Transfer Exploited for Data Theft"
+    publisher: "Mandiant, Google Cloud"
+    date: '2023-06-02'
+    url: https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft
+    accessed: '2026-12-29'
+    kind: research
+  - id: reutersmove
+    title: "MOVEit hack spawned over 600 breaches but is not done yet, cyber analysts say"
+    publisher: "Reuters"
+    date: '2023-08-08'
+    url: https://www.reuters.com/technology/moveit-hack-spawned-around-600-breaches-isnt-done-yet-cyber-analysts-2023-08-08
+    accessed: '2026-12-29'
+    kind: news
+  - id: emsisoft
+    title: "Unpacking the MOVEit Breach: Statistics and Analysis"
+    publisher: "Emsisoft"
+    date: '2023-07-18'
+    url: https://www.emsisoft.com/en/blog/44123/unpacking-the-moveit-breach-statistics-and-analysis
+    accessed: '2026-12-29'
+    kind: research
+  - id: t1041
+    title: "T1041 Exfiltration Over C2 Channel"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1041/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1567
+    title: "T1567 Exfiltration Over Web Service"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1567
+    accessed: '2026-12-29'
+    kind: reference
+  - id: nca
+    title: "International investigation disrupts the world's most harmful cyber crime group"
+    publisher: "UK National Crime Agency"
+    date: '2024-02-20'
+    url: https://www.nationalcrimeagency.gov.uk/news/nca-leads-international-investigation-targeting-worlds-most-harmful-ransomware-group
+    accessed: '2026-12-29'
+    kind: primary
+  - id: mueller
+    title: "Report on the Investigation into Russian Interference in the 2016 Presidential Election, Volume I (PDF)"
+    publisher: "US Department of Justice"
+    date: '2019-03'
+    url: https://www.justice.gov/storage/report_volume1.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: report
+    title: "Capital One Cyber Incident Report, document 380-2 in United States v. Thompson"
+    publisher: "CourtListener"
+    date: '2019'
+    url: https://www.courtlistener.com/docket/16126823/380/2/united-states-v-thompson
+    accessed: '2026-12-29'
+    kind: primary
+  - id: wired
+    title: "Change Healthcare Faces Another Ransomware Threat, and It Looks Credible"
+    publisher: "WIRED"
+    date: '2024-04-12'
+    url: https://www.wired.com/story/change-healthcare-ransomhub-threat
+    accessed: '2026-12-29'
+    kind: news
+  - id: witty
+    title: "Testimony of Andrew Witty before the Senate Finance Committee (PDF)"
+    publisher: "US Senate Committee on Finance"
+    date: '2024-05-01'
+    url: https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: chc
+    title: "HIPAA Website Substitute Notice"
+    publisher: "Change Healthcare"
+    date: '2024-06-20'
+    url: https://www.changehealthcare.com/hipaa-substitute-notice?udm=14
+    accessed: '2026-12-29'
+    kind: primary
+  - id: hhs
+    title: "Change Healthcare Cybersecurity Incident Frequently Asked Questions"
+    publisher: "US Department of Health and Human Services"
+    url: https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/index.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: wittyqa
+    title: "Responses to questions for the record, Andrew Witty (PDF)"
+    publisher: "US Senate Committee on Finance"
+    date: '2024'
+    url: https://www.finance.senate.gov/imo/media/doc/responses_for_questions_for_the_record_to_andrew_witty.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: power
+    title: "PowerSchool Cybersecurity Incident"
+    publisher: "PowerSchool"
+    url: https://www.powerschool.com/security/sis-incident
+    accessed: '2026-12-29'
+    kind: primary
+  - id: norton
+    title: "Written evidence to the Joint Committee on the National Security Strategy"
+    publisher: "Norton Rose Fulbright, UK Parliament"
+    date: '2022-12'
+    url: https://committees.parliament.uk/writtenevidence/114431/html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: letter
+    title: "Joint letter to The Law Society and The Bar Council (PDF)"
+    publisher: "UK Information Commissioner and National Cyber Security Centre"
+    date: '2022-07-07'
+    url: https://www.ncsc.gov.uk/files/Joint-ICO-and-NCSC-letter-to-The-Law-Society-and-The-Bar-Council-V1.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: coveware
+    title: "Why Zero-Day Downstream Mass Data Extortion Campaigns are Losing Their Bite"
+    publisher: "Coveware"
+    date: '2026-02-03'
+    url: https://coveware.com/2026/02/why-zero-day-downstream-mass-data-extortion-campaigns-are-losing-their-bite
+    accessed: '2026-12-29'
+    kind: research
+  - id: cove23
+    title: "Ransom Monetization Rates Fall to Record Low Despite Jump In Average Ransom Payments"
+    publisher: "Coveware"
+    date: '2023-07-21'
+    url: http://coveware.com/2023/07/ransom-monetization-rates-fall-to-record-low-despite-jump-in-average-ransom-payments
+    accessed: '2026-12-29'
+    kind: research
+  - id: t1657
+    title: "T1657 Financial Theft"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1657
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+import ExtortionDays from '@/components/figures/ExtortionDays.astro';
+
+## The copy is the weapon
+
+For years, criminals who wanted a ransom took away access. They encrypted files and sold the key, as the chapter on <Ch id="ransomware">ransomware</Ch> describes. Companies answered with better backups, and some stopped paying.
+
+Then the criminals added a second threat. Before encrypting, they copy the data, and if the victim does not pay, they publish it. This is <Note term="double extortion">Two threats at once: the files stay locked, and a stolen copy will be published.</Note>. The security company Check Point describes one of the first public cases: in November 2019 the group Maze attacked the US security firm Allied Universal, and the ransom was not paid.<Cite id="maze" /> The group then published about 700 megabytes of its files.<Cite id="bleep" /> Soon many groups ran a <Note term="leak site">A website of a criminal group, usually on the Tor network, that names victims, shows samples and counts down to publication.</Note>.
+
+The last step was to leave out the encryption. A theft makes less noise, needs less work, and does not alert anyone through screens that go dark. The best known example is a campaign from 2023.
+
+## MOVEit, May 2023
+
+MOVEit Transfer is a program with which organisations send large files to each other: payrolls, insurance lists, pension records. It stands at the edge of the network, reachable from the internet, and it holds exactly the data that is worth stealing.
+
+On 27 May 2023 the group Cl0p began to use a flaw in it that nobody else knew, a <Ch id="zero-days">zero-day</Ch>. The flaw was an <Ch id="sql-injection">SQL injection</Ch>. Through it the group placed a small program on the server that could list and fetch files.<Cite id="cisa158" /> In some cases the data was gone within minutes.<Cite id="mandiant" /> The maker, Progress Software, heard from a customer on 28 May and published a repair on 31 May.<Cite id="reutersmove" /> For most victims it came too late.
+
+There was no message at first. On 6 June the group announced on its leak site that it was responsible, and told the victims to get in touch.<Cite id="mandiant" /> A company could thus have lost its data and not know it. Cl0p had practised this. The US agencies list two earlier campaigns against similar programs, Accellion in 2020 and 2021 and GoAnywhere in early 2023.<Cite id="cisa158" />
+
+The number of victims grew for a year, because data travels. Many people had never heard of MOVEit, and neither had their employer. The pension fund manager TIAA was affected because a company that it used, Pension Benefit Information, ran the program.<Cite id="reutersmove" /> The security company Emsisoft counted 2,773 organisations and almost 96 million people by June 2024.<Cite id="emsisoft" /> The count comes from public notices and from Cl0p's own site, and Emsisoft notes that it includes some people more than once.
+
+## How the data gets out
+
+Moving data out is called <Note term="exfiltration">Copying data from a network to a place that the attacker controls.</Note>. It sounds like the hard part, and it often is the easy one. Companies inspect what comes in much more closely than what goes out.
+
+Groups with time first search for the valuable files, collect them in one place and compress them. Then they need a road. Some use the connection by which they already control the computer.<Cite id="t1041" /> Many prefer an ordinary web service, such as cloud storage, because employees use the same service and the traffic is encrypted.<Cite id="t1567" /> The British police found that the LockBit group even gave its partners a program of its own for the purpose.<Cite id="nca" />
+
+Size is a smaller obstacle than one might think. The table shows three known amounts and the time that they need on a line that is free for them.
+
+<RefTable caption="How long a copy takes, calculated without any losses">
+
+| Amount | At 100 megabits per second | At 1 gigabit per second |
+| --- | --- | --- |
+| 70 GB, one file server of a US party committee, 2016<Cite id="mueller" /> | 1.6 hours | 9 minutes |
+| 816.6 GB, Capital One, 2019<Cite id="report" /> | 18 hours | 1.8 hours |
+| 4 TB, claimed by thieves for Change Healthcare, 2024<Cite id="wired" /> | 3.7 days | 9 hours |
+
+</RefTable>
+
+In practice it takes longer, but the order of size is right. A weekend is enough for very large amounts.
+
+## Change Healthcare, February 2024
+
+The US company Change Healthcare handles payments between doctors, pharmacies and insurers. On 12 February 2024 intruders signed in to a remote access page with stolen credentials. The page did not ask for a second factor. Nine days later they started ransomware.<Cite id="witty" /> Between 17 and 20 February they had copied the data.<Cite id="chc" /> About 192.7 million people were affected.<Cite id="hhs" />
+
+<ExtortionDays />
+
+Andrew Witty, the head of the parent company, told the US Senate that the decision to pay was his, and one of the hardest he had ever made.<Cite id="witty" /> The payment was $22 million in bitcoin.<Cite id="wittyqa" /> In April a second group, RansomHub, said that it had the data and wanted money too. It claimed that the first group had kept the whole ransom and cheated the partner who did the work.<Cite id="wired" /> The company had paid one criminal for a promise that another criminal did not feel bound by.
+
+## Does paying help?
+
+When files are locked, a payment buys a key, and one can test whether it works. When data is stolen, it buys a promise to delete. Nobody can test that. A copy leaves no trace of a further copy.
+
+<RefTable caption="Paid, and then">
+
+| Case | What was paid for | What became known later |
+| --- | --- | --- |
+| Change Healthcare, 2024 | $22 million, to protect patients' data<Cite id="wittyqa" /> | A second group demanded money with the same data<Cite id="wired" /> |
+| Victims of LockBit | Deletion of the stolen files | Police took over the servers in February 2024 and found data of victims who had paid<Cite id="nca" /> |
+| PowerSchool, December 2024 | A ransom after the theft of school records, in the interest of the customers, as the company put it<Cite id="power" /> | In May 2025 school districts received demands with data from the same theft<Cite id="power" /> |
+
+</RefTable>
+
+The other side deserves a hearing. The law firm Norton Rose Fulbright, which advises victims, told the British parliament in 2022 that in its experience payment does prevent publication in most cases.<Cite id="norton" /> That may be true. A group that breaks its word at once would soon earn nothing. But "not published" is a smaller promise than "deleted", and the cases above show the difference. The British data regulator and cyber security centre state that a payment does not protect the data, and does not reduce a penalty either.<Cite id="letter" /> In the United States, the FBI and CISA do not encourage paying.<Cite id="cisa158" />
+
+Victims seem to have learned this. The company Coveware, which negotiates in such cases, estimates that close to 25% paid in the Accellion campaign and about 2.5% after MOVEit.<Cite id="coveware" /> These are estimates from one company. Even so few can be enough: in July 2023 Coveware expected Cl0p to earn $75 to $100 million, from a small number of very large payments.<Cite id="cove23" />
+
+## What helps before and after
+
+The cheapest protection is to have less. A transfer server should not be an archive. If files are deleted a few days after they have arrived, a thief finds a few days of data and not five years of it. The same holds for old customer records that nobody needs.
+
+The second is to watch the way out. A server that normally sends 2 gigabytes a day and suddenly sends 300 is worth a phone call at night. It is best to compare each machine with its own past, because one limit for all would be too high for some and too low for others.
+
+<CodeBlock caption="A toy detection rule in Python: outgoing data compared with the machine's own past">
+
+```python
+from statistics import median
+
+def unusual(history_gb, today_gb, factor=5, floor_gb=10):
+    """history_gb: outgoing gigabytes on earlier days. The limits are examples."""
+    usual = median(history_gb)
+    return today_gb > floor_gb and today_gb > factor * usual
+
+servers = {
+    "transfer": ([2.1, 1.8, 2.4, 2.0, 1.9], 310),
+    "backup": ([400, 410, 395, 420, 405], 430),
+    "website": ([12, 15, 11, 14, 13], 16),
+}
+for name, (history, today) in servers.items():
+    if unusual(history, today):
+        print(f"{name}: {today} GB today, usually {median(history)} GB")
+# transfer: 310 GB today, usually 2.0 GB
+```
+
+</CodeBlock>
+
+The rule would miss a thief who copies a little every day, and it speaks only at the end of a day. A real system looks every few minutes and also asks where the data goes. Better still, a server that needs to reach only three partners should be able to reach only those three.
+
+After a theft, the first task is to find out what was taken, from your own logs and not from the thieves. This decides who must be warned, and it removes a reason to negotiate. In ATT&amp;CK the demand itself is listed as Financial Theft, T1657.<Cite id="t1657" />
+
+## What to take with you
+
+Encryption can be undone, but a copy cannot be called back. In a case study, look for the day on which the data left, since it usually comes before the day on which anyone noticed. Ask how much of it needed to be there at all. And when a victim says that it received "assurances" of deletion, remember who gave them.

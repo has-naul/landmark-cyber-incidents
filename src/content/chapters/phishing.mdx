@@ -1,0 +1,231 @@
+---
+title: Phishing and social engineering
+section: technique
+lead: "One person clicks a link in a message, and a stranger can copy 50,000 emails. This chapter explains why the trick works on careful people, what mail systems can check, and which defences do not depend on a perfect reader."
+attack: [T1566, T1566.001, T1566.002, T1566.004, T1598, T1657]
+related: [credential-theft, password-attacks, infostealer, data-theft-and-extortion]
+sources:
+  - id: ic3
+    title: "2025 IC3 Annual Report (PDF)"
+    publisher: "FBI Internet Crime Complaint Center"
+    date: '2026-04'
+    url: https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: charged
+    title: "Grand Jury Indicts 12 Russian Intelligence Officers for Hacking Offenses Related to the 2016 Election"
+    publisher: "US Department of Justice"
+    date: '2018-07-13'
+    url: https://justice.gov/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election
+    accessed: '2026-12-29'
+    kind: primary
+  - id: indictment
+    title: "United States v. Netyksho and others, indictment (PDF)"
+    publisher: "US Department of Justice"
+    date: '2018-07-13'
+    url: https://www.justice.gov/archives/sco/file/1080281/dl
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cnn
+    title: "Is this the email that hacked John Podesta's account?"
+    publisher: "CNN"
+    date: '2016-10-28'
+    url: https://www.cnn.com/2016/10/28/politics/phishing-email-hack-john-podesta-hillary-clinton-wikileaks
+    accessed: '2026-12-29'
+    kind: news
+  - id: secureworks
+    title: "Threat Group 4127 Targets Hillary Clinton Presidential Campaign"
+    publisher: "Secureworks"
+    date: '2016-06-16'
+    url: https://www.secureworks.com/research/threat-group-4127-targets-hillary-clinton-presidential-campaign
+    accessed: '2026-12-29'
+    kind: research
+  - id: mueller
+    title: "Report on the Investigation into Russian Interference in the 2016 Presidential Election, Volume I (PDF)"
+    publisher: "US Department of Justice"
+    date: '2019-03'
+    url: https://www.justice.gov/storage/report_volume1.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: idn
+    title: "Internationalized Domain Names (IDN) in Google Chrome"
+    publisher: "Chromium project"
+    url: https://chromium.googlesource.com/chromium/src/+/main/docs/idn.md
+    accessed: '2026-12-29'
+    kind: reference
+  - id: spf
+    title: "RFC 7208: Sender Policy Framework (SPF)"
+    publisher: "IETF"
+    date: '2014-04'
+    url: https://www.rfc-editor.org/rfc/rfc7208.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: dkim
+    title: "RFC 6376: DomainKeys Identified Mail (DKIM) Signatures"
+    publisher: "IETF"
+    date: '2011-09'
+    url: https://www.rfc-editor.org/rfc/rfc6376.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: dmarc
+    title: "RFC 9989: Domain-Based Message Authentication, Reporting, and Conformance (DMARC)"
+    publisher: "IETF"
+    date: '2026-05'
+    url: https://www.rfc-editor.org/rfc/rfc9989.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: rimas
+    title: "Lithuanian Man Sentenced To 5 Years In Prison For Theft Of Over $120 Million In Fraudulent Business Email Compromise Scheme"
+    publisher: "US Attorney, Southern District of New York"
+    date: '2019-12-19'
+    url: https://www.justice.gov/usao-sdny/pr/lithuanian-man-sentenced-5-years-prison-theft-over-120-million-fraudulent-business
+    accessed: '2026-12-29'
+    kind: primary
+  - id: reutersbec
+    title: "Lithuanian pleads guilty in US to massive fraud against Google, Facebook"
+    publisher: "Reuters"
+    date: '2019-03-21'
+    url: https://www.reuters.com/article/technology/lithuanian-pleads-guilty-in-us-to-massive-fraud-against-google-facebook-idUSKCN1R12F6
+    accessed: '2026-12-29'
+    kind: news
+  - id: hk
+    title: "LCQ9: Combating frauds involving deepfake"
+    publisher: "Government of Hong Kong"
+    date: '2024-06-26'
+    url: https://www.info.gov.hk/gia/general/202406/26/P2024062600192p.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: arup
+    title: "UK engineering firm Arup falls victim to £20m deepfake scam"
+    publisher: "The Guardian"
+    date: '2024-05-17'
+    url: https://www.theguardian.com/technology/article/2024/may/17/uk-engineering-arup-deepfake-scam-hong-kong-ai-video
+    accessed: '2026-12-29'
+    kind: news
+  - id: ncscbec
+    title: "Business email compromise: defending your organisation"
+    publisher: "UK National Cyber Security Centre"
+    date: '2024-04-30'
+    url: https://www.ncsc.gov.uk/guidance/business-email-compromise-defending-your-organisation
+    accessed: '2026-12-29'
+    kind: reference
+  - id: ncscphish
+    title: "Phishing attacks: defending your organisation"
+    publisher: "UK National Cyber Security Centre"
+    date: '2018-02-05'
+    url: https://www.ncsc.gov.uk/guidance/phishing
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1566
+    title: "T1566 Phishing"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1566
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1598
+    title: "T1598 Phishing for Information"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1598/
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+## A message with a false sender
+
+Phishing is a message that pretends to come from someone you trust, so that you do something for the sender. Usually it asks for one of three things: a password, a payment, or a click that starts a program. The wider name for all tricks of this kind is <Note term="social engineering">Getting something by deceiving a person, not by breaking a machine. It includes messages, phone calls, and people who walk in at the front door.</Note>.
+
+It works because it uses ordinary behaviour. Every working day, people open invoices from companies they hardly know, sign in when a page asks them to, and answer a manager quickly. The attacker needs no flaw in the software. The task only has to look like one more item in a long day, with a reason to hurry.
+
+It is also cheap. The FBI's reporting centre counted 191,561 complaints about phishing and <Note term="spoofing">Making a message, a call or a page appear to come from somewhere else.</Note> in 2025, more than for any other type of crime on its list.<Cite id="ic3" /> Those are only the cases that somebody reported.
+
+Mass phishing sends one text to a great many people, and a few answers pay for the rest. Spear phishing is written for one person or one office, with real names and a plausible reason. The second kind costs more work and is much harder to notice. The best documented example comes from an election.
+
+## The mail of 19 March 2016
+
+The source here is an indictment. In July 2018 a US grand jury charged twelve officers of the GRU, the Russian military intelligence service.<Cite id="charged" /> They have not stood trial, so this is the account of the prosecution.
+
+According to the indictment, the group began by March 2016 at the latest and targeted more than 300 people around Hillary Clinton's campaign and two party committees. On about 19 March it sent a mail to the chairman of the campaign. The sender's address was altered, so that the mail looked like a security notice from Google. It told him to change his password by clicking a link. A link shortening service hid where the link went, which was a website made by the GRU.<Cite id="indictment" />
+
+The mail did meet some suspicion. According to messages that WikiLeaks later published, a member of staff looked at it and answered that it was "legitimate". He also said that the password should be changed, and gave the address of Google's own page for that. CNN, which reported this, could not confirm that the messages were genuine.<Cite id="cnn" /> The indictment says only that the instructions in the mail "were followed". Two days later the group had copied more than 50,000 emails.<Cite id="indictment" />
+
+The security company Secureworks had studied the same series of links before the case was public. Each link carried the victim's address in coded form. The false sign-in page therefore opened with the right address already filled in, as the real page often does. Of 213 short links made for addresses at the campaign's own domain, 20 had been clicked.<Cite id="secureworks" />
+
+A second mail shows how one password opens the next door. On about 6 April an employee of the Democratic Congressional Campaign Committee received a mail, clicked, and typed in her password. Six days later the group used it to enter that committee's network.<Cite id="indictment" /> From there it reached the Democratic National Committee through a connection between the two, and later more than 30 of its computers.<Cite id="mueller" /> Nothing in this first step needed an unknown flaw. The chapter on <Ch id="how-an-attack-unfolds">how an attack unfolds</Ch> follows such chains further.
+
+## How to read an address
+
+The most useful technical skill here is small: finding the part of an address that somebody had to register. In `https://www.kitebank.example/login` that part is `kitebank.example`, the <Note term="registered domain">The name that a person or company rents from a registry, such as example.com. Its owner can create any names in front of it without asking anyone.</Note>. Everything to the left of it, up to the two slashes, is chosen freely by its owner. Everything after the next slash is only a path on that server.
+
+So a well-known name proves nothing if it stands in the wrong place. The name can also be nearly right: a hyphen more, a letter changed, or a letter from another alphabet that looks the same. Chrome checks for such mixtures, and shows a suspicious name in a coded form that nobody would mistake for the original.<Cite id="idn" />
+
+<Stage figure="phishing-address" title="Take four messages apart" lead="Kite Bank is made up, and so are all the addresses. Choose a message to see who really stands behind each part.">
+The genuine mail and its link both belong to kitebank.example, and all three checks pass. A mail with a forged sender fails DMARC, because SPF passed for mailer.example and not for the bank. A mail from kite-bank.example passes all checks, since the attacker owns that name. In kitebank.example.account-check.example the owner is account-check.example.
+</Stage>
+
+On a phone the address is often shortened or hidden, and a shortening service hides it for everybody. This is why "look at the link" is weak advice when it stands alone. A safer habit is to leave the message and open the site from a bookmark or the app.
+
+## What mail systems can check
+
+Email was designed without proof of who sent it. Three later standards add some, and all three work with records that the owner of a domain publishes in <Note term="DNS">The public directory of the internet. It turns names into addresses, and also holds short text records about a name.</Note>.
+
+SPF lists the machines that may send mail for a domain.<Cite id="spf" /> DKIM adds a digital signature, and the receiving side fetches the matching key from the signer's domain.<Cite id="dkim" /> Both leave a gap that matters. The domain they check does not have to be the one that you see in the From line.
+
+DMARC closes this gap. It asks for a pass from SPF or DKIM, and also requires that the domain which passed belongs together with the domain in the From line. This is called alignment. The owner can also publish what should happen to mail that fails: nothing, quarantine, or refusal.<Cite id="dmarc" />
+
+<CodeBlock caption="The heart of a DMARC check, simplified, in Python">
+
+```python
+def registered(domain):
+    # Real software uses a list, because of endings such as co.uk
+    return ".".join(domain.split(".")[-2:])
+
+def dmarc(from_domain, spf_pass, spf_domain, dkim_pass, dkim_domain):
+    own = registered(from_domain)
+    by_spf = spf_pass and registered(spf_domain) == own
+    by_dkim = dkim_pass and registered(dkim_domain) == own
+    return by_spf or by_dkim
+
+# Forged From line, sent through somebody else's server
+print(dmarc("kitebank.example", True, "mailer.example", False, ""))   # False
+# Look-alike name, set up correctly by its owner
+print(dmarc("kite-bank.example", True, "kite-bank.example", False, ""))   # True
+```
+
+</CodeBlock>
+
+The last line is the important one. A pass proves which domain sent the mail. It says nothing about whether that domain is honest. The standard itself states that it does not address similar-looking names, or a false display name beside the address.<Cite id="dmarc" />
+
+<RefTable caption="What each check proves, and what it leaves open">
+
+| Check | What a pass means | What it does not tell you |
+| --- | --- | --- |
+| SPF | The sending machine is on the list of the domain in the hidden return address<Cite id="spf" /> | Whether that domain is the one in the From line |
+| DKIM | The signing domain takes responsibility for the message<Cite id="dkim" /> | Whether the signer is the author you see |
+| DMARC | SPF or DKIM passed for a domain that matches the From line<Cite id="dmarc" /> | Whether the domain is a look-alike, or the display name is true |
+| Padlock in the browser | The connection to the named site is encrypted | Whether the name is the one you meant |
+
+</RefTable>
+
+## When the goal is a payment
+
+Some of the most expensive phishing contains no link and no file. In <Note term="business email compromise">Often shortened to BEC. A fraud in which a criminal writes as a supplier, a manager or a colleague, sometimes from that person's real mailbox, and asks for money to be sent.</Note> the message only asks for a transfer, or announces new bank details. Victims reported losses of about $3.05 billion from it to the FBI centre in 2025.<Cite id="ic3" />
+
+Evaldas Rimasauskas, from Lithuania, registered a company in Latvia with the same name as a real hardware maker in Asia. Between 2013 and 2015 his group sent mails in its name to two companies that regularly did business with the maker. More than $120 million went to accounts that he controlled. He was sentenced to five years in 2019.<Cite id="rimas" /> The customers were Google and Facebook.<Cite id="reutersbec" /> A company full of engineers can be deceived as well, because its staff expected bills from that supplier.
+
+Voice and pictures can now be forged too. In 2024 an employee in Hong Kong received a mail in the name of the finance chief in the UK and was invited to a video conference. According to the Hong Kong government the video had been made beforehand from public recordings, and there was no real conversation. About HK$200 million was sent to five accounts.<Cite id="hk" /> The engineering company Arup had confirmed in May that it was the victim.<Cite id="arup" />
+
+The defence is the same for a letter, a mail and a video call. Use a second route that the message did not supply. The UK's cyber security centre advises contacting the organisation through details from its official website, and not through those in the message.<Cite id="ncscbec" /> A payment rule helps more than a good eye: new bank details are confirmed by a call to a number already on file, and a second person approves large sums.
+
+## Defences that expect a click
+
+The same centre is clear about training. "No training package" can teach people to spot every phishing message, it writes, and it recommends layers instead.<Cite id="ncscphish" /> The first layer makes it harder for false messages to arrive. The second helps people to recognise and report them. The third limits what a click can do, and the fourth is a quick response.
+
+The third layer is where most of the gain lies. A sign-in method that is tied to the real address makes a stolen password useless on its own, and the chapter on <Ch id="credential-theft">credential theft</Ch> explains how. Updated software and limited rights reduce what an opened file can do.
+
+Reporting depends on how people are treated. Someone who fears punishment will wait, and the first hour is the valuable one. In the 2016 case the mail was sent on about 19 March and the mailbox was copied on about 21 March. A quick report can leave time to change the password and end all sessions.
+
+ATT&amp;CK uses two numbers for this chapter. T1566, Phishing, has separate entries for attachments, links, other services and voice.<Cite id="t1566" /> T1598 covers phishing that is after information, such as a password, and not after running a program.<Cite id="t1598" />
+
+## What to take with you
+
+Read an address from the registered domain outwards, and distrust a familiar name in the wrong place. Remember what the technical checks prove: they name a domain, and a criminal can own one. For money and passwords, change the route before you act. When you read a report that says "an employee clicked", ask what the click was able to reach, and why nothing behind it stood in the way.
