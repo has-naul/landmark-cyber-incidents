@@ -1,0 +1,46 @@
+---
+import Stage from '../Stage.astro';
+const day = (s: string) => Date.parse(s) / 864e5;
+const from = day('2021-04-28');
+const to = day('2021-06-09');
+const at = (s: string) => ((day(s) - from) / (to - from)) * 100;
+const bars = [
+  ['From the first known login to the ransom note', '2021-04-29', '2021-05-07'],
+  ['From the stop of the pipeline to its restart', '2021-05-07', '2021-05-12'],
+  ['From the payment to the seizure of most of it', '2021-05-08', '2021-06-07'],
+];
+const marks = [
+  ['2021-04-29', '29 April', 'first'],
+  ['2021-05-08', '8 May', ''],
+  ['2021-05-22', '22 May', ''],
+  ['2021-06-07', '7 June', 'end'],
+];
+---
+
+<Stage
+  title="Colonial Pipeline, day by day"
+  lead="All bars use the same scale, from the end of April to early June 2021."
+>
+  <div class="gantt">
+    {bars.map(([name, a, b]) => (
+      <div>
+        <p>
+          {name} <b>{day(b) - day(a)} days</b>
+        </p>
+        <div class="track">
+          <span style={`left:${at(a)}%;width:${at(b) - at(a)}%`} />
+        </div>
+      </div>
+    ))}
+    <div class="months">
+      {marks.map(([d, label, edge]) => (
+        <i style={`left:${at(d)}%`} class={edge}>
+          {label}
+        </i>
+      ))}
+    </div>
+  </div>
+  <p class="small">
+    29 April is the earliest sign that the investigators had found when they testified in June 2021.
+  </p>
+</Stage>
