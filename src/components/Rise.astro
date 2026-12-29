@@ -1,0 +1,39 @@
+---
+/**
+ * The incidents of the catalogue as a staircase: one step for each, placed on a scale of years.
+ * It is a list of links, so it needs no JavaScript and can be read out in order.
+ */
+import { caseLink, type Case } from '@/lib/cases';
+import { yearPoint } from '@/lib/dates';
+interface Props {
+  list: Case[];
+}
+const { list } = Astro.props;
+const FROM = 1988;
+const TO = 2025;
+const at = (year: number) => `${(((year - FROM) / (TO - FROM)) * 100).toFixed(2)}%`;
+const ticks = [1990, 1995, 2000, 2005, 2010, 2015, 2020];
+---
+
+<div class="rise">
+  {ticks.map((y) => (
+    <i class="tick" style={`left:${at(y)}`} aria-hidden="true" />
+  ))}
+  <ol reversed>
+    {list.toReversed().map((c) => {
+      const x = yearPoint(c.data.date);
+      return (
+        <li style={`--x:${at(x)}`} class:list={{ early: x < 2006 }}>
+          <a href={caseLink(c.id)}>
+            <span>{c.data.name}</span> <small>{c.data.date.slice(0, 4)}</small>
+          </a>
+        </li>
+      );
+    })}
+  </ol>
+  <p class="axis" aria-hidden="true">
+    {ticks.map((y) => (
+      <span style={`left:${at(y)}`}>{y}</span>
+    ))}
+  </p>
+</div>

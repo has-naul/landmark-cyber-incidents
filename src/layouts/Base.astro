@@ -2,59 +2,121 @@
 import '@fontsource-variable/lexend';
 import '@/styles/base.css';
 import '@/styles/reading.css';
+import '@/styles/pages.css';
 import { link } from '@/lib/paths';
+import type { SectionId } from '@/lib/topics';
 interface Props {
   title: string;
   description: string;
+  /** The section that a chapter belongs to, marked in the menu */
+  section?: SectionId;
+  type?: 'website' | 'article';
+  /** Pages that search engines should leave out */
+  hidden?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, section, type = 'website', hidden } = Astro.props;
 const here = Astro.url.pathname;
-const nav = [
-  ['Start here', link('learn/how-programs-run/'), '#start'],
-  ['Malware', link('#malware')],
-  ['Techniques', link('#technique')],
-  ['Major attacks', link('attacks/')],
+const url = new URL(here, Astro.site);
+const nav: { text: string; href: string; section?: SectionId }[] = [
+  { text: 'Start here', href: link('#start'), section: 'start' },
+  { text: 'Malware', href: link('#malware'), section: 'malware' },
+  { text: 'Techniques', href: link('#technique'), section: 'technique' },
+  { text: 'Major attacks', href: link('attacks/') },
 ];
+const current = (n: (typeof nav)[number]) =>
+  n.href === here ? 'page' : n.section && n.section === section ? 'true' : undefined;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="How cyber attacks work" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#17474d" />
     <link rel="icon" href={link('favicon.svg')} type="image/svg+xml" />
-    <link rel="canonical" href={new URL(here, Astro.site)} />
-    <link rel="stylesheet" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">
       Go to the text
     </a>
     <header id="bar">
-      <a id="brand" href={link()}>
+      <a id="brand" href={link()} aria-current={here === link() ? 'page' : undefined}>
         How cyber attacks work
       </a>
-      <nav aria-label="Main">
-        {nav.map(([t, h]) => (
-          <a href={h} aria-current={here === h ? 'page' : undefined}>
-            {t}
+      <button id="menu" type="button" aria-expanded="false" aria-controls="nav">
+        Menu
+      </button>
+      <nav id="nav" aria-label="Main">
+        {nav.map((n) => (
+          <a href={n.href} aria-current={current(n)}>
+            {n.text}
           </a>
         ))}
       </nav>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
+    <footer id="foot">
+      <div class="wrap">
+        <p>
+          <b>How cyber attacks work</b> explains the ideas behind reports about cyber attacks, and
+          keeps a history of major ones with sources.
+        </p>
+        <p>
+          It was made with the help of AI, which can be wrong. Numbers in the text open the source
+          of a claim. <a href={link('#about')}>How the site was made and checked</a>
+        </p>
+        <p>The site sets no cookies and does not track visitors.</p>
+      </div>
+    </footer>
+    <script>
+      const bar = document.getElementById('bar')!;
+      const menu = document.getElementById('menu')!;
+      const toggle = (on: boolean) => {
+        menu.setAttribute('aria-expanded', String(on));
+        bar.classList.toggle('open', on);
+      };
+      const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+      menu.addEventListener('click', () => toggle(!isOpen()));
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !isOpen()) return;
+        toggle(false);
+        menu.focus();
+      });
+      document.addEventListener('click', (e) => {
+        const at = e.target as Element;
+        if (isOpen() && (!bar.contains(at) || at.closest('a'))) toggle(false);
+
+        const term = at.closest<HTMLElement>('.term');
+        if (!term) return;
+        const on = term.getAttribute('aria-expanded') !== 'true';
+        term.setAttribute('aria-expanded', String(on));
+        term.nextElementSibling?.classList.toggle('on', on);
+      });
+
+      // Closed parts would be missing on paper
+      let opened: HTMLDetailsElement[] = [];
+      addEventListener('beforeprint', () => {
+        opened = [...document.querySelectorAll<HTMLDetailsElement>('details:not([open])')];
+        for (const d of opened) d.open = true;
+      });
+      addEventListener('afterprint', () => {
+        for (const d of opened) d.open = false;
+      });
+    </script>
   </body>
 </html>
-<script>
-  document.addEventListener('click', (e) => {
-    const b = (e.target as Element).closest<HTMLElement>('.term');
-    if (!b) return;
-    const on = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', String(on));
-    b.nextElementSibling?.classList.toggle('on', on);
-  });
-</script>

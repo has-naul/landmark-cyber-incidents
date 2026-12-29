@@ -1,0 +1,29 @@
+---
+/** Text of a catalogue entry. [id] becomes a numbered link to that source, an empty line a new paragraph. */
+import type { Source } from '@/lib/schema';
+import SourceRef from './SourceRef.astro';
+interface Props {
+  text: string;
+  sources: Source[];
+  entry: string;
+}
+const { text, sources, entry } = Astro.props;
+const number = (id: string) => {
+  const at = sources.findIndex((s) => s.id === id);
+  if (at < 0) throw new Error(`${entry}.yaml cites [${id}], which is not one of its sources`);
+  return at;
+};
+// Odd parts are the ids, because split() keeps what the group matched
+const paragraphs = text
+  .trim()
+  .split(/\n\s*\n/)
+  .map((p) => p.split(/\s*\[([a-z0-9-]+)\]/));
+---
+
+{paragraphs.map((parts) => (
+  <p>
+    {parts.map((part, i) =>
+      i % 2 ? <SourceRef source={sources[number(part)]} n={number(part) + 1} /> : part,
+    )}
+  </p>
+))}

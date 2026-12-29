@@ -1,0 +1,28 @@
+---
+import { readable } from '@/lib/dates';
+import type { Source } from '@/lib/schema';
+interface Props {
+  sources: Source[];
+}
+const { sources } = Astro.props;
+---
+
+<ol class="sources">
+  {sources.map((s) => (
+    <li>
+      {s.publisher},{' '}
+      <a href={s.url} target="_blank" rel="noopener">
+        {s.title}
+      </a>
+      {s.date && `, ${readable(s.date)}`}. Opened {readable(s.accessed)}.
+      {s.archived && (
+        <>
+          {' '}
+          <a href={s.archived} target="_blank" rel="noopener">
+            Archived copy
+          </a>
+        </>
+      )}
+    </li>
+  ))}
+</ol>

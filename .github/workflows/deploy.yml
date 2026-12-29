@@ -1,6 +1,9 @@
 name: Publish
+# Runs after CI has passed on main, so that a failing change is never published.
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 permissions:
@@ -11,15 +14,23 @@ concurrency:
   group: pages
 jobs:
   build:
-    # Switched on with the repository variable PUBLISH_PAGES, see docs/WORKFLOW.md
-    if: vars.PUBLISH_PAGES == 'true'
+    # Switched on with the repository variable PUBLISH_PAGES, see docs/WORKFLOW.md.
+    # "push" keeps out pull requests from a branch that is also called main.
+    if: >-
+      vars.PUBLISH_PAGES == 'true' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: withastro/action@v6
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

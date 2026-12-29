@@ -1,0 +1,23 @@
+name: Problem with a page
+description: Something looks wrong, does not work, or cannot be read or operated
+title: 'Page problem: '
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address, and the figure or film if it is about one
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser and device
+      description: Also say if you use a keyboard only, a screen reader, large text or dark mode

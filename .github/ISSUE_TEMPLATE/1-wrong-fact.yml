@@ -1,0 +1,26 @@
+name: A fact is wrong
+description: A date, number, name or claim that a source contradicts
+title: 'Wrong fact: '
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The address of the page or of the catalogue entry
+    validations:
+      required: true
+  - type: textarea
+    id: sentence
+    attributes:
+      label: The sentence that is wrong
+      description: Copied from the page
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What is right, and which source says so
+      description: Give the title, the link, and the passage or page number. Wikipedia is not used as a source.
+    validations:
+      required: true

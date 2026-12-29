@@ -1,24 +1,118 @@
 ---
-/* First version. The platform developer replaces this page following docs/PRD.md. */
 import Base from '@/layouts/Base.astro';
+import Rise from '@/components/Rise.astro';
+import { cases } from '@/lib/cases';
 import { SECTIONS } from '@/lib/topics';
-import { chapterLink } from '@/lib/paths';
+import { chapterLink, link } from '@/lib/paths';
+
+const list = await cases();
 ---
 
-<Base title="How cyber attacks work" description="An explainer about how cyber attacks work.">
-  <div class="wrap">
-    <h1>How cyber attacks work</h1>
+<Base
+  title="How cyber attacks work"
+  description="28 chapters that explain how cyber attacks are built, why they work and what stops them, and a history of major attacks since 1988 with sources."
+>
+  <div class="head home">
+    <div class="fig">
+      <div class="open">
+        <h1>How cyber attacks work</h1>
+        <p class="lead">
+          Read this before you read about real incidents. It explains how attacks are built, why
+          they work and what stops them, so that a report about one makes sense.
+        </p>
+        <p class="ways">
+          <a class="btn begin" href={chapterLink('how-programs-run')}>
+            Begin with the first chapter
+          </a>
+          <a href={link('attacks/')}>See the major attacks</a>
+        </p>
+        {list.length > 0 && (
+          <p class="key">
+            Each step is one of the {list.length} attacks in the history, placed by its date, with
+            the newest at the top. It is a selection, so it does not show how many attacks there
+            were.
+          </p>
+        )}
+      </div>
+      {list.length > 0 && <Rise list={list} />}
+    </div>
+  </div>
+
+  <div class="prose">
+    <h2>What you can read here</h2>
+    <p>
+      News about a cyber attack usually tells you who was hit and what it cost. It rarely tells you
+      what happened inside the machines. These 28 chapters fill that gap. Each one takes a single
+      idea, such as ransomware or a stolen password, and follows it from the basic mechanism to a
+      real case and to the defences.
+    </p>
+    <p>
+      They are written for two kinds of reader. If you are comfortable with technology but have
+      never studied security, the text explains every technical word where it first appears. If you
+      write programs, each chapter also shows the mechanism in code. The chapters on malware and
+      techniques name the matching entries of MITRE ATT&CK, the catalogue of techniques that
+      professionals use. All code is harmless, and the figures are simulations that run inside the
+      page.
+    </p>
+    <h2 id="begin">Where to begin</h2>
+    <p>
+      If the field is new to you, read the six chapters under <a href="#start">Start here</a> in
+      order. The others build on them, but not on each other, so after that you can go wherever you
+      like. If you already know what a port and an exploit are, start with{' '}
+      <a href={chapterLink('how-an-attack-unfolds')}>How an attack unfolds</a>. It follows one
+      break-in from the first step to the last. If you came with the name of an attack in mind, look
+      it up in the <a href={link('attacks/')}>history of major attacks</a> and follow the links from
+      there.
+    </p>
+  </div>
+
+  <div class="contents wrap">
     {SECTIONS.map((s) => (
-      <section id={s.id}>
-        <h2>{s.title}</h2>
+      <section id={s.id} aria-labelledby={`${s.id}-title`}>
+        <div class="about">
+          <h2 id={`${s.id}-title`}>{s.title}</h2>
+          <p>{s.intro}</p>
+        </div>
         <ul>
           {s.topics.map((t) => (
             <li>
-              <a href={chapterLink(t.id)}>{t.title}</a> {t.line}
+              <a href={chapterLink(t.id)}>{t.title}</a>
+              <p>{t.line}</p>
             </li>
           ))}
         </ul>
       </section>
     ))}
+  </div>
+
+  <div class="prose">
+    <h2>The history of major attacks</h2>
+    <p>
+      The second part of the site is a <a href={link('attacks/')}>history of 33 major attacks</a>,
+      from the Morris Worm of 1988 to the altered XZ Utils software of 2024. Each entry says what
+      happened, what the attack showed, what it did to the people and organisations concerned, and
+      who is held responsible. You can narrow the list by the kind of attack or by a word. Entries
+      and chapters link to each other, so you can go from a case to the explanation and back.
+    </p>
+    <h2 id="about">How the site was made and checked</h2>
+    <p>
+      This site was made with the help of AI. AI systems wrote the text, the figures and the code
+      from written requirements, and they can be wrong. So the site is built in a way that lets you
+      check it.
+    </p>
+    <p>
+      Every claim about a real event carries a small number that opens its source. A source had to
+      be opened and read before it could be cited, and each list of sources gives the day on which
+      that was done. Original documents come first, such as court papers, government reports and
+      statements by the company concerned. Where it is disputed who was behind an attack, the text
+      says who makes the claim.
+    </p>
+    <p>
+      The checking had two parts. Automated tests look at every page. They test, for example, that
+      each listed source is cited, that no link inside the site is broken, and that the pages work
+      by keyboard and on a small screen. Separate AI reviewers, which had not written the text, then
+      compared its claims with the opened sources. Neither kind of check finds every mistake. If a
+      fact matters to you, open the source beside it.
+    </p>
   </div>
 </Base>

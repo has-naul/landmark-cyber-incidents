@@ -1,0 +1,28 @@
+name: New case
+description: Suggest an incident for the history of major attacks
+title: 'New case: '
+labels: [enhancement]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name and date
+    validations:
+      required: true
+  - type: textarea
+    id: showed
+    attributes:
+      label: What did it show that the present entries do not?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: At least two from different publishers. Original documents first, such as court papers, government reports or a statement by the affected company.
+    validations:
+      required: true
+  - type: textarea
+    id: chapters
+    attributes:
+      label: Chapters that explain it

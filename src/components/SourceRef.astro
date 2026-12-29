@@ -1,0 +1,20 @@
+---
+/** The small numbered link to one source. Used by <Cite> in chapters and by <CaseText> in the catalogue. */
+import type { Source } from '@/lib/schema';
+interface Props {
+  source: Source;
+  n: number;
+}
+const { source: s, n } = Astro.props;
+---
+
+<a
+  class="ref"
+  href={s.url}
+  target="_blank"
+  rel="noopener"
+  title={`${s.publisher}: ${s.title}`}
+  aria-label={`Source ${n}: ${s.publisher}, ${s.title}`}
+>
+  {n}
+</a>

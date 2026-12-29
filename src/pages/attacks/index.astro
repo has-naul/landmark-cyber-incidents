@@ -1,0 +1,134 @@
+---
+import Base from '@/layouts/Base.astro';
+import CaseText from '@/components/CaseText.astro';
+import SourceList from '@/components/SourceList.astro';
+import { cases, eraOf, ERAS, KIND_LABEL, kindsText } from '@/lib/cases';
+import { chapterLink } from '@/lib/paths';
+import { KINDS } from '@/lib/schema';
+import { topic } from '@/lib/topics';
+
+const list = await cases();
+const eras = ERAS.map((e) => ({ ...e, list: list.filter((c) => eraOf(c) === e) })).filter(
+  (e) => e.list.length,
+);
+const count = (k: (typeof KINDS)[number]) => list.filter((c) => c.data.kinds.includes(k)).length;
+---
+
+<Base
+  title="A history of major cyber attacks | How cyber attacks work"
+  description="Major cyber attacks since 1988 in order of time: what happened, what each one showed, who is held responsible, and the sources."
+>
+  <div class="head">
+    <div class="fig">
+      <h1>A history of major cyber attacks</h1>
+      <p class="lead">
+        These incidents are told in order of time. Each entry says what happened, what it showed and
+        who is held responsible, and links to the chapters that explain how it worked.
+      </p>
+      {eras.length > 0 && (
+        <nav aria-label="Periods">
+          <ul>
+            {eras.map((e) => (
+              <li>
+                <a href={`#${e.id}`}>
+                  {e.years}: {e.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+  </div>
+
+  <div class="wrap history">
+    {list.length === 0 && (
+      <p class="intro">The entries are still being written. None is ready to read yet.</p>
+    )}
+    <p class="intro">
+      The list is a selection and not a complete record. An entry stands at the date on which the
+      attack happened or became known. Small numbers in the text open the source of a claim.
+    </p>
+    <form id="filter" role="search" aria-label="Major attacks" hidden>
+      <div>
+        <label for="word">Find a word</label>
+        <input id="word" type="search" autocomplete="off" />
+      </div>
+      <div>
+        <label for="kind">Kind of attack</label>
+        <select id="kind">
+          <option value="">All kinds</option>
+          {KINDS.map((k) => (
+            <option value={k}>
+              {KIND_LABEL[k]} ({count(k)})
+            </option>
+          ))}
+        </select>
+      </div>
+      <button id="all" type="button" aria-pressed="false">
+        Open all entries
+      </button>
+      <p role="status">
+        {list.length} of {list.length} incidents
+      </p>
+    </form>
+    <p id="none" hidden>
+      No entry has this word and kind together.{' '}
+      <button id="clear" type="button">
+        Show all entries
+      </button>
+    </p>
+
+    {eras.map((e) => (
+      <section class="era" aria-labelledby={e.id}>
+        <h2 id={e.id}>
+          <span>{e.years}</span> {e.title}
+        </h2>
+        <p class="intro">{e.intro}</p>
+        {e.list.map(({ id, data: c }) => (
+          <article id={id} data-incident data-date={c.date} data-kinds={c.kinds.join(' ')}>
+            <details>
+              <summary>
+                <span class="when">{c.dateLabel}</span>
+                <h3>{c.name}</h3>
+                <span class="whom">{c.target}</span>
+                <span class="kinds">{kindsText(c.kinds)}</span>
+              </summary>
+              <div class="entry">
+                <div class="story">
+                  <h4>What happened</h4>
+                  <CaseText text={c.what} sources={c.sources} entry={id} />
+                  <h4>What it showed</h4>
+                  <CaseText text={c.showed} sources={c.sources} entry={id} />
+                  <h4>Impact</h4>
+                  <CaseText text={c.impact} sources={c.sources} entry={id} />
+                  <h4>Who did it</h4>
+                  <CaseText text={c.attribution} sources={c.sources} entry={id} />
+                </div>
+                <div class="more">
+                  <h4>Chapters that explain it</h4>
+                  <ul>
+                    {c.chapters.map((x) => (
+                      <li>
+                        <a href={chapterLink(x)}>{topic(x).title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                  <h4>Sources</h4>
+                  <SourceList sources={c.sources} />
+                  <p>
+                    <a href={`#${id}`}>Link to this entry</a>
+                  </p>
+                </div>
+              </div>
+            </details>
+          </article>
+        ))}
+      </section>
+    ))}
+  </div>
+</Base>
+<script>
+  import { mountCatalogue } from '@/lib/catalogue';
+  mountCatalogue();
+</script>

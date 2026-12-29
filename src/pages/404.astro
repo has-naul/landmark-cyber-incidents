@@ -1,0 +1,23 @@
+---
+import Base from '@/layouts/Base.astro';
+import { link } from '@/lib/paths';
+---
+
+<Base
+  title="Page not found | How cyber attacks work"
+  description="There is no page at this address."
+  hidden
+>
+  <div class="head">
+    <div class="fig">
+      <h1>There is no page at this address</h1>
+      <p class="lead">The link may be old, or a letter may be missing from the address.</p>
+    </div>
+  </div>
+  <div class="prose lost">
+    <p>
+      All 28 chapters are listed on the <a href={link()}>homepage</a>. Real incidents, from 1988 to
+      2024, are in the <a href={link('attacks/')}>history of major attacks</a>.
+    </p>
+  </div>
+</Base>
