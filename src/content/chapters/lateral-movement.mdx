@@ -1,0 +1,180 @@
+---
+title: Privilege escalation and lateral movement
+section: technique
+lead: "The first machine that an attacker takes is rarely the one they want. This chapter explains how they gain rights and move from machine to machine, and how a shop's cash registers could be reached from outside in 2013."
+attack: [T1068, T1021, T1550.002, T1558.003]
+related: [credential-theft, how-an-attack-unfolds, living-off-the-land]
+sources:
+  - id: t1068
+    title: "T1068 Exploitation for Privilege Escalation"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1068/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1021
+    title: "T1021 Remote Services"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1021/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: senate
+    title: "A 'Kill Chain' Analysis of the 2013 Target Data Breach"
+    publisher: "US Senate Committee on Commerce, Science, and Transportation"
+    date: '2014-03'
+    url: https://www.commerce.senate.gov/services/files/24d3c229-4f2f-405d-b8db-a3a67f183883%5C
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ag
+    title: "AG Jepsen: Conn. Leads $18.5M Settlement with Target Corporation over 2013 Data Breach"
+    publisher: "Connecticut Attorney General"
+    date: '2017-05-23'
+    url: https://portal.ct.gov/ag/press-releases-archived/2017-press-releases/ag-jepsen-conn-leads-185m-settlement-with-target-corporation-over-2013-data-breach
+    accessed: '2026-12-29'
+    kind: primary
+  - id: krebs
+    title: "Inside Target Corp., Days After 2013 Breach"
+    publisher: "Krebs on Security"
+    date: '2015-09-21'
+    url: https://krebsonsecurity.com/2015/09/inside-target-corp-days-after-2013-breach/
+    accessed: '2026-12-29'
+    kind: news
+  - id: pth
+    title: "T1550.002 Pass the Hash"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1550/002/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: roast
+    title: "T1558.003 Kerberoasting"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1558/003/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: ad
+    title: "Detecting and Mitigating Active Directory Compromises (PDF)"
+    publisher: "Australian Signals Directorate, NSA, CISA and partners"
+    date: '2024-09'
+    url: https://media.defense.gov/2024/Sep/25/2003553985/-1/-1/0/CTR-Detecting-and-Mitigating-AD-Compromises.PDF
+    accessed: '2026-12-29'
+    kind: primary
+  - id: tier
+    title: "AD DS Tier Model for Privileged Access Security in Windows Server"
+    publisher: "Microsoft"
+    date: '2026-07-01'
+    url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+## Two directions: up and sideways
+
+Someone who opens the wrong attachment gives an attacker one office computer, with the rights of one employee. That is seldom worth much. The valuable things are elsewhere: the customer database, the backups, the machine that controls all the others. So the attacker has to travel, and there are two directions.
+
+Up means more rights on the same machine. This is called <Note term="privilege escalation">Getting more rights than one was given, for example from a normal user to an administrator, who may install programs and read everything on the machine.</Note>. Sideways means from one machine to the next, which is called lateral movement. The two take turns. More rights on one machine give access to the secrets stored on it, and those secrets open the next machine.
+
+Most of this happens without any clever <Ch id="software-flaws">flaw</Ch>. The attacker signs in with a name and password that work. To the network this looks like an employee or an administrator at work, and that is what makes it hard to see.
+
+## Rights, roles and forgotten generosity
+
+Every account on a computer has rights: what it may read, change and start. To keep this in order, organisations give rights to roles, such as "sales" or "backup", and put people into roles. The rule that everyone should have only what their work needs is called <Note term="least privilege">Each person and each program gets only the rights that its task needs, and only for as long as it needs them.</Note>.
+
+In practice rights grow. Someone moves to another department and keeps the old role. A supplier gets a broad right because it is urgent, and nobody takes it back. A program for backups runs as an administrator because it worked that way at first. Each of these is a small convenience, and together they form a road.
+
+An attacker who wants to go up has three usual ways. They can use a flaw in the system that gives a normal user more rights, which ATT&amp;CK lists as T1068.<Cite id="t1068" /> They can find a wrong setting, such as a program that runs with full rights and that anyone may replace. Or they can find a better login, in a script, a shared folder or the memory of the machine. Then they use it on the ordinary services for working from afar, T1021.<Cite id="t1021" />
+
+## Target, 2013
+
+Target is one of the large chains of shops in the United States. In the weeks before Christmas 2013, attackers copied about 40 million payment cards from it, while customers were paying. They also took contact details of up to 70 million people.<Cite id="senate" /> A later agreement with the states speaks of more than 41 million card accounts and more than 60 million customers.<Cite id="ag" />
+
+The way in was a company that looked after refrigeration. Fazio Mechanical could sign in to Target's network for bills, contracts and project plans. It had been sent a harmful e-mail at least two months before, and its login was stolen.<Cite id="senate" /> On about 12 November the attackers used it to enter.<Cite id="ag" />
+
+A system for bills should be a long way from a cash register. How the attackers crossed the distance has never been fully explained. A report by the staff of a US Senate committee says that the path is unclear, and names some likely steps, among them a standard account name of a management program.<Cite id="senate" /> What is known is that in the second half of November they put a program on the registers. It read card data from the memory in the moment of payment, before it was protected for sending. By 30 November most registers had it.<Cite id="senate" />
+
+There is a second source for how open the network was. Days after the theft Target hired testers from Verizon, and the journalist Brian Krebs later obtained their report. Once inside, they found "no controls limiting their access to any system", cash registers included. In one test they took over a scale for weighing meat in one shop, and from there could speak directly to the registers in another.<Cite id="krebs" /> They cracked 86% of the more than 547,000 passwords that they had collected, and in the end they had the rights of an administrator for the whole network.<Cite id="krebs" />
+
+<RefTable caption="Target, day by day in 2013">
+
+| Date | What happened | What could have stopped it |
+| --- | --- | --- |
+| By mid-September | A supplier's login is stolen by e-mail<Cite id="senate" /> | A second check besides the password |
+| 12 November | The attackers sign in with it<Cite id="ag" /> | An account that reaches one system only |
+| 15 to 28 November | They test their program on some registers<Cite id="senate" /> | A wall between the office network and the shops |
+| 30 November | Most registers are infected. A detection system raises the first alarm. According to press reports nobody acted on it<Cite id="senate" /> | A person whose task is to answer alarms |
+| 2 December | Card data begins to leave. More alarms<Cite id="senate" /> | A list of addresses that servers may contact |
+| 12 December | The US Department of Justice tells Target<Cite id="senate" /> | Too late to prevent it |
+| 15 December | The attackers lose their access<Cite id="senate" /> | Too late to prevent it |
+| 19 December | Target informs the public. Brian Krebs had broken the story the day before<Cite id="senate" /> | Too late to prevent it |
+
+</RefTable>
+
+Target had been certified as meeting the card industry's rules in September 2013.<Cite id="senate" /> In 2017 it paid 18.5 million dollars in the agreement with the states, and had to separate the systems with card data from the rest of its network.<Cite id="ag" /> A second test in February 2014 started from the internet and did not get into any system it tried.<Cite id="krebs" />
+
+## Walls inside the house
+
+A network in which every machine can speak to every other is called flat. It is easy to run and easy to cross. The remedy is <Note term="segmentation">Dividing a network into zones, with a firewall between them that lets through only the connections that are really needed.</Note>, which puts walls inside. The registers may speak to the payment system, and to nothing else. The supplier's login reaches the page for bills, and there the road ends.
+
+The figure is a small made-up chain of shops with seven machines. Choose where the attacker begins, then switch on the defences one at a time and together.
+
+<Stage figure="network-walls" title="How far can they get?" lead="It assumes the worst: every machine that can be contacted can also be taken. Orange lines show the way. Dotted ones start at the admin server, which may pass through every wall.">
+Without defences, an attacker who starts at the supplier site can take all 7 machines. A wall around the supplier site leaves 1. A wall around the shops alone does not help: a login found on the office PC opens the admin server, and all 7 are lost. Together with separate machines for administrators, that wall leaves 3, and the tills are safe.
+</Stage>
+
+Look at one case in particular. Begin at the supplier site and put a wall only around the shops. The tills still fall. The attackers do not go through the wall. They find an administrator's login on an office computer, and the server that manages everything is allowed to pass.
+
+## Stolen proof
+
+Why would such a login lie around? Because computers try to be helpful. When you sign in to Windows in an office, you type your password once, and afterwards mail, files and printers open without asking. For this the machine keeps a proof of who you are in its memory. There are two kinds, and both can be stolen by someone who has full rights on that machine.
+
+The first is a <Note term="hash">The result of a calculation that turns a password into a fixed string of characters. It cannot simply be turned back. Systems store it so that they do not have to store the password.</Note> of the password. In an older Windows method of signing in, knowing the hash is enough, so nobody has to find the password itself. This is called pass the hash.<Cite id="pth" />
+
+The second is a ticket. In the newer method, Kerberos, a central server checks your password once and gives you a ticket for a few hours. With it you get further tickets, one for each service. A stolen ticket works for the thief as well. There is also a way to use the tickets for guessing. Any employee may ask for a ticket to a service, and a part of it is locked with that service's password. An attacker can take it home and try passwords on it at leisure, a method called Kerberoasting.<Cite id="roast" /> It fails if the password is long and random.<Cite id="ad" />
+
+The central server is the great prize. In most companies it belongs to <Note term="Active Directory">Microsoft's directory of all users, computers and rights in an organisation. The servers that hold it are called domain controllers.</Note>. It keeps the hashes of all accounts. With the hash of one special account, attackers can write their own tickets for anyone, known as golden tickets. To make those worthless, the password of that account has to be changed twice.<Cite id="ad" />
+
+## Keep the keys on their own floor
+
+It follows that an administrator's proof should never be on a machine that an attacker might take. If a helper signs in to an infected office PC with the most powerful account, that account is gone. So organisations divide their machines and accounts into tiers. In Microsoft's model tier 0 is whatever controls identities, such as the domain controllers. Tier 1 is the servers. Tier 2 is the computers and accounts of ordinary users.<Cite id="tier" />
+
+The rule is that a higher account never signs in on a lower machine. An administrator therefore has several accounts, and a separate computer for the highest one, with no e-mail or web on it. What counts is the machine on which you type the password, and not the one that you connect to.<Cite id="tier" /> This costs time every day, and it is the third defence in the figure.
+
+## What movement looks like in a log
+
+Someone who moves with valid logins leaves few signs on any single machine. The signs are in the pattern. An account signs in where it has never been, at an unusual hour, on several machines in a row. The rule below uses a made-up log. It is strict with suppliers, who should never leave their area, and more patient with internal accounts.
+
+<CodeBlock caption="Watching for accounts that leave their usual area, in Python">
+
+```python
+from collections import defaultdict
+
+usual = {  # account -> machines it signs in to in a normal month
+    "supplier-07": {"billing"},
+    "backup":      {"files", "shop-server"},
+}
+log = [  # time, account, machine
+    ("09:02", "supplier-07", "billing"),
+    ("23:14", "backup", "files"),
+    ("23:20", "supplier-07", "files"),
+    ("23:31", "supplier-07", "shop-server"),
+    ("23:32", "backup", "till-001"),
+    ("23:32", "backup", "till-002"),
+    ("23:33", "backup", "till-003"),
+]
+
+new = defaultdict(list)
+for time, account, machine in log:
+    if machine in usual[account]:
+        continue
+    new[account].append(machine)
+    if account.startswith("supplier"):
+        print(time, account, "left its own area:", machine)
+    elif len(new[account]) == 3:
+        print(time, account, "on 3 machines it never used:", new[account])
+```
+
+</CodeBlock>
+
+It warns at 23:20 about the supplier, eleven minutes before the shop server, and at 23:33 about the backup account. A real rule needs a longer history and must know about new staff, holidays and repairs. It also needs a reader. Target's systems did raise the alarm.
+
+## What to take with you
+
+Ask three questions about any network. If this machine is lost, which others can it speak to? Whose logins are kept on it? And who would notice if one of them were used at night on the other side of the building? <Ch id="how-an-attack-unfolds">Equifax</Ch> had no good answer in the same way as Target: one weak place at the edge, and no walls behind it. Of all defences, walls and separate accounts are among the few that help even against a flaw that nobody knows yet.

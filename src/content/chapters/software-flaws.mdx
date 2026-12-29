@@ -1,0 +1,215 @@
+---
+title: Software flaws
+section: technique
+lead: "A program does what it was told, and sometimes it was told slightly the wrong thing. This chapter explains the main kinds of mistake, and how one missing question in 2014 let strangers read the memory of web servers."
+attack: [T1190, T1068]
+related: [weakness-exploit-payload-patch, zero-days, sql-injection]
+sources:
+  - id: cwe
+    title: "2025 CWE Top 25 Most Dangerous Software Weaknesses"
+    publisher: "MITRE"
+    date: '2025-12'
+    url: https://cwe.mitre.org/top25/archive/2025/2025_cwe_top25
+    accessed: '2026-12-29'
+    kind: reference
+  - id: chromium
+    title: "Memory safety"
+    publisher: "The Chromium Projects"
+    url: https://www.chromium.org/Home/chromium-security/memory-safety
+    accessed: '2026-12-29'
+    kind: primary
+  - id: rfc
+    title: "RFC 6520: TLS and DTLS Heartbeat Extension"
+    publisher: "RFC Editor"
+    date: '2012-02'
+    url: https://www.rfc-editor.org/rfc/rfc6520
+    accessed: '2026-12-29'
+    kind: primary
+  - id: adv
+    title: "OpenSSL Security Advisory, 7 April 2014"
+    publisher: "OpenSSL"
+    date: '2014-04-07'
+    url: https://openssl-library.org/news/secadv/20140407.txt
+    accessed: '2026-12-29'
+    kind: primary
+  - id: hb
+    title: "The Heartbleed Bug"
+    publisher: "Codenomicon"
+    date: '2014-04'
+    url: https://heartbleed.com/
+    accessed: '2026-12-29'
+    kind: research
+  - id: imc
+    title: "The Matter of Heartbleed (PDF)"
+    publisher: "Internet Measurement Conference"
+    date: '2014-11'
+    url: https://nebelwelt.net/publications/files/14IMC.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: cbc
+    title: "Stephen Arthuro Solis-Reyes charged in Heartbleed-related SIN theft"
+    publisher: "CBC News"
+    date: '2014-04-16'
+    url: https://www.cbc.ca/news/politics/stephen-arthuro-solis-reyes-charged-in-heartbleed-related-sin-theft-1.2612526
+    accessed: '2026-12-29'
+    kind: news
+  - id: bbc
+    title: "Heartbleed hacks hit Mumsnet and Canada's tax agency"
+    publisher: "BBC News"
+    date: '2014-04-14'
+    url: https://www.bbc.com/news/technology-27028101
+    accessed: '2026-12-29'
+    kind: news
+  - id: apple
+    title: "Apple's SSL/TLS bug"
+    publisher: "Adam Langley, ImperialViolet"
+    date: '2014-02-22'
+    url: https://www.imperialviolet.org/2014/02/22/applebug.html
+    accessed: '2026-12-29'
+    kind: research
+  - id: nsa22
+    title: "Software Memory Safety (PDF)"
+    publisher: "NSA"
+    date: '2022-11'
+    url: https://media.defense.gov/2022/Nov/10/2003112742/-1/-1/0/CSI_SOFTWARE_MEMORY_SAFETY.PDF
+    accessed: '2026-12-29'
+    kind: primary
+  - id: and24
+    title: "Eliminating Memory Safety Vulnerabilities at the Source"
+    publisher: "Google Online Security Blog"
+    date: '2024-09-25'
+    url: https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: and25
+    title: "Rust in Android: move fast and fix things"
+    publisher: "Google"
+    date: '2025-11-13'
+    url: https://blog.google/security/rust-in-android-move-fast-fix-things
+    accessed: '2026-12-29'
+    kind: primary
+  - id: nsa25
+    title: "Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (PDF)"
+    publisher: "NSA and CISA"
+    date: '2025-06'
+    url: https://media.defense.gov/2025/Jun/23/2003742198/-1/-1/0/CSI_MEMORY_SAFE_LANGUAGES_REDUCING_VULNERABILITIES_IN_MODERN_SOFTWARE_DEVELOPMENT.PDF
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1190
+    title: "T1190 Exploit Public-Facing Application"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1190/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1068
+    title: "T1068 Exploitation for Privilege Escalation"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1068/
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+## A flaw is a gap between two ideas
+
+A programmer has an idea of what a program will meet. A date will be a date. A file will be about as long as its label says. A visitor who asks for order 1042 will be the person who placed it. The computer knows none of this. It knows the instructions, and it carries them out for whatever arrives.
+
+A software flaw is a place where the idea and the instructions differ. Most such places only cause a crash or a wrong total. A few can be steered from outside, and those are the ones that matter to an attacker. The chapter on <Ch id="weakness-exploit-payload-patch">weakness, exploit, payload and patch</Ch> explains the words. This one is about the mistakes themselves.
+
+There are many kinds, but a small number come back every year. MITRE, a non-profit organisation in the United States, counts them. Its list for 2025 has mistakes in websites at the top, such as <Ch id="sql-injection">SQL injection</Ch>. Mistakes with memory take the fifth, seventh and eighth places.<Cite id="cwe" /> In programs that are written close to the machine, memory is the main story. The makers of the Chrome browser found that about 70% of its serious security bugs were mistakes with memory.<Cite id="chromium" />
+
+## Memory is one long shelf
+
+A running program keeps its data in memory. You can think of it as one very long shelf of numbered boxes, with one character in each. A name of four letters takes four boxes in a row. Right behind it stands something else: another visitor's password, a price, half of an old web page. Nothing on the shelf marks where one thing ends and the next begins. The program has to remember that.
+
+Some languages, C and C++ above all, leave this to the programmer. If the code says "read 40 boxes from here", the machine reads 40 boxes. It does not ask if only four of them belong to the name. The piece of shelf that is set aside for one thing is called a <Note term="buffer">A stretch of memory that is reserved for one purpose, such as a message that is just arriving. It has a fixed length.</Note>.
+
+This gives two basic mistakes. A program that reads past the end of a buffer gives away what lies behind it. A program that writes past the end destroys what lies behind it, and that is worse. The boxes behind may hold a note that tells the program where to continue. Someone who can overwrite that note can choose what the program does next.
+
+## Heartbleed, 2014
+
+The best known case of reading past the end is Heartbleed. It was in OpenSSL, a free <Note term="library">Ready-made code that other programs use as a part. A flaw in a library is a flaw in every program that contains it.</Note> that many web servers used to encrypt their connections.
+
+Encrypted connections have a small extra called a heartbeat. One side sends a short message to ask if the other is still there. The other side must send back an exact copy. The message says how long its text is, in a field that can hold any number up to 65,535. The rules for the heartbeat, published in 2012, saw the danger. If the stated length is too large, they say, the message must be thrown away without an answer.<Cite id="rfc" />
+
+OpenSSL did not do that. Its own advisory calls the flaw "a missing bounds check".<Cite id="adv" /> The program took the sender's word for the length, copied that many characters from its memory, and sent them. A message of a few characters that claimed to be very long came back with up to 64 kilobytes of whatever lay behind it.<Cite id="adv" /> The sender could ask again and again, and get other pieces.<Cite id="hb" />
+
+The figure shows the same mistake on a very small shelf.
+
+<Stage figure="heartbeat-memory" title="A reply that is longer than the message" lead="The visitor sends KITE, four characters, and states a length. The memory and everything in it are made up.">
+The message holds 4 characters. If it claims 40 and nobody checks, the server sends back 40: the visitor's own 4 and 36 that belong to others, including a made-up password. With a length check the message is dropped and nothing is sent.
+</Stage>
+
+The real memory was less tidy than this one. An attacker did not choose what came back, and much of it was rubbish. But when the discoverers tried it on their own servers, they got names, passwords, e-mails, and the secret keys that prove a server's identity.<Cite id="hb" />
+
+## What followed from one missing question
+
+The mistake was added in December 2011 and reached the public with a new version in March 2012.<Cite id="hb" /> Two groups found it separately, one at Google and one at the company Codenomicon.<Cite id="imc" /> The repair and the news came out on 7 April 2014.<Cite id="adv" />
+
+Researchers later estimated that between 24% and 55% of the popular websites with encryption had been open to it at first. The first attempt that they could see in their recordings came 21 hours and 29 minutes after the announcement. They found no sign that anyone had used the flaw before.<Cite id="imc" /> That is not proof. The discoverers warned that the flaw leaves no trace in a server's logs.<Cite id="hb" />
+
+One early victim was the tax agency of Canada. It closed its online services late on 8 April.<Cite id="cbc" /> Somebody had already been there. Over six hours the social insurance numbers of about 900 people were taken.<Cite id="bbc" /> Police charged a 19-year-old student a few days later.<Cite id="cbc" />
+
+The clean-up shows why such a flaw costs more than one update. A server that had leaked its secret key needed a new one, or anybody with the old key could still pretend to be that server. Of the sites that were still open two days after the news, 73% had been repaired within a month. Only about 10% had replaced their certificates. Of those, 14% used the same secret key again, which gained them nothing.<Cite id="imc" />
+
+## Using a box that was given back
+
+The second large family is called <Note term="use after free">The program gives a piece of memory back, but keeps the old address and uses it later. By then something else may be stored there.</Note>. A program borrows part of the shelf, uses it, and hands it back. Later it is lent to somebody else. If one part of the program still has a note with the old place on it, it now reads or changes a stranger's things and believes that they are its own.
+
+Think of a hotel that forgets to cancel an old room key. The former guest can still open the door, and the room now belongs to someone new. An attacker tries to be that new guest, so that the program trusts what they have put there. In Chrome half of the serious memory bugs were of this kind.<Cite id="chromium" /> They are hard to find by reading, because the borrowing, the giving back and the late use may stand in three different files.
+
+## Correct code for the wrong rule
+
+Not every flaw has to do with memory. In a logic error, each instruction is valid and the plan is wrong. In February 2014, weeks before Heartbleed, Apple had to repair one in the code that checks the identity of websites. One line, which jumps to the end of the check, stood there twice. The second copy was always carried out. The program jumped past the last test and reported success, so the test could never fail.<Cite id="apple" />
+
+Others are simpler still. A shop checks that you are logged in, but not that the order you ask for is yours. This is called missing authorisation, and it was in fourth place on the 2025 list, up from ninth.<Cite id="cwe" /> No tool can see it from the code alone. It has to know who is meant to see what.
+
+<RefTable caption="Common kinds of flaw, and what stops each">
+
+| Kind | What goes wrong | Code | What helps most |
+| --- | --- | --- | --- |
+| Reading past the end | Data from next door is given away | CWE-125, place 8 in 2025<Cite id="cwe" /> | A length check, or a language that always makes it |
+| Writing past the end | Data next door is overwritten, at worst the program's next step | CWE-787, place 5<Cite id="cwe" /> | The same |
+| Use after free | An old address is used after the memory got a new owner | CWE-416, place 7<Cite id="cwe" /> | A language that keeps track of owners |
+| Injection | Text from outside is read as a command | CWE-89 for SQL, place 2<Cite id="cwe" /> | Sending commands and data separately |
+| Missing authorisation | Nobody asks if this person may do this | CWE-862, place 4<Cite id="cwe" /> | One rule in one place, and tests that try to break it |
+| Poor input checks | Impossible values are accepted | CWE-20, place 18<Cite id="cwe" /> | A strict list of what is allowed |
+
+</RefTable>
+
+## The missing question in code
+
+Here is the mistake from the figure for programmers. Python would not make it by itself, so the shelf is one made-up string. The first function believes the number that came with the message. The second compares it with the number of characters that really arrived.
+
+<CodeBlock caption="A toy heartbeat with and without the check, in Python">
+
+```python
+memory = b"KITEuser=mina;pass=blue-kite-42;order=red kite x2;key=7F3A-DEMO;"
+
+def reply_trusting(claimed):
+    return memory[:claimed]                   # believes the sender
+
+def reply_checking(claimed, received):
+    if claimed > received:                    # the missing question
+        return None                           # drop it, say nothing
+    return memory[:claimed]
+
+print(reply_trusting(4))                  # KITE
+print(reply_trusting(32))                 # KITEuser=mina;pass=blue-kite-42;
+print(reply_checking(32, received=4))     # None
+```
+
+</CodeBlock>
+
+The repair is an `if` with one comparison. The rule behind it is wider: a number that arrives from outside is a claim. Lengths, positions, prices and account numbers all have to be compared with something that the program knows for itself. It is safer to describe what is allowed and refuse the rest than to list what is forbidden.
+
+## Languages that ask by themselves
+
+Careful people have written C for fifty years and still make these mistakes. So the more lasting answer is a language in which they cannot happen by accident. The US National Security Agency names Python, Java, C#, Go, Swift and Rust among others. Such languages check while the program is being built, while it runs, or both.<Cite id="nsa22" /> A read past the end then stops the program with an error, and a crash is far better than a leak.
+
+There are numbers for the effect. At Google's Android, new code is increasingly written in such languages. The share of memory mistakes among its security flaws was 76% in 2019 and 24% in 2024.<Cite id="and24" /> In 2025 it fell below 20%.<Cite id="and25" /> At Microsoft it went from nearly 70% in 2016 to about half in recent years.<Cite id="nsa25" /> The old code did not all have to be rewritten for this. Most of the gain at Android came from new code.<Cite id="and24" />
+
+A safe language does not know the rules of your shop. Logic errors, missing permission checks and injection remain. Even the memory-safe languages have ways to switch the checks off, and many use libraries written in C underneath.
+
+## What to take with you
+
+In reports you meet flaws in two roles. In ATT&amp;CK, T1190 is a flaw in something that faces the internet and lets an attacker in.<Cite id="t1190" /> T1068 is a flaw that gives someone who is already inside more rights.<Cite id="t1068" /> When you read about one, ask which claim the program believed, and what it could have compared it with. Then ask what lay behind it on the shelf. For the defender the list is short: install repairs, use languages that check, let tools send nonsense to the program before strangers do, and give each program few rights, so that one mistake does not open everything.
