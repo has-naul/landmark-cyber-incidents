@@ -172,7 +172,7 @@ The sum is one multiplication. The table does it for an attacker who can send 10
 
 These are upper values. The attacker needs enough badly set up servers, and those have lines of their own that fill up. But the last row is not only theory. On 28 February 2018 GitHub received 1.35 terabits per second from memcached servers.<Cite id="gh" /> With a factor of 51,000, forged questions of about 26 megabits per second would be enough for that. With 10,000 it takes 135.
 
-The cure for forgery has been known since May 2000. Every provider can check whether packets that leave a customer carry an address that belongs to that customer, and drop the others.<Cite id="bcp" /> It costs the provider work and protects somebody else, and that is a weak reason to do it. The same document says plainly that it does nothing against floods from real addresses.<Cite id="bcp" />
+The cure for forgery has been known since May 2000. Every provider can check whether packets that leave a customer carry an address that belongs to that customer, and drop the others.<Cite id="bcp" /> It costs the provider work and protects somebody else, so the reward for doing it is small. The same document says plainly that it does nothing against floods from real addresses.<Cite id="bcp" />
 
 ## Ask, cancel, ask, cancel
 
@@ -220,4 +220,4 @@ The second way is <Note term="scrubbing">Traffic is led through a large filterin
 
 ## What to take with you
 
-ATT&amp;CK separates floods against the network, T1498, with reflection as T1498.002<Cite id="t1498" />, from attacks that exhaust the server itself, T1499.<Cite id="t1499" /> The UK's National Cyber Security Centre recommends five things: know where your service can run out, know what your providers will do, be able to grow, have a plan for running with less, and test it.<Cite id="ncsc" /> The first is the one most often missed. When you read about an attack, ask which limit was reached. For Dyn's customers it was one that they had never counted as their own.
+ATT&amp;CK separates floods against the network, T1498, with reflection as T1498.002<Cite id="t1498" />, from attacks that exhaust the server itself, T1499.<Cite id="t1499" /> The UK's National Cyber Security Centre recommends five things: know where your service can run out, know what your providers will do, be able to grow, have a plan for running with less, and test it.<Cite id="ncsc" /> The first sounds simple, and it needs the most thought. When you read about an attack, ask which limit was reached. For Dyn's customers it was one that they had never counted as their own.

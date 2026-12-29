@@ -16,8 +16,8 @@ const steps: [number, number][] = [
   [35, 15],
   [40, 15.4],
   [43, 16],
-  [48, 16.4],
-  [51, 20],
+  [46, 16.4],
+  [49, 20],
   [56, 20],
 ];
 const dayAt = (t: number) => {
@@ -76,7 +76,7 @@ export default {
       s +=
         line(X(d), 282, X(d), 298, C.line, 4) +
         text(X(d), 326, name, { size: 22, fill: C.soft, anchor: d ? 'middle' : 'start' });
-    s += line(X(day), 60, X(day), 290, C.white, 2, '2 8');
+    s += dot(X(day), 290, C.yellow, 9);
     /* repair */
     s += text(40, 90, 'Repair', { size: 22, anchor: 'start', fill: C.soft });
     s += person(X(0) + 16, 128, C.pale, 0.6);

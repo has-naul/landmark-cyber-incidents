@@ -61,6 +61,7 @@ export function mount(el: HTMLElement) {
   let start = 'portal';
   const starts = ['portal', 'desk', 'scale'];
   const name = (id: string) => MACHINES.find((m) => m.id === id)!.name;
+  const low = (id: string) => (id === 'desk' ? 'office PC' : name(id).toLowerCase());
   el.innerHTML = `<div class="calc"><div class="knobs">
     <p>First machine that is taken</p><div class="choices" role="group" aria-label="First machine that is taken">${starts.map((s) => `<button type="button" data-start="${s}">${name(s)}</button>`).join('')}</div>
     <p style="margin-top:20px">Defences</p><div class="choices" role="group" aria-label="Defences"><button type="button" data-wall="supplier">Wall around the supplier site</button><button type="button" data-wall="shop">Wall around the shops</button><button type="button" data-wall="tiers">Separate machines for administrators</button></div></div>
@@ -91,7 +92,8 @@ export function mount(el: HTMLElement) {
       if (m.id === 'admin') {
         s += text(m.x + 44, m.y + 2, m.name, { size: 22, anchor: 'start' });
         if (walls.tiers) s += lock(m.x - 50, m.y, 1.4, C.yellow);
-      } else s += text(m.x, m.y + 56, m.name, { size: 22 });
+      } else
+        s += `<g stroke="${C.lit}" stroke-width="8" stroke-linejoin="round" paint-order="stroke">${text(m.x, m.y + 56, m.name, { size: 22 })}</g>`;
     }
     el.querySelector('svg')!.innerHTML = s;
     const n = from.size;
@@ -99,8 +101,8 @@ export function mount(el: HTMLElement) {
       n === MACHINES.length
         ? from.get('admin') && (walls.shop || walls.supplier)
           ? `All ${n} machines can be taken. A login of an administrator was found on the office PC, and the admin server may pass through every wall.`
-          : `All ${n} machines can be taken from the ${name(start).toLowerCase()}, tills included.`
-        : `${num(n)} of ${MACHINES.length} machines can be taken: ${[...from.keys()].map((x) => name(x).toLowerCase()).join(', ')}. ${from.has('till') ? 'The tills are among them.' : 'The tills are safe.'}`;
+          : `All ${n} machines can be taken from the ${low(start)}, tills included.`
+        : `${num(n)} of ${MACHINES.length} machines can be taken: ${[...from.keys()].map((x) => low(x)).join(', ')}. ${from.has('till') ? 'The tills are among them.' : 'The tills are safe.'}`;
     for (const b of el.querySelectorAll<HTMLElement>('[data-start]'))
       b.setAttribute('aria-pressed', String(b.dataset.start === start));
     for (const b of el.querySelectorAll<HTMLElement>('[data-wall]'))
