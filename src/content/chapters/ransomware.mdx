@@ -1,0 +1,206 @@
+---
+title: Ransomware
+section: malware
+lead: "The files are still on the disk, but nobody can read them, and a note names a price. This chapter explains why the key cannot be found on the victim's computer, how the business behind it is divided, and what happened when an American fuel pipeline stopped for five days."
+attack: [T1486, T1490]
+related: [data-theft-and-extortion, wiper, password-attacks]
+sources:
+  - id: t1486
+    title: "T1486 Data Encrypted for Impact"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1486/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: young
+    title: "Cryptovirology: Extortion-Based Security Threats and Countermeasures (PDF)"
+    publisher: "Adam Young and Moti Yung, IEEE"
+    date: '1996'
+    url: https://www.ieee-security.org/TC/SP2020/tot-papers/young-1996.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: mandiant
+    title: "Shining a Light on DARKSIDE Ransomware Operations"
+    publisher: "Mandiant"
+    date: '2021-05-11'
+    url: https://cloud.google.com/blog/topics/threat-intelligence/shining-a-light-on-darkside-ransomware-operations
+    accessed: '2026-12-29'
+    kind: research
+  - id: nomore
+    title: "Ransomware: Q&A"
+    publisher: "No More Ransom"
+    url: https://www.nomoreransom.org/en/ransomware-qa.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: ncsc
+    title: "Mitigating malware and ransomware attacks"
+    publisher: "UK National Cyber Security Centre"
+    url: https://ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1490
+    title: "T1490 Inhibit System Recovery"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1490/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: blount
+    title: "Testimony of Joseph Blount before the US Senate"
+    publisher: "Colonial Pipeline"
+    date: '2021-06-08'
+    url: https://www.colpipe.com/news-insights/media-resources/post/hearing-before-the-united-states-senate-committee-on-homeland-security-governmental-affairs-testimony-of-joseph-blount-president-and-chief-executive-officer-colonial-pipel
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cisa
+    title: "DarkSide Ransomware, advisory AA21-131A"
+    publisher: "CISA and FBI"
+    date: '2021-05-11'
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-131a
+    accessed: '2026-12-29'
+    kind: primary
+  - id: house
+    title: "House hearing on the Colonial Pipeline attack, transcript"
+    publisher: "US Government Publishing Office"
+    date: '2021-06-09'
+    url: https://www.govinfo.gov/content/pkg/CHRG-117hhrg45085/html/CHRG-117hhrg45085.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: senate
+    title: "Senate Hearing 117-429, transcript"
+    publisher: "US Government Publishing Office"
+    date: '2021-06-08'
+    url: https://www.govinfo.gov/content/pkg/CHRG-117shrg46569/html/CHRG-117shrg46569.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: seize
+    title: "Department of Justice Seizes $2.3 Million in Cryptocurrency Paid to the Ransomware Extortionists Darkside"
+    publisher: "US Department of Justice"
+    date: '2021-06-07'
+    url: https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside
+    accessed: '2026-12-29'
+    kind: primary
+  - id: week
+    title: "Colonial Pipeline Paid $5M Ransom to Retrieve Files Stolen by Hackers: Reports"
+    publisher: "SecurityWeek"
+    date: '2021-05'
+    url: https://www.securityweek.com/colonial-pipeline-paid-5m-ransom-retrieve-files-stolen-hackers-reports/
+    accessed: '2026-12-29'
+    kind: news
+  - id: pay
+    title: "Guidance for organisations considering payment in ransomware incidents"
+    publisher: "UK National Cyber Security Centre"
+    url: https://www.ncsc.gov.uk/guidance/organisations-considering-payment-in-ransomware-incidents
+    accessed: '2026-12-29'
+    kind: primary
+  - id: guide
+    title: "#StopRansomware Guide (PDF)"
+    publisher: "CISA"
+    date: '2023-10'
+    url: https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: offline
+    title: "Offline backups in an online world (PDF)"
+    publisher: "UK National Cyber Security Centre"
+    url: https://www.ncsc.gov.uk/sites/default/files/2026-07/Offline-backups-in-an-online-world.pdf
+    accessed: '2026-12-29'
+    kind: primary
+---
+
+import ColonialDays from '@/components/figures/ColonialDays.astro';
+
+## Your files are still there
+
+After a ransomware attack the files have not gone. They are on the same disk, and about the same size. They have been <Note term="encrypted">Turned into unreadable data by a calculation that uses a key. With the right key it can be turned back. Without it, the data looks like noise.</Note>, and the only thing missing is the key. The attacker offers to sell it. In ATT&amp;CK this is T1486, Data Encrypted for Impact.<Cite id="t1486" />
+
+Encryption is the same tool that protects your bank connection and the photos on a lost phone. It works for whoever holds the key, and it does not ask who the owner is. The skill of the criminals lies in arranging the keys so that the victim's computer can lock everything and still hold nothing that would unlock it.
+
+This arrangement was described long before it was common. In 1996 two researchers, Adam Young and Moti Yung, studied early harmful programs that encrypted disks. One was the AIDS Information Trojan, which did so after 90 restarts and then demanded a fee. Another, a virus called One-Half, carried its key inside itself, so anyone could take the key from its code. With a public key, they showed, there would be nothing to take.<Cite id="young" />
+
+## Two locks, one inside the other
+
+There are two kinds of encryption. In the <Note term="symmetric">The same key locks and unlocks, like a house key. It is fast enough for large files.</Note> kind, one key does both. In the kind with a <Note term="public key">One half of a pair. What it locks can only be opened with the other half, the private key. The public half can be shown to anyone.</Note>, one key locks and a different one opens. The first is fast. The second is slow, but it allows you to lock something that you cannot open again yourself.
+
+Ransomware combines them, and so does almost every secure system. The program invents a random key and locks the files with the fast method. Then it locks that file key with the criminals' public key, stores the result next to the files, and forgets the original. DarkSide, the program in the main case below, worked in this way. It used a method called Salsa20 for the files and a 1,024-bit RSA public key for the file keys.<Cite id="mandiant" />
+
+Look at what is left on the victim's computer. There are the locked files, the locked file key and the public key. None of the three opens anything. The private key that would do it has never been there, so no expert can find it on the disk.
+
+The figure uses numbers small enough to follow. The text is locked by moving each letter forward in the alphabet, and the number of places is the file key.
+
+<Stage figure="ransom-two-locks" title="A lock you can look at" lead="A toy with one word and tiny numbers. Real keys are so long that trying them all is hopeless.">
+The word INVOICES, moved 7 letters forward, becomes PUCVPJLZ. The file key 7, locked with the public key 17 and 3233, becomes 2369. With the private key 2753, 2369 turns back into 7 and the word can be read. Almost any other number gives a wrong file key and a meaningless word.
+</Stage>
+
+## The same toy in code
+
+Programmers will recognise textbook RSA with the primes 61 and 53. The code works on one string in memory. A real system would use a tested library, long random keys and padding, and this toy has none of them.
+
+<CodeBlock caption="Wrapping one key inside another, in Python">
+
+```python
+def shift(word, k):                     # the fast lock: a toy cipher
+    return "".join(chr(65 + (ord(c) - 65 + k) % 26) for c in word)
+
+n, public = 3233, 17                    # known to everyone
+private   = 2753                        # stays with its owner
+
+file_key = 7                            # normally random, one per file
+locked   = shift("INVOICES", file_key)  # 'PUCVPJLZ'
+wrapped  = pow(file_key, public, n)     # 2369
+del file_key                            # only the wrapped form is left
+
+recovered = pow(wrapped, private, n)    # 7, needs the private key
+print(shift(locked, -recovered))        # INVOICES
+```
+
+</CodeBlock>
+
+You can break this toy in seconds. There are only 25 possible shifts, and 3233 is easily split into 61 times 53. In the figure, four of the 3,119 private keys on offer work, because the numbers are so small. With a file key of 256 bits there are about 10<sup>77</sup> possibilities, and no computer can try them. The strength lies in the size of the numbers, while the arrangement of the locks is the same.
+
+Sometimes there is a way out. No More Ransom, a project of police and security companies, names three cases. The authors made a mistake in the encryption, they published the keys themselves, or police seized a server with keys on it.<Cite id="nomore" /> The British National Cyber Security Centre warns that with most ransomware nobody but the attacker can decrypt the files.<Cite id="ncsc" />
+
+## A business with partners
+
+The people who write ransomware are often not the people who break in. In <Note term="ransomware as a service">Developers lease their ransomware to partners, called affiliates. The partners carry out the attacks, and the ransom is divided.</Note> the work is divided. DarkSide's developers advertised in forums. They took 25% of ransoms below $500,000, falling to 10% above $5 million, and the partner who had broken in kept the rest. Applicants had to pass an interview.<Cite id="mandiant" />
+
+This explains why the same ransomware turns up after very different break-ins. One partner buys a stolen password, another uses a flaw. The locking comes at the end of a chain that is described in <Ch id="how-an-attack-unfolds">how an attack unfolds</Ch>. Before it, there are often days or weeks in which somebody moves through the network and looks for the backups. MITRE lists the removal of recovery options as a technique of its own, T1490.<Cite id="t1490" />
+
+Backups weakened the threat of locked files, so criminals added a second one. They copy the data first and threaten to publish it. This is called double extortion, and DarkSide did it too.<Cite id="mandiant" /> A backup does not help against publication. The chapter on <Ch id="data-theft-and-extortion">data theft and extortion</Ch> covers that side.
+
+## Colonial Pipeline, May 2021
+
+Colonial Pipeline carries fuel from the Gulf Coast of the United States to New York Harbor, nearly half of what the East Coast uses.<Cite id="blount" /> On Friday 7 May 2021, just before 5 in the morning, an employee found a ransom note on a computer in the office network. By 6:10 all 5,500 miles of pipeline had been shut down.<Cite id="blount" />
+
+It is easy to misread that sentence. The ransomware did not reach the machines that run the pipeline, as far as the US agencies could see.<Cite id="cisa" /> The company stopped the pipeline itself, because it could not be sure, and wanted to keep the malware out of the control systems.<Cite id="blount" /> The harm to the public came from the caution that uncertainty made necessary.
+
+The way in was modest. The earliest trace was a login on 29 April through an old <Note term="VPN">Virtual private network. A protected connection from outside into a company's network, used for working from home.</Note> profile that was no longer meant to be in use. The attacker had a valid user name and password, and the profile asked for no second proof.<Cite id="house" /> The password was complicated, the company's head told the Senate. It may have been used on another website as well, according to the investigator.<Cite id="senate" /><Cite id="house" /> According to the committee's chairman, the attackers also copied nearly 100 gigabytes of data within two hours.<Cite id="senate" />
+
+<ColonialDays />
+
+On 8 May the company paid the ransom of $4.4 million, about 75 bitcoins.<Cite id="senate" /><Cite id="seize" /> On 7 June the Department of Justice announced that it had seized 63.7 of them, by then worth about $2.3 million. The FBI had followed the payment through the public Bitcoin ledger to an address for which it held the private key.<Cite id="seize" /> The announcement does not say how it came by the key.
+
+## What the key was worth
+
+The payment bought a working tool, but not a quick recovery. Joseph Blount, the head of the company, told senators that the tool had worked "to some degree" and was not perfect. The company also had good backups, and even so it took days to get through them.<Cite id="senate" /> Bloomberg, citing people familiar with the matter, reported that the tool was so slow that Colonial used its own backups.<Cite id="week" /> The pipeline began to return to service on the evening of 12 May.<Cite id="blount" />
+
+This is a common pattern, and it is why official advice is cool about paying. The British guidance says that even with a key a return to normal is unlikely to be immediate, and that backups may prove quicker.<Cite id="pay" /> The American guide adds that payment does not ensure that the data will be decrypted or kept private.<Cite id="guide" />
+
+## Backups that survive the attack
+
+A backup helps only if the attacker cannot reach it. Many ransomware programs look for backups and delete or encrypt them.<Cite id="guide" /> A disk that is always connected is, to the program, one more folder.
+
+<RefTable caption="Questions to ask of a backup">
+
+| Question | Why | Rule of thumb |
+| --- | --- | --- |
+| How many copies are there? | One fault should not take all of them | 3-2-1: at least three copies, on two devices, one of them elsewhere<Cite id="offline" /> |
+| Is one of them offline? | What is not connected cannot be locked | At any time at least one copy is disconnected<Cite id="offline" /> |
+| Who may delete it? | Attackers use stolen administrator accounts | An account that is used for nothing else |
+| Has it been restored for practice? | Colonial's backups were good and still took days<Cite id="senate" /> | Test regularly, and write down how long it takes<Cite id="guide" /> |
+
+</RefTable>
+
+Prevention looks unexciting next to the drama. Ask for a second proof at every login from outside. Close accounts and connections that nobody uses. Separate the office network from the machines that do the real work, and know in advance whether they can run without each other. In Colonial's case the first two would have closed the known way in, and the third might have changed the decision to stop.
+
+## What to take with you
+
+Ransomware works because locking is easy and unlocking depends on a secret that the victim never had. So the outcome is decided before the attack. When you read a case, look for four things: how they got in, how long they were inside, which backups survived, and whether data was copied as well. The size of the ransom is the least useful number in the report.

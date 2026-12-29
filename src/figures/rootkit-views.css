@@ -1,0 +1,59 @@
+.rootkit-views .choices {
+  margin: 4px 0 18px;
+}
+.rootkit-views .views {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.rootkit-views .views > div {
+  background: var(--stage-lit);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.rootkit-views h3 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+.rootkit-views .views p {
+  font-size: 16px;
+  min-height: 3em;
+  margin: 0 0 10px;
+}
+.rootkit-views ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 16px;
+}
+.rootkit-views li {
+  padding: 5px 10px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  background: var(--stage-deep);
+  overflow-wrap: anywhere;
+}
+.rootkit-views li.bad {
+  background: var(--hot);
+  color: var(--dark);
+  font-weight: 600;
+}
+.rootkit-views li.gone {
+  background: none;
+  outline: 2px dashed var(--stage-line);
+  outline-offset: -2px;
+  color: var(--stage-soft);
+  font-family: inherit;
+}
+.rootkit-views .say {
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .rootkit-views .views {
+    grid-template-columns: 1fr;
+  }
+  .rootkit-views .views p {
+    min-height: 0;
+  }
+}

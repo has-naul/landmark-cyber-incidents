@@ -1,0 +1,183 @@
+---
+title: Trojans
+section: malware
+lead: "A trojan gets in because someone lets it in. It looks like an invoice, a game or a reply from a colleague, and carries something else inside. This chapter follows Emotet, a trojan that became a door for other criminals, until the police used its own update against it."
+attack: [T1036, T1204.002, T1219]
+related: [phishing, infostealer, ransomware]
+sources:
+  - id: nist
+    title: "Trojan horse, glossary entry"
+    publisher: "US National Institute of Standards and Technology"
+    url: https://csrc.nist.gov/glossary/term/trojan_horse
+    accessed: '2026-12-29'
+    kind: reference
+  - id: cisa18
+    title: "Emotet Malware, alert TA18-201A"
+    publisher: "CISA"
+    date: '2018-07-20'
+    url: https://www.cisa.gov/news-events/alerts/2018/07/20/emotet-malware
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1036
+    title: "T1036 Masquerading"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1036/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1204
+    title: "T1204.002 Malicious File"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1204/002/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: goz
+    title: "GameOver Zeus Botnet Disrupted"
+    publisher: "FBI"
+    date: '2014-06-02'
+    url: http://www.fbi.gov/news/stories/2014/june/gameover-zeus-botnet-disrupted
+    accessed: '2026-12-29'
+    kind: primary
+  - id: shades
+    title: "International Blackshades Malware Takedown"
+    publisher: "FBI"
+    date: '2014-05-19'
+    url: https://www.fbi.gov/news/stories/international-blackshades-malware-takedown-1
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1219
+    title: "T1219 Remote Access Tools"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1219/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: europol
+    title: "World's most dangerous malware EMOTET disrupted through global action"
+    publisher: "Europol"
+    date: '2021-01-27'
+    url: https://www.europol.europa.eu/media-press/newsroom/news/world%E2%80%99s-most-dangerous-malware-emotet-disrupted-through-global-action
+    accessed: '2026-12-29'
+    kind: primary
+  - id: talos
+    title: "Emotet is back after a summer break"
+    publisher: "Cisco Talos"
+    date: '2019-09-17'
+    url: https://blog.talosintelligence.com/emotet-is-back-after-summer-break
+    accessed: '2026-12-29'
+    kind: research
+  - id: doj
+    title: "Emotet Botnet Disrupted in International Cyber Operation"
+    publisher: "US Department of Justice"
+    date: '2021-01-28'
+    url: https://www.justice.gov/archives/opa/pr/emotet-botnet-disrupted-international-cyber-operation
+    accessed: '2026-12-29'
+    kind: primary
+  - id: bleep
+    title: "Emotet malware nukes itself today from all infected computers worldwide"
+    publisher: "BleepingComputer"
+    date: '2021-04-25'
+    url: https://www.bleepingcomputer.com/news/security/emotet-malware-nukes-itself-today-from-all-infected-computers-worldwide
+    accessed: '2026-12-29'
+    kind: news
+  - id: talos21
+    title: "Back from the dead: Emotet re-emerges, begins rebuilding to wrap up 2021"
+    publisher: "Cisco Talos"
+    date: '2021-11-22'
+    url: https://blog.talosintelligence.com/emotet-back-from-the-dead
+    accessed: '2026-12-29'
+    kind: research
+  - id: cisa20
+    title: "Emotet Malware, alert AA20-280A"
+    publisher: "CISA and MS-ISAC"
+    date: '2020-10'
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-280a
+    accessed: '2026-12-29'
+    kind: primary
+---
+
+## Something you want, with something else inside
+
+A trojan is a program that appears to have a useful function and also has a hidden, harmful one.<Cite id="nist" /> The name comes from the wooden horse of the Greek legend. The people of Troy pulled it through their own gate, and the walls were of no use.
+
+The same happens on a computer. A trojan needs no <Ch id="software-flaws">flaw in the software</Ch>. You start it, so it runs with your rights, and to the operating system that is an ordinary, permitted act. What it attacks is your judgement about what the file is. This is why the most careful repair of all flaws does not end the problem.
+
+The word describes how a program gets in. It says little about what the program does afterwards. A trojan differs from a <Ch id="virus">virus</Ch> in that it does not copy itself into other files, and from a <Ch id="worm">worm</Ch> in that it does not start itself elsewhere. Real programs mix these. The main case in this chapter was called a banking trojan and had features of a worm too.<Cite id="cisa18" />
+
+## The wrapping
+
+The outside can be almost anything: a cracked game, a "missing" video player, an app that copies the name of a known one, an invoice. Two things make a wrapping work. It looks familiar, and it arrives at a moment when you expect it. ATT&amp;CK lists the disguise as T1036, Masquerading<Cite id="t1036" />, and the moment when the victim opens the file as T1204.002, Malicious File.<Cite id="t1204" />
+
+A document is a popular wrapping, because people do not think of it as a program. But an Office file can contain a <Note term="macro">A small program stored inside a document. It is meant for automating repeated work, and it can also download files and start programs.</Note>. If you allow it to run, the document has become software. How a victim is talked into that is the subject of the chapter on <Ch id="phishing">phishing</Ch>.
+
+## The cargo
+
+What the hidden part does gives trojans their other names. Several of them often apply to the same program, or to the same program at different times.
+
+<RefTable caption="Names for the hidden part">
+
+| Name | What it does | Example |
+| --- | --- | --- |
+| Dropper, downloader or loader | Opens the way and then brings in other malware | Emotet in its later years<Cite id="cisa18" /> |
+| Banking trojan | Takes the login for online banking, to move money with it | GameOver Zeus. The FBI estimated the losses at more than $100 million<Cite id="goz" /> |
+| Remote access trojan, RAT | Lets a stranger use the computer from afar: read files, record keys, switch on the camera | Blackshades. It infected more than half a million computers<Cite id="shades" /> |
+| Infostealer | Collects saved passwords and sends them away | See the chapter on <Ch id="infostealer">infostealers</Ch> |
+
+</RefTable>
+
+The tool for remote access shows how thin the line can be. Support staff use programs that do much the same, with the owner's knowledge. ATT&amp;CK notes that attackers also use the legitimate ones.<Cite id="t1219" /> What makes the difference is whether the owner knows and has agreed. A scanner cannot read that from the file.
+
+## Emotet, a door for rent
+
+Emotet was first discovered in 2014 as a banking trojan.<Cite id="europol" /> Its operators later found a better business. A program that sits on many computers and can install others is worth money to other criminals. By 2018 the US security agency CISA described Emotet as mainly a downloader or <Note term="dropper">A trojan whose job is to put another harmful program on the computer. If it fetches that program from the internet, it is also called a downloader or loader.</Note> of other banking trojans.<Cite id="cisa18" /> Europol says that it was offered for hire, and that access to the infected machines was sold to other groups. TrickBot and the <Ch id="ransomware">ransomware</Ch> Ryuk were among those that benefited.<Cite id="europol" />
+
+The wrapping was a Word document. Early versions came as invoices or shipping notices.<Cite id="europol" /> Later Emotet did something cleverer. It copied mails from the computers it had infected and wrote replies to them. In one case that researchers at Talos showed, two assistants of a mayor were discussing an event. One of them was infected, and Emotet answered the other in her name, with the real conversation quoted below and a document attached.<Cite id="talos" /> The usual advice, to distrust strangers, does not help here.
+
+<Film film="trojan-emotet-chain" title="In through the document, out through the update" lead="How Emotet arrived, what it brought along, and how the police used its own update to end it." />
+
+One infected computer was rarely the end. Emotet carried tools that read the passwords stored in browsers and mail programs, and it tried passwords on other machines in the same network.<Cite id="cisa18" /> The damage could be large in small places. A school district in North Carolina was infected in 2017. Its network was down for about two weeks, and the losses came to more than $1.4 million.<Cite id="doj" />
+
+## January 2021
+
+In the last week of January 2021 police from eight countries, working through Europol and Eurojust, took control of Emotet's servers. There were several hundred of them around the world.<Cite id="europol" /> The US Department of Justice, which also names Sweden among the helpers, counted about 1.6 million computers that appeared to have been infected between April 2020 and 17 January 2021.<Cite id="doj" />
+
+What followed was unusual. Emotet regularly fetched updates of itself. On the servers it controlled, foreign police replaced the malware with a file of their own, and the infected computers collected it at the next planned update. After that they no longer reached the criminals.<Cite id="doj" /> A module made by the German federal police was set to remove Emotet's services and start-up entries on 25 April 2021.<Cite id="bleep" />
+
+Two limits belong to the story. The police file did not remove other malware that Emotet had already brought in.<Cite id="doj" /> And the name came back. In November 2021 Talos saw TrickBot, once Emotet's customer, installing a new version of Emotet on computers it controlled.<Cite id="talos21" /> A takedown costs criminals time and money, and that is useful. It rarely makes the method disappear.
+
+## Why scanners have a hard time
+
+Emotet was <Note term="polymorphic">Many-shaped. The program changes its own file from copy to copy, so that no two look the same, although they do the same.</Note>. Its file changed again and again, so a scanner that looks for known code could miss it at first.<Cite id="europol" /> The chapter on <Ch id="virus">viruses</Ch> explains that weakness of signatures.
+
+What changes far less is the behaviour. Word is for writing. When Word starts a <Note term="command shell">A program that carries out typed commands, such as PowerShell on Windows. Administrators use it daily. A word processor almost never has a reason to.</Note>, something odd is going on, whatever the file looks like. ATT&amp;CK's advice for detecting T1204.002 looks for exactly this chain: a document is opened, and then its program starts an unusual child process.<Cite id="t1204" />
+
+<CodeBlock caption="A detection rule for documents that start programs, in Python">
+
+```python
+office = {"winword.exe", "excel.exe", "powerpnt.exe"}
+shells = {"powershell.exe", "cmd.exe", "wscript.exe"}
+
+# made-up log: (time, parent program, program it started)
+log = [
+    ("09:02", "explorer.exe", "winword.exe"),     # a person opens Word
+    ("09:03", "winword.exe",  "splwow64.exe"),    # Word prints
+    ("09:41", "outlook.exe",  "winword.exe"),     # a mail attachment
+    ("09:42", "winword.exe",  "powershell.exe"),  # why would Word do this?
+]
+
+for time, parent, child in log:
+    if parent in office and child in shells:
+        print(time, parent, "started", child)
+```
+
+</CodeBlock>
+
+The rule prints one line, the one at 09:42. It does not need to know Emotet. It would also catch next year's trojan if that one takes the same step. It misses one that takes another route, so real products combine many such rules. Some companies have old macros that really do start a shell, and those need an exception, or better, a replacement.
+
+## What stops a trojan
+
+The first defence is to take away the moment of decision. If macros in files from the internet are blocked, nobody can be persuaded to allow them. If staff can install only approved programs, a cracked game does not start. CISA's advice against Emotet names further steps in the same spirit: filter mail at the gateway, block attachments of types that are never needed, and give accounts only the rights they need.<Cite id="cisa20" />
+
+The second is to expect that someone will open the file. Then it matters whether the computer can reach every other one, whether the same administrator password works everywhere, and whether somebody looks at the alarm. For yourself, the useful habit is small. Get programs from the maker or the official store. If a mail asks you to switch something on before you can read it, ask the sender by another way.
+
+## What to take with you
+
+"Trojan" tells you how something got in: a person let it in, believing it was something else. So ask what the wrapping was and why it was believable. Then ask what came through the door afterwards, because the first program is often only the beginning. For Emotet the wrapping was a reply from a colleague, and what followed was decided by whoever paid.

@@ -1,0 +1,57 @@
+.virus-signature .choices {
+  margin: 4px 0 18px;
+}
+.virus-signature textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 12px 14px;
+  border: 2px solid var(--yellow);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--dark);
+  font: 16px/1.5 var(--mono);
+  resize: vertical;
+}
+.virus-signature label {
+  display: block;
+  margin-bottom: 6px;
+}
+.virus-signature .cols2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px 36px;
+}
+.virus-signature dl {
+  margin: 0;
+}
+.virus-signature dt {
+  color: var(--stage-soft);
+  font-size: 16px;
+}
+.virus-signature dd {
+  margin: 2px 0 16px;
+}
+.virus-signature dl dd code {
+  font-family: var(--mono);
+  background: none;
+  padding: 0;
+  color: #fff;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.virus-signature b {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--stage-lit);
+  font-weight: 600;
+}
+.virus-signature b.hit {
+  background: var(--hot);
+  color: var(--dark);
+}
+@media (max-width: 760px) {
+  .virus-signature .cols2 {
+    grid-template-columns: 1fr;
+  }
+}

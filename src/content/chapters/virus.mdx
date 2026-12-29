@@ -1,0 +1,213 @@
+---
+title: Viruses
+section: malware
+lead: "A virus cannot travel alone. It hides inside a file or a disk, and it runs when a person uses that file. This chapter explains how that works, how one Word document filled the world's mailboxes in a weekend, and how scanners recognise a virus they have seen before."
+attack: [T1204.002, T1137.001]
+related: [worm, trojan, phishing]
+sources:
+  - id: cohen
+    title: "Computer Viruses: Theory and Experiments"
+    publisher: "Fred Cohen, copy at University of Michigan"
+    date: '1984'
+    url: https://web.eecs.umich.edu/~aprakash/eecs588/handouts/cohen-viruses.html
+    accessed: '2026-12-29'
+    kind: research
+  - id: brain
+    title: "Brain"
+    publisher: "F-Secure"
+    url: https://www.f-secure.com/v-descs/brain
+    accessed: '2026-12-29'
+    kind: research
+  - id: bbc
+    title: "PC viruses hit 20 year milestone"
+    publisher: "BBC News"
+    date: '2006-01-20'
+    url: http://news.bbc.co.uk/1/hi/technology/4630910.stm
+    accessed: '2026-12-29'
+    kind: news
+  - id: cih
+    title: "Virus.Win9x.CIH"
+    publisher: "Kaspersky"
+    url: https://threats.kaspersky.com/en/threat/Virus.Win9x.CIH
+    accessed: '2026-12-29'
+    kind: research
+  - id: faq
+    title: "Frequently Asked Questions About the Melissa Virus (PDF)"
+    publisher: "CERT, Carnegie Mellon University"
+    date: '1999-05-24'
+    url: https://www.sei.cmu.edu/documents/540/2000_019_001_497190.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cert
+    title: "CERT Advisory CA-99-04 Melissa Macro Virus"
+    publisher: "CERT, copy at JPCERT/CC"
+    date: '1999-03-27'
+    url: https://www.jpcert.or.jp/tr/cert_advisories/CA-99-04.txt
+    accessed: '2026-12-29'
+    kind: primary
+  - id: fbi
+    title: "The Melissa Virus"
+    publisher: "FBI"
+    date: '2019-03-25'
+    url: https://www.fbi.gov/news/stories/melissa-virus-20th-anniversary-032519
+    accessed: '2026-12-29'
+    kind: primary
+  - id: gao
+    title: "The Melissa Computer Virus Demonstrates Urgent Need for Stronger Protection"
+    publisher: "US General Accounting Office"
+    date: '1999-04-15'
+    url: https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-99-146/html/GAOREPORTS-T-AIMD-99-146.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: "Creator of Melissa Computer Virus Sentenced to 20 Months in Federal Prison"
+    publisher: "US Department of Justice"
+    date: '2002-05-01'
+    url: https://www.justice.gov/archive/criminal/cybercrime/press-releases/2002/melissaSent.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1204
+    title: "T1204.002 Malicious File"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1204/002/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1137
+    title: "T1137.001 Office Template Macros"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1137/001/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: clam
+    title: "Signatures"
+    publisher: "ClamAV Documentation"
+    url: https://docs.clamav.net/manual/Signatures.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: body
+    title: "Body-based Signature Content Format"
+    publisher: "ClamAV Documentation"
+    url: https://docs.clamav.net/manual/Signatures/BodySignatureFormat.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: eicar
+    title: "Anti Malware Testfile"
+    publisher: "EICAR"
+    url: https://www.eicar.org/download-anti-malware-testfile
+    accessed: '2026-12-29'
+    kind: primary
+  - id: msblock
+    title: "Macros from the internet are blocked by default in Office"
+    publisher: "Microsoft"
+    url: https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked
+    accessed: '2026-12-29'
+    kind: primary
+  - id: msblog
+    title: "Helping users stay safe: Blocking internet macros by default in Office"
+    publisher: "Microsoft"
+    date: '2022-02-07'
+    url: https://techcommunity.microsoft.com/blog/microsoft_365blog/helping-users-stay-safe-blocking-internet-macros-by-default-in-office/3071805
+    accessed: '2026-12-29'
+    kind: primary
+---
+
+## A program that lives in other programs
+
+In 1984 the researcher Fred Cohen gave the word its technical meaning. A virus is a program that can infect other programs by changing them, so that they contain a copy of itself, possibly in an altered form.<Cite id="cohen" /> The copy then does the same to the next program. The definition says nothing about damage. A virus that only copies itself is still a virus.
+
+The important part is the <Note term="host">The file, disk or document that a virus is attached to. The virus has no way to start alone. It runs when its host is used.</Note>. A virus is a passenger. It adds its instructions to something that people already use, and it runs when they use it. This also sets its speed. Somebody has to open the infected file, copy it, or send it on. A <Ch id="worm">worm</Ch> has no such limit, because it starts itself on the next computer. A <Ch id="trojan">trojan</Ch> also needs a person to start it, but it does not copy itself into other files.
+
+In daily speech "virus" often means any harmful program. Reports use the word more strictly, and the difference has practical value. If something is a virus, then deleting one bad file is not enough. Every file that was opened since the infection may carry a copy.
+
+## Three places to hide
+
+The history of viruses follows the things that people passed to each other. In the 1980s that was the floppy disk. Brain, first detected in January 1986, may be the oldest virus for DOS computers.<Cite id="brain" /> It sat in the <Note term="boot sector">The first small area of a disk. A computer that starts from the disk reads and runs what is there, before any other program.</Note>, so it was loaded whenever a computer started from that disk.<Cite id="bbc" /> It also hid. Anyone who looked at the boot sector while Brain was active was shown the original, clean one.<Cite id="brain" /> That trick has its own chapter, on <Ch id="rootkit">rootkits</Ch>.
+
+File viruses attach themselves to programs. CIH, found in Taiwan in June 1998, put its code into unused gaps inside Windows program files, so the files did not grow.<Cite id="cih" /> On its trigger date in 1999 it overwrote data on hard disks, and on many machines also the <Note term="BIOS">The small program on a chip of the mainboard that starts the computer. If it is overwritten, the machine does not start at all.</Note>. Kaspersky puts the number of damaged computers at about half a million.<Cite id="cih" />
+
+The third place was a surprise to many users: documents. Word and Excel can hold small programs called <Note term="macro">A small program stored inside a document. Macros automate repeated work, such as filling in a form or cleaning up a table.</Note>, and a program can be a host's passenger wherever it is stored. Macro viruses for Word appeared as early as 1995. By 1998 there were over 1,000 variants for Word and other products.<Cite id="faq" />
+
+<RefTable caption="Where a virus can live">
+
+| Kind | Host | Runs when | Travels by | Example |
+| --- | --- | --- | --- | --- |
+| Boot sector virus | The start area of a disk | A computer starts from the disk | Exchanged disks | Brain, 1986<Cite id="brain" /> |
+| File virus | A program file | Someone starts the program | Copied programs | CIH, 1998<Cite id="cih" /> |
+| Macro virus | A document or its template | Someone opens the document and macros are allowed | Shared documents and mail | Melissa, 1999<Cite id="cert" /> |
+
+</RefTable>
+
+## Melissa, a weekend in March 1999
+
+In late March 1999 a programmer named David Lee Smith used a hijacked AOL account to post a file in an internet discussion group. The file promised passwords for paid adult websites.<Cite id="fbi" /> People downloaded the document and opened it in Word. The promised list was the bait. The macro was the cargo.
+
+The macro did two different things, and it is worth keeping them apart. The first is classic virus behaviour. It infected Normal.dot, the <Note term="template">A model document. Word reads its base template at every start and builds new documents from it.</Note> that other documents refer to, so further documents carried the virus as well.<Cite id="cert" /> The second was new in its effect. If Outlook was installed, the macro mailed the infected document to the first 50 entries of every address book it could read. The subject line was "Important Message From", followed by the name of the infected user.<Cite id="cert" />
+
+<Film film="virus-melissa-mail" title="From one document to the next fifty" lead="The six people who open the mail in this film are an example. The real share is not known." />
+
+The computer emergency team at Carnegie Mellon University, CERT, received its first confirmed reports on Friday 26 March. By Monday the virus had reached more than 100,000 computers at more than 300 organisations. One site reported 32,000 copies of the mail within 45 minutes, and some had to switch off their mail systems.<Cite id="faq" /><Cite id="gao" />
+
+Melissa did not delete files, but the harm went beyond full mailboxes. Once Normal.dot was infected, any document of yours could become the one that was sent. CERT warned that confidential texts could leak in this way.<Cite id="cert" /><Cite id="faq" /> The General Accounting Office, which audits the US government for Congress, noted that nobody had data on the cost in lost work.<Cite id="gao" />
+
+Smith was arrested on 1 April 1999, after a tip from AOL. He pleaded guilty that December, and in May 2002 he was sentenced to 20 months in prison and a fine of $5,000.<Cite id="fbi" /><Cite id="doj" />
+
+## Was it a virus or a worm?
+
+Because it raced through the mail, Melissa is sometimes called a worm. The people who analysed it disagreed. CERT's answer was that Melissa needs a user to act, "therefore we do not consider it a worm".<Cite id="faq" /> The recipient had to open the attachment and let macros run. The court case and the government reports also speak of a virus.<Cite id="doj" /><Cite id="gao" />
+
+The question shows where the border is soft. Melissa sent itself without asking, like a worm, but it started only when a person opened the file. ATT&amp;CK avoids the family names and lists the actions. Opening a harmful document is T1204.002, Malicious File.<Cite id="t1204" /> Placing a macro in Word's base template is T1137.001, Office Template Macros.<Cite id="t1137" />
+
+## How a scanner recognises a virus
+
+A virus copies itself, so its copies resemble each other. That is its weakness. The oldest defence collects samples and looks for them in other files, and there are two basic ways to do that.
+
+The first is a <Note term="hash">A fingerprint of a file. A fixed calculation turns any file into a short row of signs. Change one letter of the file, and the result is completely different.</Note>. The scanner calculates the fingerprint of a file and looks it up in a list of known bad ones. It is quick and almost never wrong, but it recognises only exact copies. A virus sits in a new host each time, so the whole file is different each time.
+
+The second is a <Note term="signature">A piece of a harmful file that is typical for it, written down so that a scanner can search for it. It may contain gaps for the parts that change.</Note>, a passage from the virus itself. ClamAV, a free scanner, supports both kinds, and its patterns can contain gaps of a given length.<Cite id="clam" /><Cite id="body" /> Try the difference here. The "virus" is a harmless sentence.
+
+<Stage figure="virus-signature" title="Two ways to recognise a file" lead="The scanner knows one captured file and one passage from it. Choose a file, or change the text.">
+The captured file matches both the known hash and the known pattern. The same line in another letter matches only the pattern. A variant in which "next document" became "following document" matches neither. A clean letter matches neither.
+</Stage>
+
+The third button shows the limit. When the passage itself is changed, both methods are blind until somebody finds the new version and writes a new pattern. CERT said so about Melissa at the time: matching works as a short-term fix, and fails once the virus changes.<Cite id="faq" /> For that reason scanners today also watch what a program does, and that is a different kind of evidence.
+
+There is a safe way to see whether a scanner works at all. The EICAR test file is a harmless row of 68 characters that scanners have agreed to report as if it were a virus.<Cite id="eicar" />
+
+## The scanner in code
+
+This small scanner does what the figure does. It reads text from memory and changes nothing. The pattern allows up to 20 characters between its two halves, so it survives small changes in that place.
+
+<CodeBlock caption="Exact match and pattern match, in Python">
+
+```python
+import hashlib, re
+
+captured  = b"Dear all [toy virus: copy me into the next document]"
+bad_hash  = {hashlib.sha256(captured).hexdigest()}
+signature = re.compile(rb"copy me into .{0,20}document")
+
+files = {
+    "minutes": captured,
+    "lunch":   b"Hi Ana [toy virus: copy me into the next document]",
+    "variant": b"Hi Ana [toy virus: copy me into the following document]",
+    "clean":   b"Please copy the minutes into the shared folder",
+}
+for name, data in files.items():
+    exact   = hashlib.sha256(data).hexdigest() in bad_hash
+    pattern = signature.search(data) is not None
+    print(f"{name:8} hash: {exact!s:6} pattern: {pattern}")
+```
+
+</CodeBlock>
+
+The hash finds only `minutes`. The looser pattern finds the first three. If you loosen it much further it will also report `clean`, and a scanner that warns about honest files is soon switched off. Every signature is a compromise between those two mistakes.
+
+## What stops a virus
+
+A virus needs a host that may contain instructions, and a person who runs it. The strongest defences remove one of the two. In 2022 Microsoft began to block macros in Office files that come from the internet.<Cite id="msblock" /> The button that let the user switch them on with one click no longer appears for such files.<Cite id="msblog" /> In up-to-date versions this closes the road that Melissa took 23 years earlier.
+
+People remain part of it. The General Accounting Office pointed to press reports that organisations which had trained and warned their staff came through Melissa much better.<Cite id="gao" /> And because a virus spreads into files, a clean-up has to include the templates, the shared folders and the backups. Otherwise the first document that somebody opens on Monday starts it again.
+
+## What to take with you
+
+When a report says "virus", ask three things. What is the host? What must a person do for it to run? And how do copies reach the next person? For Melissa the answers are a Word document, opening it with macros allowed, and the victim's own address book. The last answer explains the speed. Trust between colleagues did the work that a technical flaw does for a worm.

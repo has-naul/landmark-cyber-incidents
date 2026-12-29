@@ -1,0 +1,177 @@
+---
+title: Rootkits
+section: malware
+lead: "A rootkit hides files and programs by changing what the computer says about itself. This chapter explains how that works at each level of the system, how a music company put one on its customers' computers, and how you can catch a liar by asking twice."
+attack: [T1014, T1542.003]
+related: [fileless, lateral-movement, trojan]
+sources:
+  - id: t1014
+    title: "T1014 Rootkit"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1014/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: revealer
+    title: "RootkitRevealer"
+    publisher: "Microsoft Sysinternals"
+    url: https://learn.microsoft.com/sysinternals/downloads/rootkit-revealer
+    accessed: '2026-12-29'
+    kind: primary
+  - id: boot
+    title: "Secure the Windows boot process"
+    publisher: "Microsoft"
+    url: https://learn.microsoft.com/nb-no/windows/security/operating-system-security/system-security/secure-the-windows-10-boot-process
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ghost
+    title: "Detecting Stealth Software with Strider GhostBuster, extended at LISA 2005"
+    publisher: "Microsoft Research, USENIX"
+    date: '2005'
+    url: https://www.usenix.org/legacy/event/lisa05/tech/full_papers/wang/wang_html/index.html
+    accessed: '2026-12-29'
+    kind: research
+  - id: usenix
+    title: "Lessons from the Sony CD DRM Episode"
+    publisher: "J. Alex Halderman and Edward Felten, USENIX"
+    date: '2006'
+    url: https://static.usenix.org/events/sec06/tech/full_papers/halderman/halderman_html/index.html
+    accessed: '2026-12-29'
+    kind: research
+  - id: tr
+    title: "Inside the Spyware Scandal"
+    publisher: "MIT Technology Review"
+    date: '2006-05-01'
+    url: https://www.technologyreview.com/2006/05/01/229261/inside-the-spyware-scandal/amp/
+    accessed: '2026-12-29'
+    kind: news
+  - id: ftc
+    title: "Complaint in the matter of Sony BMG (PDF)"
+    publisher: "US Federal Trade Commission"
+    date: '2007-06-29'
+    url: https://www.ftc.gov/sites/default/files/documents/cases/2007/06/0623019cmp070629.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: settle
+    title: "Sony BMG Settles FTC Charges"
+    publisher: "US Federal Trade Commission"
+    date: '2007-01-30'
+    url: https://www.ftc.gov/news-events/news/press-releases/2007/01/sony-bmg-settles-ftc-charges
+    accessed: '2026-12-29'
+    kind: primary
+  - id: stuxnet
+    title: "W32.Stuxnet Dossier"
+    publisher: "Symantec, copy at the National Security Archive"
+    date: '2011-02'
+    url: https://nsarchive.gwu.edu/media/21440/ocr
+    accessed: '2026-12-29'
+    kind: research
+  - id: nsa
+    title: "BlackLotus Mitigation Guide (PDF)"
+    publisher: "US National Security Agency"
+    date: '2023-06-22'
+    url: https://media.defense.gov/2023/Jun/22/2003245723/-1/-1/0/CSI_BlackLotus_Mitigation_Guide.PDF
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1542
+    title: "T1542.003 Bootkit"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1542/003/
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+## A system that lies about itself
+
+When you open a folder, your computer does not show you the disk. A program asks the operating system for a list of files, and shows you the answer. The list of running programs works in the same way, and so do the list of network connections and the settings. Everything you know about your computer, you know because the system told you.
+
+A rootkit makes use of that. It hides programs, files or connections by stepping between the question and the answer, and changing the answer.<Cite id="t1014" /> The hidden file lies on the disk like any other. It is only missing from the list. The name comes from "root", the name of the most powerful account on Unix systems.
+
+A rootkit usually does no harm of its own. It does not steal or encrypt. It protects something else that does, and buys that program time. It is also not a way in. To change the system's answers deep down, an attacker must already have high rights, which is the subject of <Ch id="lateral-movement">privilege escalation</Ch>.
+
+## The layers, from top to bottom
+
+Between your click and the disk there are several layers, and each one trusts the one below. The lower a rootkit sits, the more programs it can deceive.
+
+At the top are ordinary programs, in what is called <Note term="user mode">The part of the system where ordinary programs run. They cannot touch the hardware or each other directly, and have to ask the kernel.</Note>. A rootkit here changes the functions that programs use to list files, one program at a time. Below lies the <Note term="kernel">The core of the operating system. It controls memory, disks and devices, and every program depends on its answers.</Note>. A rootkit there changes the answer for everybody at once, including the virus scanner. Lower still is the start of the computer. A <Note term="bootkit">A rootkit that is loaded before the operating system, for example by replacing the small program that starts it.</Note> runs before the operating system, and so before its protections.
+
+<RefTable caption="Where a rootkit can sit">
+
+| Level | What it changes | Who is deceived | What helps |
+| --- | --- | --- | --- |
+| User mode | Functions inside single programs | Those programs | A comparison with a lower layer<Cite id="revealer" /> |
+| Kernel or driver | The core's own answers, or its internal lists | Every program on the system | Windows tests drivers before they load. Look at the disk from a clean system<Cite id="boot" /><Cite id="ghost" /> |
+| Bootkit | The program that starts the system | The system itself, from its first moment | Secure Boot, which loads only trusted starters<Cite id="boot" /> |
+| Firmware | The software in the mainboard or a device | Everything above, even after a new installation | Signed firmware updates. In doubt, new hardware |
+
+</RefTable>
+
+## Sony BMG and the music CDs, 2005
+
+The best documented rootkit was not made by a gang. In October 2005 Mark Russinovich, an expert on the inner workings of Windows, tested a rootkit detector that he had helped to write. He ran it on his own computer, and it reported a rootkit. He traced it to a music CD from Sony BMG that he had played some time before.<Cite id="usenix" /><Cite id="tr" />
+
+The CD carried copy protection called XCP, made by the British company First 4 Internet. XCP installed a player and drivers that limited copying. It also installed a second program with one task: to hide every file, process and <Note term="registry">The large collection of settings in Windows. Programs store there, among other things, what should start with the computer.</Note> key whose name began with `$sys$`.<Cite id="usenix" /> The user was not meant to find the copy protection, and so was not meant to remove it.
+
+The trouble lay in the simplicity of the rule. It did not ask whose file it was. Anyone could give a file a name starting with `$sys$`, and the CD's rootkit would hide it. At least two <Ch id="trojan">trojans</Ch> were found that did exactly this.<Cite id="usenix" /> The writers needed no rootkit of their own. Millions of discs had delivered one.
+
+How many millions depends on the source. The US Federal Trade Commission wrote of about 3 million XCP discs sold.<Cite id="ftc" /> MIT Technology Review reported 52 titles and 2.1 million discs.<Cite id="tr" /> The security researcher Dan Kaminsky estimated that hundreds of thousands of systems, perhaps millions, were affected.<Cite id="tr" />
+
+Removing it was hard as well. When Russinovich deleted the hidden files, his CD drive stopped working.<Cite id="tr" /> The company's web-based removal tool left behind a component that any website could have used to run its own code on the computer.<Cite id="usenix" /> A Sony BMG manager said in a radio interview that most people did not know what a rootkit was, "so why should they care about it?"<Cite id="tr" /> On 11 November the company stopped making the discs, and three days later it apologised and offered an exchange.<Cite id="tr" /> In 2007 it settled with the Federal Trade Commission. It had to ask for consent before installing such software, and pay up to $150 for damage caused by removing it.<Cite id="settle" />
+
+## How the hiding works
+
+XCP's rootkit was a driver, so it ran in the kernel. There Windows keeps a table with the addresses of its basic functions. When a program asks for the files in a folder, the system looks up the address in the table and jumps there. The rootkit replaced some of these addresses with its own. Programmers call this <Note term="hooking">Redirecting a call to your own code first. That code can pass the call on and change the result on its way back. Debuggers and security products do it too.</Note> a function.<Cite id="usenix" />
+
+Its replacement asked the real function, got the true list, took out the entries with the special name, and passed on the rest. If the program that asked had a name with `$sys$` itself, it received the full list.<Cite id="usenix" /> The copy protection had to find its own files, after all.
+
+The following toy shows both halves. It only filters a Python list. The second half is the more useful one.
+
+<CodeBlock caption="A filtered answer, and how to notice it, in Python">
+
+```python
+disk = ["letter.doc", "music.cda", "$sys$player.exe", "photo.jpg"]
+
+def raw_view():                 # reads the disk itself
+    return list(disk)
+
+def honest_list():              # what the system should answer
+    return raw_view()
+
+def hooked_list():              # the same answer with one line crossed out
+    return [f for f in honest_list() if not f.startswith("$sys$")]
+
+system = {"list files": hooked_list}   # the table: name -> function
+
+shown  = set(system["list files"]())
+actual = set(raw_view())
+print("hidden:", actual - shown)       # hidden: {'$sys$player.exe'}
+```
+
+</CodeBlock>
+
+## Ask twice and compare
+
+The last three lines are the idea behind the detector that found the CD. You cannot ask a lying system whether it lies. But you can ask the same question by two routes and compare. RootkitRevealer asked Windows for its list of files, then read the raw data of the disk and worked out the list itself.<Cite id="revealer" /> A file that appears in only one of the two needs an explanation.
+
+Researchers at Microsoft called this a cross-view diff. They went one step further and made the second list after starting the computer from a clean CD, when the rootkit is not running.<Cite id="ghost" /> The figure shows why that step can matter.
+
+<Stage figure="rootkit-views" title="Three lists of the same disk" lead="Choose where the rootkit sits. It hides one file, and three observers list the folder. This is a model with four files.">
+With a rootkit in one program or in the kernel's file lists, the file manager shows three of four files, and a scanner that reads the raw disk shows all four. If the kernel rootkit falsifies raw reads as well, both lists on the machine show three. A clean system started from a USB stick still shows four.
+</Stage>
+
+The hiding is thus also the clue. A strange file in plain view may go unnoticed among a hundred thousand others. A strange file that somebody took the trouble to hide stands out at once. The method has limits, though. Files that change between the two looks cause false alarms.<Cite id="ghost" /> RootkitRevealer's authors wrote that a kernel rootkit can falsify even raw reads, so there can never be a universal scanner that runs inside the system.<Cite id="revealer" /> And a clean USB stick checks the disk, while a rootkit in the firmware is not on the disk.
+
+## Deeper: Stuxnet and BlackLotus
+
+Stuxnet, discovered in 2010, applied the idea to a factory. It changed the programs in industrial controllers, and Symantec's analysts described it as the first rootkit for such devices. It replaced a file that the engineers' software used to talk to the controller. An engineer who looked for foreign code in the controller was not shown any.<Cite id="stuxnet" />
+
+BlackLotus shows the race at the start of the computer. <Note term="Secure Boot">A check built into modern computers. At the start, the machine runs only programs with a trusted digital signature.</Note> is meant to stop bootkits. BlackLotus used an older starter from Microsoft that had a known flaw but was still trusted. The US National Security Agency warned in 2023 that installing the updates was not enough, since the old starters were not yet on the list of revoked ones.<Cite id="nsa" /> A signature proves where a program comes from. It does not prove that the program is free of mistakes.
+
+## What stops a rootkit
+
+Prevention is worth more here than in most chapters, because the search afterwards starts from a system that cannot be trusted. Work without administrator rights, so that a program you start by mistake cannot change the kernel. Leave Secure Boot on. Windows checks the parts of its start-up and tests drivers before loading them.<Cite id="boot" /> ATT&amp;CK lists rootkits as T1014<Cite id="t1014" /> and bootkits as T1542.003.<Cite id="t1542" />
+
+If you suspect one, compare from outside. Look at the network traffic from another device, or read the disk with a clean system. And if a rootkit is confirmed, repair is a poor choice. The programs that would report success are the ones that were deceived. The safe way is to set the machine up again from trusted media.
+
+## What to take with you
+
+A rootkit teaches a general lesson about evidence: a report is only as good as the layer that produced it. In a case study, ask which system said that all was well, and whether the attacker controlled that system. The Sony case adds a second lesson. The company was trusted, and it hid software on its customers' computers for its own reasons. The hole that this opened was there for everyone.
