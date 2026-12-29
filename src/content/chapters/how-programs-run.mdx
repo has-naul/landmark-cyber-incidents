@@ -1,0 +1,188 @@
+---
+title: How programs run
+section: start
+lead: "A computer reads its instructions from the same memory in which it keeps everything else. This chapter explains what happens when a program starts, what holds it back, and how one line of text once took over thousands of machines."
+attack: []
+related: [software-flaws, worm, lateral-movement]
+sources:
+  - id: baby
+    title: "The Manchester Small Scale Experimental Machine, 'The Baby'"
+    publisher: "University of Manchester"
+    url: https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/new.baby.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: modes
+    title: "User mode and kernel mode"
+    publisher: "Microsoft Learn"
+    url: https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode
+    accessed: '2026-12-29'
+    kind: reference
+  - id: syscalls
+    title: "syscalls(2), Linux system calls"
+    publisher: "Linux man-pages"
+    url: https://man7.org/linux/man-pages/man2/syscalls.2.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: path
+    title: "path_resolution(7)"
+    publisher: "Linux man-pages"
+    url: https://man7.org/linux/man-pages/man7/path_resolution.7.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: seeley
+    title: "A Tour of the Worm"
+    publisher: "Donn Seeley, University of Utah"
+    date: '1989-02'
+    url: http://www.cs.unc.edu/~jeffay/courses/nidsS05/attacks/seely-RTMworm-89.html
+    accessed: '2026-12-29'
+    kind: research
+  - id: spaf
+    title: "A Failure to Learn from the Past (PDF)"
+    publisher: "Eugene H. Spafford, ACSAC"
+    date: '2003'
+    url: https://www.acsac.org/2003/papers/classic-spafford.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: davis
+    title: "Finger Daemon Buffer Overflow"
+    publisher: "UC Davis Computer Security Laboratory"
+    url: https://seclab.cs.ucdavis.edu/projects/vulnerabilities/doves/1.html
+    accessed: '2026-12-29'
+    kind: research
+  - id: mit
+    title: "With Microscope and Tweezers: An Analysis of the Internet Virus of November 1988 (PDF)"
+    publisher: "Mark Eichin and Jon Rochlis, MIT"
+    date: '1989-02'
+    url: https://www.d.umn.edu/~pahp/readings/internet-worm-MIT-1989.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: gets
+    title: "gets(3)"
+    publisher: "Linux man-pages"
+    url: https://man7.org/linux/man-pages/man3/gets.3.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: dep
+    title: "Data Execution Prevention"
+    publisher: "Microsoft Learn"
+    url: https://learn.microsoft.com/en-us/windows/win32/memory/data-execution-prevention
+    accessed: '2026-12-29'
+    kind: reference
+  - id: canary
+    title: "StackGuard: Automatic Adaptive Detection and Prevention of Buffer-Overflow Attacks"
+    publisher: "Crispin Cowan and others, USENIX Security Symposium"
+    date: '1998-01'
+    url: https://www.usenix.org/legacy/publications/library/proceedings/sec98/full_papers/cowan/cowan_html/node5.html
+    accessed: '2026-12-29'
+    kind: research
+---
+
+## Instructions and data share one memory
+
+A program is a long list of very small instructions. Take the number at this place. Add that one to it. If the result is zero, continue over there. A processor does nothing except follow such instructions, billions of them each second, and it has no idea what they are for.
+
+The list has to be somewhere while the processor reads it, and that place is <Note term="memory">A long row of numbered places, each of which holds a small number. It is fast, and it is empty after the power is switched off. A disk is slower and keeps its content.</Note>. So is everything the program works on, such as your letter, your photo or the name you just typed. Early machines had to be rewired for a new task. On 21 June 1948 an experimental computer in Manchester ran a program that was held in its electronic memory, in the same store as the numbers that it calculated with.<Cite id="baby" /> Almost every computer since then works on this plan.
+
+It has a consequence that the whole subject of this site rests on. Memory holds only numbers. The number 72 can be a letter H, a shade of grey, a price, or part of an instruction. Nothing in the number itself says which. It depends on what the processor is doing when it gets there. If someone can bring the processor to the wrong place, it will read a stranger's text as a list of orders.
+
+## A process is a program that has been started
+
+A program on the disk is only a file. When you open it, the operating system copies it into memory, gives it some space, and lets the processor begin. The running copy is called a <Note term="process">A running program with its own memory and its own rights. One program can run as several processes at once, for example one for each tab in a browser.</Note>. Your computer runs hundreds at the same time, and switches between them so quickly that they seem to run together.
+
+Each process gets its own private memory. The addresses that it uses are translated by the system, so that place 1,000 in one process is a different place from 1,000 in another. On Windows, as on other modern systems, one application cannot change the data of another in this way, and if it crashes, the others go on.<Cite id="modes" />
+
+The operating system itself needs more than that. Its innermost part, the <Note term="kernel">The core of the operating system. It controls the memory, the disk, the network and all other programs. Windows, Linux and macOS each have their own.</Note>, runs in a special state of the processor called kernel mode. Ordinary programs run in user mode, where the memory of the system is out of reach.<Cite id="modes" /> A program that wants to read a file or send a message cannot do it alone. It has to ask the kernel, through a fixed set of requests known as <Note term="system calls">The list of things that a program may ask the kernel to do, such as opening a file, starting another program or sending data. On Linux there are several hundred.</Note>.<Cite id="syscalls" /> That is where the system can say no.
+
+## Who is asking?
+
+The kernel decides by looking at an identity. Every process carries the number of the user in whose name it runs, and a file has a list of who may read, change or run it. On a classic Unix system one user, called root, passes every such check.<Cite id="path" /> Windows has a similar account called SYSTEM, and administrators below it.
+
+Notice what is being checked. The kernel knows that a request comes from a process that belongs to you. It does not know whether you wanted it. If a word processor has been tricked into running somebody else's instructions, these run with the word processor's identity, and may do whatever you may do. They can read your letters and your photos, because the word processor can.
+
+For this reason careful systems give each service an account of its own, with few rights. Attackers know it too. Their first success is often a process with small rights, and the next step is to find one with larger ones. That step has its own chapter, <Ch id="lateral-movement">privilege escalation and lateral movement</Ch>.
+
+## The question that was too long
+
+On the evening of 2 November 1988 a program began to copy itself across the early internet. The chapter on <Ch id="worm">worms</Ch> tells how far it got. Here we look at one of its ways in, seen from inside the machine that was hit.
+
+Many Unix computers ran a small service called finger. Someone sent it the name of a user, and it answered with that person's full name, office and telephone number. The server was a trivial program. It read one line from the network, passed it on to another program, and sent back the answer.<Cite id="seeley" /> It kept the line in a <Note term="buffer">A piece of memory set aside for data that is on its way in or out. Its size is chosen when the program is written.</Note> with room for 512 characters. No honest question is that long, and nobody had written down what should happen if one was.
+
+The worm sent 536.<Cite id="seeley" /><Cite id="spaf" />
+
+The first 512 filled the buffer. The other 24 had to go somewhere, and they went into the next places in memory. Those places were already in use. When a part of a program is called, the machine notes the address to which it must return afterwards, much like a bookmark. On these machines the note stood just beyond the buffer, and the last 24 characters wrote over it. In its place they left an address inside the buffer itself. And in the buffer, sent as if it were a name, were instructions.<Cite id="seeley" />
+
+So the server finished its work, looked at its note, and went where the note said. It now followed the visitor's instructions, which opened a command line for the visitor.<Cite id="spaf" /> They ran with whatever rights the finger server had.<Cite id="davis" />
+
+<Stage figure="toy-memory" title="Write over the way back" lead="A made-up machine with room for a name of 8 characters. The next four places hold the step to which the program returns.">
+A name of 4 characters fits, and the program returns to step 0240. If it does not count, a name of 12 characters writes over the last four places. Typing AAAAAAAA0512 sends it to step 0512, which the visitor chose. If it stops after 8 characters, the way back stays 0240.
+</Stage>
+
+The figure leaves a good deal out. It has no instructions in the typed text, and real addresses are longer. But the central point is the same. The visitor never broke into anything. The program copied what it was given, and nobody had told it to count.
+
+## Nothing on the disk had changed
+
+What the investigators saw next is worth remembering. At the Massachusetts Institute of Technology they checked the finger program on an infected machine, because they suspected that it had been replaced. It had not. The file was identical to a known good copy.<Cite id="mit" /> The change had happened only in memory, in a running process, and left no trace in the file. Attacks of this sort still exist, and the chapter on <Ch id="fileless">fileless malware</Ch> is about them.
+
+A second detail shows how closely such an attack is tied to a machine. The instructions were written for one type of computer, the VAX. On Sun computers, which had the same mistake, the attack only made the finger server crash.<Cite id="spaf" /> The instructions of one processor mean nothing to another. The author had apparently not prepared a version for the Sun.<Cite id="seeley" />
+
+And a third: the mistake was not entirely unknown. In May 1988 an administrator in Santa Cruz had noticed it in the finger server, after students there had got in through a similar one. He wrote to Berkeley, where the server came from, but the seriousness of the problem was not recognised.<Cite id="seeley" />
+
+## The repair in code
+
+The programming language C offered a function called `gets`, which reads a line and puts it wherever it is told. It takes no size, so it cannot stop in time. The repair sent out on 3 November used its sibling `fgets`, which has to be told how much room there is.<Cite id="mit" />
+
+<CodeBlock caption="The mistake and the repair, in C">
+
+```c
+char line[512];
+
+gets(line);                        /* reads until the line ends, however long */
+
+fgets(line, sizeof line, stdin);   /* stops when 512 places are used up */
+```
+
+</CodeBlock>
+
+The manual page for `gets` today begins with the words "Never use this function", and the C standard of 2011 removed it.<Cite id="gets" /> But the same mistake can be made with any loop that copies data. Here is the machine from the figure as a small model. It touches no real memory outside its own list.
+
+<CodeBlock caption="The figure as a model, in Python">
+
+```python
+def go_back_to(typed, limit=None):
+    # 8 places for a name, 4 for the way back
+    memory = list("........") + list("0240")
+    for place, letter in enumerate(typed[:limit]):
+        memory[place] = letter                # nobody asks if there is room
+    return "".join(memory[8:])
+
+go_back_to("Mina")                    # '0240'
+go_back_to("AAAAAAAA0512")            # '0512'
+go_back_to("AAAAAAAA0512", limit=8)   # '0240'
+```
+
+</CodeBlock>
+
+Languages such as Python, Java and Rust check the length themselves and stop with an error. C and C++ leave it to the programmer, and very many operating systems and browsers are written in them. The chapter on <Ch id="software-flaws">software flaws</Ch> goes further into this family of mistakes.
+
+## Walls that were added later
+
+Since 1988 system builders have assumed that such mistakes will go on happening, and have tried to make them less useful. Each idea answers one step of the finger attack. One is to separate again what the common memory had mixed. Windows has been able since XP to mark parts of memory as data only, and the processor refuses to run instructions from there.<Cite id="dep" /> Another, published in 1998, puts a test value beside the return address. If the value has changed when the program wants to return, something has written over it, and the program stops.<Cite id="canary" />
+
+<RefTable caption="What stands between a mistake and the whole machine">
+
+| Protection | What it does | What it does not do |
+| --- | --- | --- |
+| Length check | The extra text is never written | Helps only in the places where someone wrote it |
+| Test value beside the return address<Cite id="canary" /> | The program stops before it follows a changed note | Does not protect other data in memory |
+| Memory marked as data only<Cite id="dep" /> | Text that was sent in cannot run as instructions | Does not stop an attacker from reusing instructions that are already there |
+| Private memory for each process<Cite id="modes" /> | A captured program cannot reach into its neighbours directly | Does not limit what it may ask the kernel for |
+| Rights of the user<Cite id="path" /> | The kernel refuses files that this user may not open | Does not tell your own wish from that of a captured program |
+| User mode and kernel mode<Cite id="modes" /> | A captured program is still not the operating system | Fails if the kernel itself has a mistake |
+
+</RefTable>
+
+Microsoft says of its own protection that it is not meant as a complete defence.<Cite id="dep" /> The walls work together. A modern attack usually needs one mistake to get into a process, another to find its way around, and a third to get out of it.
+
+## What to take with you
+
+When a report says that an attacker "executed code", ask three things. In which process did it run? Whose rights did that process have? And what separated it from the rest of the machine? The answers usually tell you more about the damage than the name of the flaw does. For your own computer the same thoughts lead to plain habits. Do daily work with an account that is not an administrator, install updates, and be careful about what you start, because it starts as you.

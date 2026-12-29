@@ -1,0 +1,87 @@
+---
+import Stage from '../Stage.astro';
+const rows: [string, number, number, string, number, number][] = [
+  ['Remote chance', 0, 5, 'Almost no chance', 1, 5],
+  ['Highly unlikely', 10, 20, 'Very unlikely', 5, 20],
+  ['Unlikely', 25, 35, 'Unlikely', 20, 45],
+  ['Realistic possibility', 40, 50, 'Roughly even chance', 45, 55],
+  ['Likely, probable', 55, 75, 'Likely, probable', 55, 80],
+  ['Highly likely', 80, 90, 'Very likely', 80, 95],
+  ['Almost certain', 95, 100, 'Almost certain', 95, 99],
+];
+---
+
+<Stage
+  title="What the words mean in per cent"
+  lead="The scales of the British and the American intelligence services, drawn from 0 to 100%. The upper bar of each pair is British, the lower one American."
+>
+  <div class="yardstick">
+    {rows.map(([uk, a, b, us, c, d]) => (
+      <div class="yardstick-row">
+        <p>
+          <span>
+            UK: <b>{uk}</b> {a} to {b}%
+          </span>
+          <span>
+            US: <b>{us}</b> {c} to {d}%
+          </span>
+        </p>
+        <div class="yardstick-track">
+          <i class="yardstick-uk" style={`left:${a}%;width:${b - a}%`} />
+          <i class="yardstick-us" style={`left:${c}%;width:${d - c}%`} />
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="small">
+    The gaps in the British scale are intended. Its limits are approximate, so that nobody reads
+    more accuracy into the words than there is.
+  </p>
+</Stage>
+<style>
+  .yardstick {
+    margin-top: 16px;
+  }
+  .yardstick-row {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 6px 24px;
+    align-items: center;
+    padding: 6px 0;
+  }
+  .yardstick p {
+    margin: 0;
+    font-size: 16px;
+  }
+  .yardstick p span {
+    display: block;
+  }
+  .yardstick b {
+    color: #fff;
+    font-weight: 600;
+  }
+  .yardstick-track {
+    position: relative;
+    height: 44px;
+    border-radius: 6px;
+    background: var(--stage-lit);
+  }
+  .yardstick-track i {
+    position: absolute;
+    height: 18px;
+    border-radius: 4px;
+  }
+  .yardstick-uk {
+    top: 3px;
+    background: var(--yellow);
+  }
+  .yardstick-us {
+    bottom: 3px;
+    background: var(--pale);
+  }
+  @media (max-width: 820px) {
+    .yardstick-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

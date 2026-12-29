@@ -1,0 +1,217 @@
+---
+title: Who attacks and why
+section: start
+lead: "Attackers want money, secrets, attention or destruction, and their goal shapes what they do. This chapter shows who they are, how investigators try to name them, and how one group planted clues to make another look guilty."
+attack: []
+related: [how-an-attack-unfolds, wiper, spyware]
+sources:
+  - id: dbir
+    title: "2026 Data Breach Investigations Report (PDF)"
+    publisher: "Verizon"
+    date: '2026-05-19'
+    url: https://www.verizon.com/business/resources/Te26/reports/2026-dbir-data-breach-investigations-report.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: nikulin
+    title: "Russian Hacker Sentenced to Over 7 Years in Prison for Hacking into Three Bay Area Tech Companies"
+    publisher: "US Department of Justice"
+    date: '2020-09-30'
+    url: https://www.justice.gov/usao-ndca/pr/russian-hacker-sentenced-over-7-years-prison-hacking-three-bay-area-tech-companies
+    accessed: '2026-12-29'
+    kind: primary
+  - id: dojwd
+    title: "Six Russian GRU Officers Charged in Connection with Worldwide Deployment of Destructive Malware"
+    publisher: "US Department of Justice"
+    date: '2020-10-19'
+    url: https://www.justice.gov/usao-wdpa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware
+    accessed: '2026-12-29'
+    kind: primary
+  - id: nk
+    title: "North Korean Regime-Backed Programmer Charged With Conspiracy to Conduct Multiple Cyber Attacks and Intrusions"
+    publisher: "US Department of Justice"
+    date: '2018-09-06'
+    url: https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and
+    accessed: '2026-12-29'
+    kind: primary
+  - id: hammond
+    title: "Jeremy Hammond Sentenced To 10 Years In Prison For Hacking Into The Stratfor Website"
+    publisher: "US Department of Justice"
+    date: '2013-11'
+    url: https://www.justice.gov/usao-sdny/pr/jeremy-hammond-sentenced-10-years-prison-hacking-stratfor-website-and-other-company
+    accessed: '2026-12-29'
+    kind: primary
+  - id: sharp
+    title: "Former Employee Of Technology Company Sentenced To Six Years In Prison"
+    publisher: "US Department of Justice"
+    date: '2023-05-10'
+    url: https://www.justice.gov/usao-sdny/pr/former-employee-technology-company-sentenced-six-years-prison-stealing-confidential
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cfaa
+    title: "Department of Justice Announces New Policy for Charging Cases under the Computer Fraud and Abuse Act"
+    publisher: "US Department of Justice"
+    date: '2022-05-19'
+    url: https://www.justice.gov/archives/opa/pr/department-justice-announces-new-policy-charging-cases-under-computer-fraud-and-abuse-act
+    accessed: '2026-12-29'
+    kind: primary
+  - id: odni
+    title: "A Guide to Cyber Attribution (PDF, copy in a library)"
+    publisher: "US Office of the Director of National Intelligence"
+    date: '2018-09-14'
+    url: http://dl.icdst.org/pdfs/files3/db004a6f55f96c056a23fc4efc6a23ac.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: wired
+    title: "The Untold Story of the 2018 Olympics Cyberattack, the Most Deceptive Hack in History"
+    publisher: "Wired"
+    date: '2019-10-17'
+    url: https://www.wired.com/story/untold-story-2018-olympics-destroyer-cyberattack
+    accessed: '2026-12-29'
+    kind: news
+  - id: talos
+    title: "Who Wasn't Responsible for Olympic Destroyer?"
+    publisher: "Cisco Talos"
+    date: '2018-02-26'
+    url: https://blog.talosintelligence.com/who-wasnt-responsible-for-olympic
+    accessed: '2026-12-29'
+    kind: research
+  - id: kasp
+    title: "OlympicDestroyer is here to trick the industry"
+    publisher: "Kaspersky Securelist"
+    date: '2018-03-08'
+    url: https://securelist.com/olympicdestroyer-is-here-to-trick-the-industry/84295
+    accessed: '2026-12-29'
+    kind: research
+  - id: rich
+    title: "The devil's in the Rich header"
+    publisher: "Kaspersky Securelist"
+    date: '2018-03-08'
+    url: https://securelist.com/the-devils-in-the-rich-header/84348
+    accessed: '2026-12-29'
+    kind: research
+  - id: indict
+    title: "Indictment, United States v. Andrienko and others (PDF)"
+    publisher: "US Department of Justice"
+    date: '2020-10-15'
+    url: https://www.justice.gov/archives/opa/press-release/file/1328521/dl?inline=
+    accessed: '2026-12-29'
+    kind: primary
+  - id: uk
+    title: "UK exposes series of Russian cyber attacks against Olympic and Paralympic Games"
+    publisher: "UK Government"
+    date: '2020-10-19'
+    url: https://www.gov.uk/government/news/uk-exposes-series-of-russian-cyber-attacks-against-olympic-and-paralympic-games
+    accessed: '2026-12-29'
+    kind: primary
+  - id: phia
+    title: "Explaining uncertainty in UK intelligence assessment"
+    publisher: "UK Government"
+    date: '2025-03-24'
+    url: https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment
+    accessed: '2026-12-29'
+    kind: reference
+  - id: icd
+    title: "Intelligence Community Directive 203: Analytic Standards (PDF)"
+    publisher: "US Office of the Director of National Intelligence"
+    date: '2015-01-02'
+    url: https://www.dni.gov/files/documents/ICD/ICD-203.pdf
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+import YardstickBars from '@/components/figures/YardstickBars.astro';
+
+## The goal explains the method
+
+A burglar who wants jewellery behaves differently from a spy who wants to read letters. The first is in a hurry and does not mind if you notice afterwards. The second would like you never to notice. It is the same with computers. If you know what the attackers want, you can often guess how long they will stay, how much noise they will make, and what they will leave behind.
+
+Most of them want money. In the breaches that Verizon examined for its 2026 report, 88% involved attackers from outside. Insiders were involved in 12%, a figure that includes plain mistakes. Among the more complex break-ins, 88% had a financial motive and 12% were <Note term="espionage">Secretly gathering information for a state or a competitor. The victim is usually not supposed to notice.</Note>.<Cite id="dbir" /> Such figures describe the cases that were found and passed on. Good spies are probably underrepresented.
+
+<RefTable caption="Six kinds of attacker, each with a case">
+
+| Who | What they want | How it usually shows | A case |
+| --- | --- | --- | --- |
+| Criminals | Money | Fast, against many, loud at the end | Yevgeniy Nikulin stole the user database of LinkedIn in 2012 and sold customer data. Sentenced to 88 months in 2020<Cite id="nikulin" /> |
+| States, for knowledge or damage | Secrets, influence, sabotage | Patient, chosen targets | Six Russian officers charged with the attack on the 2018 Winter Olympics, among others. This is an accusation, and not a verdict<Cite id="dojwd" /> |
+| States, for money | Foreign currency | Like criminals, with more time | $81 million from the central bank of Bangladesh in 2016. The US charged a North Korean programmer in 2018<Cite id="nk" /> |
+| Activists | Attention for a cause | Published data, blocked websites | Jeremy Hammond took data from the company Stratfor in 2011. Sentenced to 10 years<Cite id="hammond" /> |
+| Insiders | Money, revenge, or nothing at all | Valid logins, good knowledge of the place | Nickolas Sharp stole data from his employer in 2020, and then demanded nearly $2 million as an unknown hacker. Six years<Cite id="sharp" /> |
+| Researchers | To find holes and have them repaired | A report to the manufacturer | Since 2022 US prosecutors are told not to charge research in good faith<Cite id="cfaa" /> |
+
+</RefTable>
+
+The borders are not sharp. Sharp's case looked like an attack from outside until it was solved, and he was even among those who were assigned to repair the damage.<Cite id="sharp" /> North Korea's thefts mix the goal of a gang with the means of a state. And criminals sometimes work where a government looks away, or lends a hand.
+
+## How do you find out who it was?
+
+To name the people behind an attack is called <Note term="attribution">Working out who is responsible for an attack. It can mean a computer, a person, a group, or the state that gave the order.</Note>. The word hides three different questions. Which machine did it come from? Who sat at the keyboard? And who gave the order? The American intelligence services recommend keeping them apart in every statement, and call the third the most difficult.<Cite id="odni" />
+
+They name four kinds of clue. The first is craft, that is, the habits of a group. They consider it the most important, because habits are harder to change than tools. The second is <Note term="infrastructure">The servers, domain names and accounts that attackers use to send their programs and to give orders.</Note>. The third is the malware itself. The fourth is intent: who gains from it, and why now? To these come reports from outside, for example by security companies.<Cite id="odni" />
+
+Each of these can mislead. Tools are copied, sold and stolen. Servers are rented under false names, or belong to victims who know nothing about it. A programmer's working hours and language can be imitated. And "who gains from it" is a question to which a suspicious mind always finds an answer. According to the same guide, almost all successes go back to mistakes that the attackers made.<Cite id="odni" />
+
+## Olympic Destroyer, 2018
+
+On 9 February 2018, at the opening of the Winter Olympics in Pyeongchang in South Korea, the Wi-Fi in the stadium failed. Television screens went black, the electronic gates did not work, and the official app could not show tickets. All nine servers that controlled access in the organisers' network were down.<Cite id="wired" /> A program had wiped computers and switched them off. Researchers called it Olympic Destroyer.
+
+The staff worked through the night, and the Games could go on. The question of who had done it took much longer, because the program was full of clues. The film sorts them as they were found.
+
+<Film film="borrowed-fingerprints" title="Who does the program point to?" lead="Each clue is placed under the country that it seemed to accuse. Those that did not hold up are struck out." />
+
+Part of the wiping code resembled that of <Note term="Lazarus">The name that security companies use for a group of attackers whom the US government links to North Korean military intelligence.</Note>. Other parts resembled tools of two groups that are linked to China. Cisco's researchers put the clues side by side on 26 February, and refused to name anybody. The evidence was contradictory, they wrote, and some of it had been placed there to mislead. One of the supposed Chinese tools was itself based on a program that anyone can download.<Cite id="talos" />
+
+## A label that did not fit
+
+Then Kaspersky found something that looked like proof. Programs for Windows contain a small hidden block that records which tools they were built with. In Olympic Destroyer it matched known Lazarus programs completely, and no other file in the company's collection.<Cite id="kasp" />
+
+It seemed too good to be true, and so the researchers checked whether the label fitted the program. It did not. The label named building tools from the time around 1998. The program itself contained parts that belong to a version from 2010. No normal process could have produced both. The only explanation left was that somebody had cut the label out of a Lazarus program and put it on their own.<Cite id="rich" />
+
+The step that decided it needs no secret knowledge, only the idea of comparing two things that should agree. As a toy it looks like this. The names are simplified, and real files need a good deal more work.
+
+<CodeBlock caption="Does the label fit the content? In Python">
+
+```python
+belongs_to = {"runtime 6": "toolset 1998", "runtime 10": "toolset 2010"}
+
+def label_fits(sample):
+    needed = {belongs_to[part] for part in sample["parts"]}
+    # every part needs its tool on the label
+    return needed <= set(sample["label"])
+
+old_sample = {"label": ["toolset 1998"], "parts": ["runtime 6"]}
+new_sample = {"label": ["toolset 1998"], "parts": ["runtime 10"]}
+
+print(old_sample["label"] == new_sample["label"])  # True: "a perfect match"
+print(label_fits(old_sample))                      # True
+print(label_fits(new_sample))                      # False: the label was copied
+```
+
+</CodeBlock>
+
+This turns the clue around. A copied label does not only fail to accuse North Korea. It shows that somebody wanted North Korea to be accused. This is called a <Note term="false flag">Clues that are planted on purpose so that somebody else is blamed. The term comes from ships that sailed under a foreign flag.</Note>.
+
+## What led further
+
+A researcher at the company FireEye, Michael Matonis, left the program aside. He looked at the infected Word document with which the attack had probably begun, and at the servers behind it. The same network of servers had been used earlier against targets in Ukraine. One name in it had also appeared in an FBI warning about the attacks on American election offices in 2016.<Cite id="wired" /> A label is quickly changed. A new network for every operation costs time and money, and people avoid it.
+
+The key code that pointed to a Chinese group was never fully explained in the reports used here. That is normal. An investigation rarely ends with every clue in its place.
+
+On 19 October 2020 the US Department of Justice published charges against six officers of the Russian military intelligence service GRU, all from Unit 74455. Two of them are said to have written parts of Olympic Destroyer.<Cite id="dojwd" /> According to the indictment the group had studied Lazarus programs before the attack, and built its own to imitate them.<Cite id="indict" /> An indictment is an accusation, and a court has not examined it.
+
+On the same day the United Kingdom accused the same unit. The wording is worth a look. The National Cyber Security Centre assesses "with high confidence" that the attacks were "almost certainly (95%+)" carried out by this unit.<Cite id="uk" />
+
+## How sure is "highly likely"?
+
+In that sentence the British are saying two things. "Almost certainly" is a probability. "High confidence" describes how good the basis for it is. One can say that it will probably rain tomorrow because one has seen a satellite picture, or because one's knee hurts. The probability may be the same, but the confidence is not.
+
+Both the British and the American services have fixed what their words mean.<Cite id="phia" /><Cite id="icd" /> Newspapers rarely print the scale next to the quotation.
+
+<YardstickBars />
+
+In everyday language "likely" can mean almost anything. Here it means at least 55%, so it may well turn out wrong. Security companies use similar words, but they do not all follow such a scale. If a report gives neither a probability nor a reason, treat the name in it as a suspicion.
+
+## What a defender does with it
+
+For most victims the name of the attacker is not the most urgent question. The hole must be closed either way. What helps is to know the kind of attacker. Whoever faces criminals needs backups and quick updates, because criminals usually move on to an easier target. Whoever has something that a state wants must expect to be tried again and again, and has to watch for quiet visitors. And because insiders exist, nobody should have more rights than their work requires. How the steps of an attack fit together is described in <Ch id="how-an-attack-unfolds">how an attack unfolds</Ch>.
+
+For readers four questions are enough. Who says so, and could they know? Which kind of clue is it based on, and how expensive would it be to fake? How sure do they say they are? And would they tell us if they had doubts? In this site's accounts you will therefore read "the US charged" or "Microsoft assesses", and not simply "Russia did". The difference is small on the page, and large in what is actually known.

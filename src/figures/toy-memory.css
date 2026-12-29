@@ -1,0 +1,9 @@
+.toy-memory .say {
+  margin: 14px 0 0;
+}
+.toy-memory-svg {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin-top: 18px;
+}
