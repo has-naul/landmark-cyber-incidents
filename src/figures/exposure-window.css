@@ -1,0 +1,29 @@
+.exposure-window label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+}
+.exposure-window output {
+  color: var(--yellow);
+  font-weight: 600;
+}
+.exposure-window input {
+  width: 100%;
+}
+.exposure-window svg {
+  display: block;
+  width: 100%;
+  max-width: 860px;
+}
+.exposure-window .outs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.exposure-window .outs dd {
+  font-size: 20px;
+}
+@media (max-width: 820px) {
+  .exposure-window .outs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

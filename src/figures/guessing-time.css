@@ -1,0 +1,26 @@
+.guessing-time .choices {
+  margin: 6px 0 16px;
+}
+.guessing-time .lbl {
+  margin: 0;
+  font-size: 16px;
+}
+.guessing-time-bars {
+  display: grid;
+  gap: 18px;
+}
+.guessing-time-bars p {
+  margin: 0 0 6px;
+}
+.guessing-time-bars b {
+  display: block;
+  font-size: 26px;
+  line-height: 1.25;
+  color: #fff;
+}
+.guessing-time-bars .track span {
+  left: 0;
+}
+.guessing-time-bars .guessing-time-slow {
+  background: var(--yellow);
+}

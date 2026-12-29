@@ -1,0 +1,202 @@
+---
+title: How computers talk
+section: start
+lead: "Between you and a website there are many machines that belong to strangers. This chapter explains how a message finds its way, what those strangers can read, and what happened when the proof of identity itself was forged."
+attack: []
+related: [ddos, proving-who-you-are, credential-theft]
+sources:
+  - id: ip6
+    title: "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification"
+    publisher: "RFC Editor"
+    date: '2017-07'
+    url: https://www.rfc-editor.org/rfc/rfc8200
+    accessed: '2026-12-29'
+    kind: reference
+  - id: tcp
+    title: "RFC 9293: Transmission Control Protocol (TCP)"
+    publisher: "RFC Editor"
+    date: '2022-08'
+    url: https://www.rfc-editor.org/rfc/rfc9293
+    accessed: '2026-12-29'
+    kind: reference
+  - id: udp
+    title: "RFC 768: User Datagram Protocol"
+    publisher: "RFC Editor"
+    date: '1980-08-28'
+    url: https://www.rfc-editor.org/rfc/rfc768
+    accessed: '2026-12-29'
+    kind: reference
+  - id: dns
+    title: "RFC 1034: Domain Names - Concepts and Facilities"
+    publisher: "RFC Editor"
+    date: '1987-11'
+    url: https://www.rfc-editor.org/rfc/rfc1034
+    accessed: '2026-12-29'
+    kind: reference
+  - id: dnspriv
+    title: "RFC 9076: DNS Privacy Considerations"
+    publisher: "RFC Editor"
+    date: '2021-07'
+    url: https://www.rfc-editor.org/rfc/rfc9076
+    accessed: '2026-12-29'
+    kind: reference
+  - id: tls
+    title: "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3"
+    publisher: "RFC Editor"
+    date: '2018-08'
+    url: https://www.rfc-editor.org/rfc/rfc8446
+    accessed: '2026-12-29'
+    kind: reference
+  - id: fox
+    title: "Black Tulip: Report of the investigation into the DigiNotar Certificate Authority breach"
+    publisher: "Fox-IT, for the Dutch government"
+    date: '2012-08-13'
+    url: https://www.tweedekamer.nl/downloads/document?id=2012D40224
+    accessed: '2026-12-29'
+    kind: primary
+  - id: moz
+    title: "DigiNotar Removal Follow Up"
+    publisher: "Mozilla Security Blog"
+    date: '2011-09-02'
+    url: https://blog.mozilla.org/security/2011/09/02/diginotar-removal-follow-up
+    accessed: '2026-12-29'
+    kind: primary
+  - id: interim
+    title: "DigiNotar Certificate Authority breach: Operation Black Tulip, interim report"
+    publisher: "Fox-IT, filed with the US Securities and Exchange Commission"
+    date: '2011-09-05'
+    url: https://www.sec.gov/Archives/edgar/data/1044777/000119312511241796/dex992.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cisa
+    title: "Fraudulent DigiNotar SSL Certificate"
+    publisher: "US-CERT, now CISA"
+    date: '2011-08-30'
+    url: https://www.cisa.gov/news-events/alerts/2011/08/30/fraudulent-diginotar-ssl-certificate
+    accessed: '2026-12-29'
+    kind: primary
+  - id: vasco
+    title: "Press release on the bankruptcy of DigiNotar (8-K, exhibit 99.1)"
+    publisher: "VASCO, filed with the US Securities and Exchange Commission"
+    date: '2011-09-20'
+    url: https://www.sec.gov/Archives/edgar/data/1044777/000119312511251822/d234320dex991.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ech
+    title: "RFC 9849: TLS Encrypted Client Hello"
+    publisher: "RFC Editor"
+    date: '2026-03'
+    url: https://www.rfc-editor.org/rfc/rfc9849.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: ct
+    title: "RFC 9162: Certificate Transparency Version 2.0"
+    publisher: "RFC Editor"
+    date: '2021-12'
+    url: https://www.rfc-editor.org/rfc/rfc9162.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: chromect
+    title: "Certificate Transparency in Chrome"
+    publisher: "Google Chrome"
+    url: https://googlechrome.github.io/CertificateTransparency
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+## Small pieces with an address on them
+
+When you open a web page, no line is reserved between your computer and the other one. Your request is cut into <Note term="packets">Small pieces of data, usually up to about 1,500 characters. Each one carries the address of the sender and of the receiver, and travels on its own.</Note>. Each piece carries two addresses, one for the sender and one for the receiver. Machines called routers read the second address and pass the packet on in roughly the right direction, one after another, until it arrives.
+
+These are <Note term="IP addresses">The number of a computer or router on the internet. The older kind is written like 192.0.2.44, the newer one like 2001:db8::7.</Note>. The older kind has 32 bits, which gives about 4.3 billion numbers. The newer kind has 128.<Cite id="ip6" /> An address leads to a machine, but one machine can offer many services. The port number, which is also in the packet, says which program should get it.
+
+The rules for this are deliberately modest. The network tries to deliver each packet and promises nothing. Packets can be lost, arrive twice, or overtake each other. Above all, the sender's address is only something that the sender wrote. The network does not vouch for it, just as the post office does not vouch for the name on the back of an envelope.
+
+## Two ways to send
+
+Most programs do not want to deal with missing pieces, so they use a set of rules called <Note term="TCP">Transmission Control Protocol. Both sides greet each other first, number everything they send, and send again what does not arrive.</Note>. It turns the loose packets back into an unbroken stream in the right order.<Cite id="tcp" /> Before any content flows, both sides must answer each other. That costs time, but it also means that the other side really receives mail at the address that it gave.
+
+The alternative is <Note term="UDP">User Datagram Protocol. A message is sent without a greeting, and nobody checks that it arrived.</Note>. It sends and forgets. Neither delivery nor protection against duplicates is guaranteed.<Cite id="udp" /> For a video call or a very short question that is fine, because a late answer is worth no more than a lost one. It also has a dark side. Since there is no greeting, nobody notices when the sender's address is false. The chapter on <Ch id="ddos">DDoS</Ch> shows what can be made of that.
+
+## Names are looked up
+
+People remember names, and packets need numbers. The Domain Name System, DNS, translates one into the other. Your computer asks a server, usually one run by your internet provider, where `example.com` is. If that server does not know, it asks others. Then it keeps the answer for a while, so that it need not ask again. The owner of the name sets how long.<Cite id="dns" />
+
+This makes DNS fast, and it makes it a point of trust. Whoever can change the answer can send you somewhere else, and the name in your browser will still look right. In its original form a DNS question travels openly, and so does the answer. Anyone on the way can read them.<Cite id="dnspriv" /> Someone in the right position can also send a false answer before the true one arrives.
+
+## A locked box, and the question who holds the key
+
+The web's answer to all of this is TLS, the system behind the `https` in an address. Its designers assume the worst case, in which the attacker controls the whole network. Even then three things should hold. The other side is the one it claims to be. Nobody else can read the content. And nobody can change it without being noticed.<Cite id="tls" />
+
+The second and third are mathematics, and they work very well. The first is harder. Your browser has never met the bank's computer before. A perfectly locked connection to the wrong machine is worthless. So the server has to show a <Note term="certificate">A digital document that says: this key belongs to this name. It is signed by an organisation that the browser trusts, and it has an end date.</Note>, which says that a certain key belongs to a certain name. It is signed by a <Note term="certificate authority">A company or public body that checks who owns a name and then signs a certificate for it. Browsers and operating systems come with a list of those they trust.</Note>. Your browser comes with a list of such authorities. In the basic system every authority on the list can vouch for any name in the world. That is where the summer of 2011 begins.
+
+## DigiNotar, 2011
+
+DigiNotar was a Dutch company that issued certificates, among others for the electronic services of the Dutch state. On 17 June 2011 an intruder got into its web servers, which ran outdated software. On 10 July the first false certificate was made. In the end investigators from the company Fox-IT counted 531, for names such as Google, Microsoft and Mossad, and said that the list was probably not complete.<Cite id="fox" />
+
+DigiNotar noticed the break-in on 19 July, cancelled the false certificates that it knew of, and believed that the matter was contained. It did not tell the makers of browsers. Mozilla later named this as the first of three reasons for striking the company off its list for good.<Cite id="moz" /> One certificate had been missed. It was valid for every address that ends in google.com.
+
+From 4 August it was used against people in Iran.<Cite id="fox" /> The film shows the course of events as the investigators reconstructed it.
+
+<Film film="rogue-certificate" title="A false certificate at work" lead="The attacker needs two things: traffic that passes through his hands, and a proof that browsers accept." />
+
+How the traffic was redirected is not proven. Fox-IT considers forged DNS answers the most likely way.<Cite id="fox" /> But it could measure how many people met the certificate. Many browsers ask the issuing authority whether a certificate is still valid. DigiNotar's own server had recorded these questions, which came from 298,140 different addresses. The final report places 95% of the questions in Iran.<Cite id="fox" /> The interim report, which counted addresses instead of questions, says more than 99%.<Cite id="interim" /> And until 1 September the server answered every one of them that the certificate was good, because it only knew a list of bad ones.<Cite id="fox" />
+
+## How it came out
+
+On 28 August a customer of an Iranian internet provider wrote in a public forum about a warning from his browser, Google Chrome.<Cite id="fox" /> Chrome contained an extra rule, called <Note term="pinning">The browser carries a short list of authorities that may vouch for one particular name, and refuses all others, even trusted ones.</Note>, for Google's own names.<Cite id="cisa" /> DigiNotar was not among the authorities that were allowed to vouch for them. Users of other browsers saw nothing unusual.
+
+After that it went quickly. The certificate was withdrawn on 29 August. On 3 September the Dutch government publicly ended its trust in the company, and the makers of browsers removed it if they had not already done so. On 20 September a court declared DigiNotar bankrupt.<Cite id="fox" /><Cite id="vasco" />
+
+The mathematics had not been broken at any point. The encryption between the victims and the attacker worked perfectly. The weakness was that hundreds of organisations may confirm any name, and that one of them was enough. The report does not name the intruder. It does note that some of the traces lead to internet connections in Iran, and that the apparent purpose was to spy on many people there.<Cite id="fox" />
+
+## What an outsider can still see
+
+A closed envelope still has an address on it. Someone who runs the Wi-Fi in a cafe, or the network of your provider, sees packets go by. Which parts are readable depends on what your computer uses.
+
+<Stage figure="seen-outside" title="The same visit, seen from the network" lead="A made-up visit to the website of a clinic. Choose how the connection is protected.">
+With plain HTTP all 7 things can be read: both addresses, time and amount, the name in the DNS question and in the first message, the page, your input and the answer. With HTTPS 4 are left. With private DNS there are 3. If the first message is encrypted as well, only the addresses and the time and amount remain.
+</Stage>
+
+With HTTPS the page, your input and the answer are hidden. The name of the site usually is not. It appears in the DNS question, and again in the first message of the connection, before encryption starts. The standard that is meant to close the second gap, published in 2026, calls this name perhaps the most sensitive information that TLS 1.3 leaves in the open.<Cite id="ech" /> Both sides must support it. TLS also does not hide how much data flows.<Cite id="tls" /> The destination address stays visible in any case, because the routers need it.
+
+A VPN moves this problem instead of removing it. The cafe sees only that you talk to the VPN. The VPN company now sees what your provider would have seen.
+
+<RefTable caption="Who does what on the way">
+
+| Part | Its job | What it does not promise |
+| --- | --- | --- |
+| IP | Brings a packet to an address | That it arrives, or that the sender's address is true |
+| UDP | Adds the port | Delivery, order, or a true sender<Cite id="udp" /> |
+| TCP | Makes a complete stream in the right order<Cite id="tcp" /> | Secrecy |
+| DNS | Finds the address for a name | In its original form, secrecy<Cite id="dnspriv" /> |
+| TLS | Proves the server's name, hides and protects the content<Cite id="tls" /> | That the owner of the name is honest |
+
+</RefTable>
+
+The last line is easy to forget. A padlock says that you are connected to the name in the address bar. It does not say that the name belongs to your bank. A fraudster can get a perfectly valid certificate for a false name, and the chapter on <Ch id="phishing">phishing</Ch> is full of such cases.
+
+## All of it in six lines
+
+For programmers the layers are easy to see, because each has its own line. This Python program looks up a name, opens a TCP connection, starts TLS on it, and prints who has vouched for the server.
+
+<CodeBlock caption="Name, stream, proof, in Python">
+
+```python
+import socket, ssl
+
+context = ssl.create_default_context()      # loads the list of trusted authorities
+with socket.create_connection(("example.com", 443)) as stream:              # DNS, then TCP
+    with context.wrap_socket(stream, server_hostname="example.com") as tls:   # proof
+        print(tls.version(), tls.getpeercert()["issuer"])
+```
+
+</CodeBlock>
+
+The important part is what happens without being written. If the certificate has expired, is for another name, or is signed by nobody on the list, the program stops with an error. Programmers in a hurry sometimes switch this check off. The connection is then still encrypted, but nobody knows to whom.
+
+## What changed, and what to take with you
+
+DigiNotar's break-in stayed hidden for so long because nobody outside could see what the company had signed. That has changed. Authorities now enter certificates in public logs to which entries can only be added, so that the owner of a name can discover one that he never ordered.<Cite id="ct" /> Chrome has required this for every public certificate issued after 30 April 2018.<Cite id="chromect" /> The logs do not prevent a false certificate. They make it hard to use one quietly.
+
+For yourself, take a browser's certificate warning seriously, above all on a site that worked yesterday. In 2011 it was the only sign there was. And when you read a report, ask at which layer the trust was broken: the address, the name, or the proof.

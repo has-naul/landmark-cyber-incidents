@@ -1,0 +1,208 @@
+---
+title: Proving who you are
+section: start
+lead: "A computer cannot see your face, so it asks for something that only you should have. This chapter explains what a website keeps about your password, why millions of passwords were cracked at once, and what comes after passwords."
+attack: []
+related: [password-attacks, credential-theft, phishing]
+sources:
+  - id: authz
+    title: "Authorization Cheat Sheet"
+    publisher: "OWASP"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: nist
+    title: "SP 800-63B-4: Authenticators"
+    publisher: "US National Institute of Standards and Technology"
+    date: '2025-07'
+    url: https://pages.nist.gov/800-63-4/sp800-63b/authenticators
+    accessed: '2026-12-29'
+    kind: reference
+  - id: ars
+    title: "8 million leaked passwords connected to LinkedIn, dating website"
+    publisher: "Ars Technica"
+    date: '2012-06-06'
+    url: https://arstechnica.com/information-technology/2012/06/8-million-leaked-passwords-connected-to-linkedin
+    accessed: '2026-12-29'
+    kind: news
+  - id: li12
+    title: "LinkedIn summarizes password theft and member security efforts"
+    publisher: "LinkedIn"
+    date: '2012-06-12'
+    url: https://news.linkedin.com/2012/06/linkedin-summarizes-password-theft-and-member-security-efforts
+    accessed: '2026-12-29'
+    kind: primary
+  - id: krebs
+    title: "As Scope of 2012 Breach Expands, LinkedIn to Again Reset Passwords for Some Users"
+    publisher: "Krebs on Security"
+    date: '2016-05-18'
+    url: https://krebsonsecurity.com/2016/05/as-scope-of-2012-breach-expands-linkedin-to-again-reset-passwords-for-some-users
+    accessed: '2026-12-29'
+    kind: news
+  - id: li16
+    title: "Protecting Our Members"
+    publisher: "LinkedIn"
+    date: '2016-05-18'
+    url: https://www.linkedin.com/blog/member/trust-and-safety/protecting-our-members
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: "Russian Hacker Sentenced to Over 7 Years in Prison for Hacking into Three Bay Area Tech Companies"
+    publisher: "US Department of Justice"
+    date: '2020-09-30'
+    url: https://www.justice.gov/usao-ndca/pr/russian-hacker-sentenced-over-7-years-prison-hacking-three-bay-area-tech-companies
+    accessed: '2026-12-29'
+    kind: primary
+  - id: hashcat
+    title: "RTX 4090 Benchmark"
+    publisher: "hashcat forum"
+    date: '2023-01-27'
+    url: https://hashcat.net/forum/thread-11277.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: owasp
+    title: "Password Storage Cheat Sheet"
+    publisher: "OWASP"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet
+    accessed: '2026-12-29'
+    kind: reference
+  - id: nistpw
+    title: "SP 800-63B-4: Strength of Passwords"
+    publisher: "US National Institute of Standards and Technology"
+    date: '2025-07'
+    url: https://pages.nist.gov/800-63-4/sp800-63b/passwords
+    accessed: '2026-12-29'
+    kind: reference
+  - id: totp
+    title: "RFC 6238: TOTP, Time-Based One-Time Password Algorithm"
+    publisher: "RFC Editor"
+    date: '2011-05'
+    url: https://www.rfc-editor.org/rfc/rfc6238.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: nist63
+    title: "Digital Identity Guidelines: Authentication and Authenticator Management (PDF)"
+    publisher: "US National Institute of Standards and Technology"
+    date: '2025-07'
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b-4.pdf
+    accessed: '2026-12-29'
+    kind: reference
+  - id: passkey
+    title: "Passkey Security Cheat Sheet"
+    publisher: "OWASP"
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Passkey_Security_Cheat_Sheet.html
+    accessed: '2026-12-29'
+    kind: reference
+  - id: session
+    title: "SP 800-63B-4: Session Management"
+    publisher: "US National Institute of Standards and Technology"
+    date: '2025-07'
+    url: https://pages.nist.gov/800-63-4/sp800-63b/session
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+## Two questions that sound alike
+
+When you sign in, a computer asks who you are and wants proof. This is called <Note term="authentication">Checking that someone is who they claim to be, for example with a password or a fingerprint.</Note>. When you then open a file or pay a bill, it asks a second question: may this person do that? This is <Note term="authorisation">Deciding what a known person or program is allowed to do. It comes after authentication.</Note>. The two are separate, and it pays to keep them apart in your head.<Cite id="authz" />
+
+Many attacks go wrong for the defender at exactly this seam. An employee who signs in correctly but can open every customer's file has been authenticated well and authorised badly. A website that checks your password, but then shows any invoice whose number you type into the address, has the same fault. No password in the world helps against it.
+
+The rest of this chapter is about the first question. There are three classic kinds of proof: something you know, something you have, and something you are. A password is the first kind, a phone or a key the second, a fingerprint the third.
+
+## What a website keeps about your password
+
+A sensible website does not store your password. It stores a <Note term="hash">The result of a calculation that turns any text into a fixed-length string. The same text always gives the same result, and there is no practical way to calculate backwards.</Note> of it. When you sign in, it does the same calculation with what you typed and compares the results. If they match, you are in. If the list is stolen, the thief has only results.
+
+That sounds like the end of the matter, but it is where the work of the thief begins. Nobody can calculate backwards. But anybody can calculate forwards. The thief takes a likely password, computes the hash, and looks for it in the stolen list. Then comes the next one. No website is involved, so nothing counts the attempts and nothing locks. This is called offline guessing, and its speed is only a question of hardware.
+
+On an ordinary website the same guessing would be slow. The current American guideline allows at most 100 wrong attempts in a row for one account.<Cite id="nist" /> With a stolen list the limit is billions per second.
+
+## LinkedIn, 2012
+
+On 6 June 2012 it became known that a list of almost 6.5 million hashes had been posted in a forum for people who crack passwords. A security consultant found the hash of his own password in it. It was random, more than 20 characters long, and used only for LinkedIn, so he knew where the list came from.<Cite id="ars" /> The company confirmed the theft.<Cite id="li12" />
+
+The hashes had been made with SHA-1, a calculation designed to be fast. And they had no <Note term="salt">A random value that is stored with each password and goes into the calculation. Two people with the same password then have different hashes.</Note>.<Cite id="ars" /> Each of these two decisions helped the attackers in its own way. Together they were a gift.
+
+Without salt, the same password always has the same hash. One attempt can therefore be compared with the whole list. Whoever computes the hash of `linkedin` once finds everybody who chose it. A site that traded in stolen data later claimed that just 50 easy passwords accounted for more than 2.2 million accounts.<Cite id="krebs" /> With salt, each account has to be attacked on its own. For a list of 6.5 million that means 6.5 million times the work for the same result.
+
+A few days later LinkedIn announced that all passwords were now salted.<Cite id="li12" /> But the story was not over. In May 2016 another part of the same theft came on the market, this time with email addresses. LinkedIn spoke of more than 100 million members, and set out to invalidate the passwords that were affected.<Cite id="li16" /> Reports put the number at 117 million.<Cite id="krebs" /> For four years users had not known that their old password was in circulation. Anyone who used it elsewhere was at risk there too, as the chapter on <Ch id="password-attacks">password attacks</Ch> explains.
+
+How did the thief get in? According to the evidence at the later trial, he took over a LinkedIn employee's computer with malware. Then he used that person's login for the company network. In 2020 a court in San Francisco sentenced Yevgeniy Nikulin to 88 months in prison for this and two other break-ins.<Cite id="doj" /> So the theft of the list of proofs began with one stolen proof.
+
+## The arithmetic of guessing
+
+How long does a password last against somebody who has the list? For one that was chosen at random, the answer is a division. The number of possible passwords is divided by the number of tries per second. Each additional character multiplies the first number, by 26 for small letters and by 95 for everything on an English keyboard.
+
+The second number depends on the website. One powerful graphics card, measured in January 2023, computed about 51 billion SHA-1 hashes per second. With bcrypt, a calculation that was made to be slow, it managed about 240,000 at a low setting.<Cite id="hashcat" /> At the setting that is now the recommended minimum for bcrypt<Cite id="owasp" />, 32 times as much work is needed, which leaves about 7,500.
+
+<Stage figure="guessing-time" title="Time to try every password" lead="One graphics card against one stolen hash. On average the right password is found after half this time.">
+A random password of 8 characters from all 95 on the keyboard lasts 36 hours against one graphics card if it was stored with SHA-1. With bcrypt at 7,500 tries per second it lasts 28,000 years. With small letters only, 8 characters last 4 seconds with SHA-1, and 15 characters last 1,000 years.
+</Stage>
+
+The figure is kinder than reality in two ways. An attacker can use a hundred cards. And people do not choose at random. They take a word, a year and an exclamation mark, and cracking programs try such patterns first. A password of 12 characters that follows a pattern can fall very quickly, although the figure promises centuries. One consultant cracked a password of 15 characters from the LinkedIn list. It was the top row of the keyboard.<Cite id="ars" />
+
+But one lesson from the figure does survive. The user controls the length, and the website controls the speed. You cannot see from outside which method it uses. That is the best argument for a <Note term="password manager">A program that invents a long random password for each website, stores them all, and fills them in. You remember only one.</Note>, which makes every password long, random and different.
+
+## Storing it properly
+
+This program shows both mistakes and their repair. It uses only what comes with Python.
+
+<CodeBlock caption="Two people, one password, in Python">
+
+```python
+import hashlib, hmac, os
+
+password = b"summer2012"
+
+# As in 2012: fast, and the same for everybody who chose it
+print(hashlib.sha1(password).hexdigest() == hashlib.sha1(password).hexdigest())  # True
+
+def store(password):
+    salt = os.urandom(16)                                  # different for every person
+    return salt, hashlib.scrypt(password, salt=salt, n=2**17, r=8, p=1, maxmem=2**28)
+
+def check(typed, salt, stored):
+    result = hashlib.scrypt(typed, salt=salt, n=2**17, r=8, p=1, maxmem=2**28)
+    return hmac.compare_digest(result, stored)
+
+mina, tariq = store(password), store(password)
+print(mina[1] == tariq[1])                                 # False
+print(check(password, *mina))                              # True
+```
+
+</CodeBlock>
+
+Scrypt is slow on purpose, and it also needs a lot of memory for each attempt. That hurts an attacker with a graphics card more than a website that checks one login at a time. The value `2**17` is the minimum that OWASP recommends for it. Its first choice for new systems is a similar method called Argon2id.<Cite id="owasp" />
+
+The rules for users have changed as well. The American standards body NIST now asks for at least 15 characters if the password is the only proof. It forbids websites to demand a mixture of character types, and to demand a new password at regular intervals.<Cite id="nist" /> Both rules had led to predictable habits. Websites should instead refuse passwords that are known from earlier leaks.<Cite id="nistpw" />
+
+## A second proof, and what it is worth
+
+If the password can leak, ask for something else in addition. This is multi-factor authentication. Even a simple version stops an attacker who has only a leaked list. The versions differ a great deal, however, in what happens if you are standing in front of a false website.
+
+A code from an app is calculated from a shared secret and the current time, usually fresh every 30 seconds.<Cite id="totp" /> That is a good idea, but the code is typed in by a person. Whoever types it into a false page has given it to the attacker, who passes it on at once. For this reason NIST does not regard any code that is entered by hand as resistant to phishing.<Cite id="nist63" />
+
+A <Note term="passkey">A pair of keys made for one account on one website. The private key stays on your device or with your password manager. The website has only the public one, which is useless to a thief.</Note> closes this gap. The website sends a random number, your device signs it with a secret key, and the website checks the signature. The secret is never sent. The device also ties its answer to the real address of the website.<Cite id="passkey" /> On a false page there is simply no matching key, however good the imitation is.
+
+<RefTable caption="Proofs compared">
+
+| Proof | What you show | If the website's list is stolen | On a false website |
+| --- | --- | --- | --- |
+| Password | That you know a text | Can be guessed offline | Given away |
+| Code by text message | That you receive messages for a number | No use to the thief | Can be passed on<Cite id="nist63" /> |
+| Code from an app | That you hold a shared secret | The secret is on the server too | Can be passed on<Cite id="nist63" /> |
+| Passkey or security key | That you hold a private key | Only the public half is there<Cite id="passkey" /> | Does not answer<Cite id="passkey" /> |
+| Fingerprint or face | Usually only unlocks the device | Is normally not on any server | Is not sent |
+
+</RefTable>
+
+## After the door
+
+You do not prove yourself again for each click. After signing in, the website gives your browser a long random value, the <Note term="session token">A random value that the browser sends with each request, so that the website recognises you. It is usually kept in a cookie.</Note>, and from then on the browser shows it every time. Whoever has the token is you, as far as the website knows. It does not matter how strong the proof at the door was. The guidelines treat it accordingly, as a short-lived secret that may travel only over encrypted connections.<Cite id="session" /> Thieves have noticed, and the chapter on <Ch id="credential-theft">credential theft</Ch> describes how they collect tokens instead of passwords.
+
+## What to take with you
+
+Read reports of stolen passwords with three questions. Which method was used, and was there salt? How long ago did it happen? And did the thieves get only the list, or also sessions that were still open? The word "encrypted" in a press release answers none of them.
+
+For yourself the order is simple. Use passkeys where they are offered, above all for your email, because it can reset everything else. Use a password manager for the rest. And add a second proof wherever you can, even a simple one.
