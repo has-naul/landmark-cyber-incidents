@@ -12,6 +12,13 @@ sources:
     url: https://research.checkpoint.com/2020/ransomware-evolved-double-extortion/
     accessed: '2026-12-29'
     kind: research
+  - id: bleep
+    title: "Allied Universal Breached by Maze Ransomware, Stolen Data Leaked"
+    publisher: "BleepingComputer"
+    date: '2019-11-21'
+    url: https://www.bleepingcomputer.com/news/security/allied-universal-breached-by-maze-ransomware-stolen-data-leaked
+    accessed: '2026-12-29'
+    kind: news
   - id: cisa158
     title: "AA23-158A: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability"
     publisher: "US Cybersecurity and Infrastructure Security Agency"
@@ -155,7 +162,7 @@ import ExtortionDays from '@/components/figures/ExtortionDays.astro';
 
 For years, criminals who wanted a ransom took away access. They encrypted files and sold the key, as the chapter on <Ch id="ransomware">ransomware</Ch> describes. Companies answered with better backups, and some stopped paying.
 
-Then the criminals added a second threat. Before encrypting, they copy the data, and if the victim does not pay, they publish it. This is <Note term="double extortion">Two threats at once: the files stay locked, and a stolen copy will be published.</Note>. The security company Check Point describes one of the first public cases: in November 2019 the group Maze attacked the US security firm Allied Universal, and published part of its files when the money did not come.<Cite id="maze" /> Soon Maze and others ran a <Note term="leak site">A website of a criminal group, usually on the Tor network, that names victims, shows samples and counts down to publication.</Note>.
+Then the criminals added a second threat. Before encrypting, they copy the data, and if the victim does not pay, they publish it. This is <Note term="double extortion">Two threats at once: the files stay locked, and a stolen copy will be published.</Note>. The security company Check Point describes one of the first public cases: in November 2019 the group Maze attacked the US security firm Allied Universal, and the ransom was not paid.<Cite id="maze" /> The group then published about 700 megabytes of its files.<Cite id="bleep" /> Soon many groups ran a <Note term="leak site">A website of a criminal group, usually on the Tor network, that names victims, shows samples and counts down to publication.</Note>.
 
 The last step was to leave out the encryption. A theft makes less noise, needs less work, and does not alert anyone through screens that go dark. The best known example is a campaign from 2023.
 
@@ -167,7 +174,7 @@ On 27 May 2023 the group Cl0p began to use a flaw in it that nobody else knew, a
 
 There was no message at first. On 6 June the group announced on its leak site that it was responsible, and told the victims to get in touch.<Cite id="mandiant" /> A company could thus have lost its data and not know it. Cl0p had practised this. The US agencies list two earlier campaigns against similar programs, Accellion in 2020 and 2021 and GoAnywhere in early 2023.<Cite id="cisa158" />
 
-The number of victims grew for a year, because data travels. Many people had never heard of MOVEit, and neither had their employer. The pension fund manager TIAA was affected because a company that it used, Pension Benefit Information, ran the program.<Cite id="reutersmove" /> The security company Emsisoft counted 2,773 organisations and almost 96 million people by June 2024.<Cite id="emsisoft" /> That is a count of public notices, so it can include one person several times.
+The number of victims grew for a year, because data travels. Many people had never heard of MOVEit, and neither had their employer. The pension fund manager TIAA was affected because a company that it used, Pension Benefit Information, ran the program.<Cite id="reutersmove" /> The security company Emsisoft counted 2,773 organisations and almost 96 million people by June 2024.<Cite id="emsisoft" /> The count comes from public notices and from Cl0p's own site, and Emsisoft notes that it includes some people more than once.
 
 ## How the data gets out
 
@@ -187,11 +194,11 @@ Size is a smaller obstacle than one might think. The table shows three known amo
 
 </RefTable>
 
-In practice it takes longer, but the order of size is right. A night is enough for most companies, and a weekend for nearly all.
+In practice it takes longer, but the order of size is right. A weekend is enough for very large amounts.
 
 ## Change Healthcare, February 2024
 
-The US company Change Healthcare handles payments between doctors, pharmacies and insurers. On 12 February 2024 intruders signed in to a remote access page with stolen credentials. The page did not ask for a second factor. Nine days later they started ransomware.<Cite id="witty" /> Between 17 and 20 February they had copied the data.<Cite id="chc" /> About 192.7 million people were affected, in a country of some 340 million.<Cite id="hhs" />
+The US company Change Healthcare handles payments between doctors, pharmacies and insurers. On 12 February 2024 intruders signed in to a remote access page with stolen credentials. The page did not ask for a second factor. Nine days later they started ransomware.<Cite id="witty" /> Between 17 and 20 February they had copied the data.<Cite id="chc" /> About 192.7 million people were affected.<Cite id="hhs" />
 
 <ExtortionDays />
 
@@ -207,7 +214,7 @@ When files are locked, a payment buys a key, and one can test whether it works. 
 | --- | --- | --- |
 | Change Healthcare, 2024 | $22 million, to protect patients' data<Cite id="wittyqa" /> | A second group demanded money with the same data<Cite id="wired" /> |
 | Victims of LockBit | Deletion of the stolen files | Police took over the servers in February 2024 and found data of victims who had paid<Cite id="nca" /> |
-| PowerSchool, December 2024 | Deletion of school records | In May 2025 school districts received demands with data from the same theft<Cite id="power" /> |
+| PowerSchool, December 2024 | A ransom after the theft of school records, in the interest of the customers, as the company put it<Cite id="power" /> | In May 2025 school districts received demands with data from the same theft<Cite id="power" /> |
 
 </RefTable>
 
