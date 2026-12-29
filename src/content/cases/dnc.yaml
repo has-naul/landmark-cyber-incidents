@@ -1,0 +1,56 @@
+name: 'Hack of the Democratic National Committee'
+date: '2016-06-14'
+dateLabel: 'Announced on 14 June 2016'
+kinds: [espionage, data-theft]
+target: "The US Democratic Party's national committee, its congressional campaign committee and the Clinton campaign"
+what: >-
+  The US indictment describes deceptive emails sent to more than 300 people around the campaign.
+  With one employee's stolen login, the attackers entered the network of the congressional
+  committee. Malware there recorded a second login, which opened the network of the national
+  committee. [indictment] The stolen papers were then published in stages through DCLeaks, an
+  invented hacker called Guccifer 2.0, and WikiLeaks. [ica]
+showed: >-
+  Spying on political parties was not new. Here the stolen material was released during an
+  election, so that the theft became a tool of influence. US intelligence agencies called this
+  use of leaks in a US election unprecedented for Moscow. They expected Russia to apply the
+  lessons elsewhere. [ica]
+impact: >-
+  The indictment counts about 33 computers of the national committee. It says that over 20,000
+  emails and other documents were released on 22 July 2016, three days before the party's
+  convention. [indictment] US intelligence did not judge what effect Russia's activities had on
+  the result. [ica]
+attribution: >-
+  US intelligence agencies said with high confidence that Russian military intelligence, the
+  GRU, released the data. [ica] A US grand jury charged 12 GRU officers in July 2018, which is
+  not a conviction. [doj] Russia's foreign ministry said that there was no evidence linking the
+  12 to hacking or military intelligence. [reuters]
+chapters: [phishing, data-theft-and-extortion, lateral-movement, who-attacks-and-why]
+sources:
+  - id: indictment
+    title: 'Indictment, United States v. Netyksho and others'
+    publisher: 'US District Court for the District of Columbia'
+    date: '2018-07-13'
+    url: https://www.justice.gov/archives/sco/file/1080281/dl
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ica
+    title: 'Assessing Russian Activities and Intentions in Recent US Elections'
+    publisher: 'US Office of the Director of National Intelligence'
+    date: '2017-01-06'
+    url: https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-documents-ica-2017-01.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: 'Grand Jury Indicts 12 Russian Intelligence Officers for Hacking Offenses Related to the 2016 Election'
+    publisher: 'US Department of Justice'
+    date: '2018-07-13'
+    url: https://www.justice.gov/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election
+    accessed: '2026-12-29'
+    kind: primary
+  - id: reuters
+    title: 'U.S. accuses Russian spies of 2016 election hacking as summit looms'
+    publisher: 'Reuters'
+    date: '2018-07-14'
+    url: https://www.reuters.com/article/us-usa-trump-russia-indictments-idUSKBN1K32DJ
+    accessed: '2026-12-29'
+    kind: news

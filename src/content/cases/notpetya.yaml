@@ -1,0 +1,74 @@
+name: 'NotPetya'
+date: '2017-06-27'
+dateLabel: '27 June 2017'
+kinds: [sabotage, worm, supply-chain]
+target: 'Companies in Ukraine, and through them firms around the world'
+what: >-
+  NotPetya arrived through M.E.Doc, a Ukrainian tax program whose maker had been broken into.
+  Inside a network it spread by itself, with stolen Windows logins and the leaked tool
+  EternalBlue. It locked the computer and asked for a ransom, but files were unlikely to be
+  recoverable even after payment. [cisa] In effect it was a wiper.
+showed: >-
+  It showed that an attack aimed at one country can escape and strike companies far away. It
+  also showed how much damage one trusted update can do. The White House called it the most
+  destructive and costly cyber attack in history. [wh]
+impact: >-
+  Maersk expected to lose $200 million to $300 million. [cweekly] Its chairman said that 45,000
+  PCs and 4,000 servers had to be set up again. [sw] US prosecutors count nearly $1 billion for
+  three victims alone. [doj] An often quoted estimate of the total is $10 billion. [inl]
+attribution: >-
+  The US said in 2018 that the Russian military did it. [wh] In October 2020 a US grand jury
+  charged six officers of its intelligence service, the GRU, who are presumed innocent unless
+  convicted. [doj] The Kremlin called the charges "rampant Russophobia" and said that Russia had
+  never carried out hacker attacks. [peskov]
+chapters: [wiper, supply-chain, worm, lateral-movement]
+sources:
+  - id: cisa
+    title: 'Petya Ransomware'
+    publisher: 'US Cybersecurity and Infrastructure Security Agency'
+    date: '2018-02-15'
+    url: https://www.cisa.gov/news-events/alerts/2017/07/01/petya-ransomware
+    accessed: '2026-12-29'
+    kind: primary
+  - id: wh
+    title: 'Statement from the Press Secretary'
+    publisher: 'The White House'
+    date: '2018-02-15'
+    url: https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-25
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cweekly
+    title: 'NotPetya attack cost up to $300m, says Maersk'
+    publisher: 'Computer Weekly'
+    date: '2017-08-16'
+    url: https://www.computerweekly.com/news/450424559/NotPetya-attack-cost-up-to-300m-says-Maersk
+    accessed: '2026-12-29'
+    kind: news
+  - id: sw
+    title: 'Maersk Reinstalled 50,000 Computers After NotPetya Attack'
+    publisher: 'SecurityWeek'
+    date: '2018-01'
+    url: https://www.securityweek.com/maersk-reinstalled-50000-computers-after-notpetya-attack
+    accessed: '2026-12-29'
+    kind: news
+  - id: doj
+    title: 'Six Russian GRU Officers Charged in Connection with Worldwide Deployment of Destructive Malware and Other Disruptive Actions in Cyberspace'
+    publisher: 'US Department of Justice'
+    date: '2020-10-19'
+    url: https://www.justice.gov/archives/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and
+    accessed: '2026-12-29'
+    kind: primary
+  - id: inl
+    title: 'Precursor Analysis Report: NotPetya Malware Attack on AP Moller-Maersk 2017'
+    publisher: 'Idaho National Laboratory'
+    date: '2022-06-30'
+    url: https://cyote.inl.gov/content/uploads/24/2025/12/CyOTE-Case-Study_NotPetya.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: peskov
+    title: "Russia Dismisses Hacking Allegations as 'Russophobia'"
+    publisher: 'SecurityWeek'
+    date: '2020-10-21'
+    url: https://www.securityweek.com/russia-dismisses-hacking-allegations-russophobia
+    accessed: '2026-12-29'
+    kind: news

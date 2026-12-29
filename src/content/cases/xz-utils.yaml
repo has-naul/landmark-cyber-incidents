@@ -1,0 +1,60 @@
+name: 'XZ Utils backdoor'
+date: '2024-03-29'
+dateLabel: 'Found on 29 March 2024'
+kinds: [supply-chain]
+target: 'Linux systems, through a small compression library that many of them contain'
+what: >-
+  XZ Utils was kept up by one volunteer. From 2021 an account called Jia Tan sent him useful
+  work. Other accounts, probably part of the same plan, pressed him to hand over control.
+  [kaspersky] Jia Tan became trusted and signed versions 5.6.0 and 5.6.1, which contained a
+  hidden back door. [tukaani] Someone with the right key could have run commands on affected
+  machines through SSH, the usual way to log in to servers. [certeu]
+showed: >-
+  It showed that patience and friendliness can defeat technical checks. It also drew attention
+  to how much depends on a few unpaid volunteers. The discovery was partly luck. Andres Freund,
+  a developer, wondered why logins used so much processor time. [freund]
+impact: >-
+  The versions had not yet spread widely. [freund] They reached mainly test editions of Linux,
+  such as Fedora 40 beta and Debian testing, while Red Hat Enterprise Linux and Ubuntu were not
+  affected. [certeu]
+attribution: >-
+  Nobody knows publicly who Jia Tan is. Kaspersky calls the identity probably fictitious.
+  [kaspersky] Several experts think that the effort points to a state, but they have shown no
+  proof. [nextgov] Freund thought it less likely that the account had simply been hijacked.
+  [freund]
+chapters: [supply-chain, phishing, software-flaws]
+sources:
+  - id: kaspersky
+    title: 'Social engineering aspect of the XZ incident'
+    publisher: 'Kaspersky'
+    date: '2024-04-24'
+    url: https://securelist.com/xz-backdoor-story-part-2-social-engineering/112476/
+    accessed: '2026-12-29'
+    kind: research
+  - id: tukaani
+    title: 'XZ Utils backdoor'
+    publisher: 'The Tukaani Project'
+    url: https://tukaani.org/xz-backdoor
+    accessed: '2026-12-29'
+    kind: primary
+  - id: certeu
+    title: 'Critical Vulnerability in XZ Utils'
+    publisher: 'CERT-EU'
+    date: '2024-04-02'
+    url: https://cert.europa.eu/publications/security-advisories/2024-032
+    accessed: '2026-12-29'
+    kind: primary
+  - id: freund
+    title: 'backdoor in upstream xz/liblzma leading to ssh server compromise'
+    publisher: 'oss-security mailing list'
+    date: '2024-03-29'
+    url: https://www.openwall.com/lists/oss-security/2024/03/29/4
+    accessed: '2026-12-29'
+    kind: primary
+  - id: nextgov
+    title: 'Linux backdoor was a long con, possibly with nation-state support, experts say'
+    publisher: 'Nextgov/FCW'
+    date: '2024-04-05'
+    url: https://www.nextgov.com/cybersecurity/2024/04/linux-backdoor-was-long-con-possibly-nation-state-support-experts-say/395511/?oref=ng-next-story
+    accessed: '2026-12-29'
+    kind: news

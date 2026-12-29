@@ -1,0 +1,59 @@
+name: 'Equifax data breach'
+date: '2017-05-13'
+dateLabel: '13 May to 30 July 2017'
+kinds: [data-theft, software-flaw]
+target: 'Equifax, a US company that keeps credit records on consumers'
+what: >-
+  Attackers used a known flaw in Apache Struts, the software behind a web page for disputes. A
+  warning and a repair had been out since March. From the page they found stored passwords that
+  were not encrypted, and used them to reach 48 more databases. [gao] The device that should
+  have inspected the traffic was blind because its security certificate had expired. [house]
+showed: >-
+  It is the classic case of a missed repair. Equifax had ordered the repair within 48 hours, but
+  nobody checked that it was done. [ftc] A committee of the US House of Representatives called
+  the breach "entirely preventable". [house]
+impact: >-
+  Counts differ. Equifax first said 143 million people and then 145.5 million. [gao] The Federal
+  Trade Commission says about 147 million, and Equifax agreed to pay at least $575 million.
+  [ftc] The House committee says 148 million. [house]
+attribution: >-
+  In February 2020 the US charged four members of China's People's Liberation Army with the
+  theft. They are presumed innocent unless convicted. [doj] China's foreign ministry denied it
+  and said that Chinese institutions "never engage in cybertheft of trade secrets". [cns]
+chapters: [software-flaws, weakness-exploit-payload-patch, sql-injection, lateral-movement]
+sources:
+  - id: gao
+    title: 'Data Protection: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach'
+    publisher: 'US Government Accountability Office'
+    date: '2018-08'
+    url: https://www.gao.gov/assets/gao-18-559.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: house
+    title: 'The Equifax Data Breach'
+    publisher: 'US House Committee on Oversight and Government Reform'
+    date: '2018-12'
+    url: https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ftc
+    title: 'Equifax to Pay $575 Million as Part of Settlement with FTC, CFPB, and States Related to 2017 Data Breach'
+    publisher: 'US Federal Trade Commission'
+    date: '2019-07-22'
+    url: https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: 'Chinese Military Personnel Charged with Computer Fraud, Economic Espionage and Wire Fraud for Hacking into Credit Reporting Agency Equifax'
+    publisher: 'US Department of Justice'
+    date: '2020-02-10'
+    url: https://www.justice.gov/archives/opa/pr/chinese-military-personnel-charged-computer-fraud-economic-espionage-and-wire-fraud-hacking
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cns
+    title: 'China Denies Cybertheft of Equifax Data'
+    publisher: 'Courthouse News Service'
+    date: '2020-02-11'
+    url: https://courthousenews.com/china-denies-cybertheft-of-equifax-data/
+    accessed: '2026-12-29'
+    kind: news

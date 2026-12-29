@@ -1,0 +1,60 @@
+name: 'Triton'
+date: '2017-08-04'
+dateLabel: '4 August 2017'
+kinds: [sabotage]
+target: 'The safety system of Petro Rabigh, a refinery and chemical plant in Saudi Arabia'
+what: >-
+  A plant of this kind has a separate safety system that shuts it down when pressure or
+  temperature becomes dangerous. The attackers reached the computer from which that system is
+  programmed and tried to change its controllers. The controllers noticed an error in the
+  changed code and shut the plant down safely. That led to the discovery. [mandiant]
+showed: >-
+  The malware aimed at the last protection for the people beside the machines. US prosecutors
+  say that it could have led to damage, injury and economic harm. [doj] After it, operators
+  could no longer assume that safety systems were out of an attacker's reach.
+impact: >-
+  The attack did no physical damage. The plant stood still twice, for seven days in June and ten
+  days in August. The second stop cost about $938,000 in revenue. [inl]
+attribution: >-
+  Mandiant, which investigated, named no one in 2017 but saw signs of a state. [mandiant] In
+  2020 the US sanctioned a Russian state institute, TsNIIKhM, for supporting the attack.
+  [treasury] An employee of the institute, Evgeny Gladkikh, was charged, and is presumed
+  innocent unless convicted. [doj] Russia's embassy said that Moscow does not conduct offensive
+  cyber operations. [rferl]
+chapters: [who-attacks-and-why, how-an-attack-unfolds, lateral-movement]
+sources:
+  - id: mandiant
+    title: 'Attackers Deploy New ICS Attack Framework TRITON'
+    publisher: 'Mandiant'
+    date: '2017-12-14'
+    url: https://cloud.google.com/blog/topics/threat-intelligence/attackers-deploy-new-ics-attack-framework-triton
+    accessed: '2026-12-29'
+    kind: research
+  - id: inl
+    title: 'Case Study: Triton Malware Attack Against Petro Rabigh'
+    publisher: 'Idaho National Laboratory'
+    date: '2022-06-30'
+    url: https://cyote.inl.gov/content/uploads/24/2025/12/CyOTE-Case-Study_TRITON.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: treasury
+    title: 'Treasury Sanctions Russian Government Research Institution Connected to the Triton Malware'
+    publisher: 'US Department of the Treasury'
+    date: '2020-10-23'
+    url: https://home.treasury.gov/news/press-releases/sm1162
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: 'Four Russian Government Employees Charged in Two Historical Hacking Campaigns Targeting Critical Infrastructure Worldwide'
+    publisher: "US Attorney's Office, District of Columbia"
+    date: '2022-03-24'
+    url: https://www.justice.gov/usao-dc/pr/four-russian-government-employees-charged-two-historical-hacking-campaigns-targeting
+    accessed: '2026-12-29'
+    kind: primary
+  - id: rferl
+    title: 'U.S. Puts Sanctions On Russian Research Institution Tied to Malware That Targets Industrial Systems'
+    publisher: 'Radio Free Europe/Radio Liberty'
+    date: '2020-10-24'
+    url: https://www.rferl.org/a/u-s-sanctions-russian-research-institution-tied-to-malware-that-targets-industrial-systems/30909578.html
+    accessed: '2026-12-29'
+    kind: news

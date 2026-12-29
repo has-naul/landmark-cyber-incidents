@@ -1,0 +1,61 @@
+name: 'MOVEit data theft'
+date: '2023-05-27'
+dateLabel: 'From 27 May 2023'
+kinds: [data-theft, software-flaw, supply-chain]
+target: 'Organisations that sent files with the MOVEit Transfer program, and their customers'
+what: >-
+  MOVEit Transfer is a program with which companies and public bodies send large files. The Cl0p
+  group found an unknown SQL injection flaw in it. It planted a small program on the servers and
+  copied the data stored there. [cisa] The maker published a repair on 31 May. By then the theft
+  had been going on for days. On 6 June the group threatened to publish the data of those who
+  did not pay. [mandiant]
+showed: >-
+  One flaw in one product exposed thousands of organisations at once. Many had never used
+  MOVEit. A supplier, or a supplier's supplier, had used it with their data. [emsisoft] It also
+  showed extortion without locking any files.
+impact: >-
+  Emsisoft counted 2,773 organisations and 95.8 million people by June 2024. [emsisoft] A US
+  court order cites more than 2,600 organisations and 93 million records as of January 2024.
+  [court]
+attribution: >-
+  Cl0p claimed the attack. [mandiant] The US court describes it as a Russian criminal group.
+  [court] The US offered up to $10 million for information linking it to a foreign government.
+  The group said that it had deleted any government data. [bc] Emsisoft notes that it later
+  listed two public regulators as victims. [emsisoft]
+chapters: [sql-injection, zero-days, data-theft-and-extortion, supply-chain]
+sources:
+  - id: cisa
+    title: '#StopRansomware: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability'
+    publisher: 'US Cybersecurity and Infrastructure Security Agency'
+    date: '2023-06-07'
+    url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a
+    accessed: '2026-12-29'
+    kind: primary
+  - id: mandiant
+    title: 'Zero-Day Vulnerability in MOVEit Transfer Exploited for Data Theft'
+    publisher: 'Mandiant'
+    date: '2023-06-02'
+    url: https://cloud.google.com/blog/topics/threat-intelligence/zero-day-moveit-data-theft
+    accessed: '2026-12-29'
+    kind: research
+  - id: emsisoft
+    title: 'Unpacking the MOVEit Breach: Statistics and Analysis'
+    publisher: 'Emsisoft'
+    date: '2023-07-18'
+    url: https://www.emsisoft.com/en/blog/44123/unpacking-the-moveit-breach-statistics-and-analysis
+    accessed: '2026-12-29'
+    kind: research
+  - id: court
+    title: 'MDL Order No. 19, In re MOVEit Customer Data Security Breach Litigation'
+    publisher: 'US District Court for the District of Massachusetts'
+    date: '2024-12-12'
+    url: https://www.govinfo.gov/content/pkg/USCOURTS-mad-1_24-cv-10584/pdf/USCOURTS-mad-1_24-cv-10584-0.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: bc
+    title: 'US govt offers $10 million bounty for info on Clop ransomware'
+    publisher: 'BleepingComputer'
+    date: '2023-06-17'
+    url: https://www.bleepingcomputer.com/news/security/us-govt-offers-10-million-bounty-for-info-on-clop-ransomware
+    accessed: '2026-12-29'
+    kind: news

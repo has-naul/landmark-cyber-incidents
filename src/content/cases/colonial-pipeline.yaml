@@ -1,0 +1,74 @@
+name: 'Colonial Pipeline'
+date: '2021-05-07'
+dateLabel: '7 May 2021'
+kinds: [ransomware]
+target: 'Colonial Pipeline, which carries fuel along the US East Coast'
+what: >-
+  The attackers entered through an old remote-access account that should no longer have been in
+  use. [testimony] It asked only for a password, with no second check. [senate] Ransomware then
+  locked office computers. The company itself stopped the pipeline, so that the malware could
+  not reach the systems that control the flow of fuel. [testimony]
+showed: >-
+  An attack on office computers stopped a physical service that millions of people use. Within
+  three weeks the US ordered critical pipeline operators to report cyber incidents to the
+  government and to name a person responsible, on call day and night. [tsa]
+impact: >-
+  The company said that its 5,500 miles of pipeline carry nearly half of the fuel used on the
+  East Coast. Service returned from 12 May. [testimony] It reported a ransom of about 75
+  bitcoin. Investigators later seized 63.7 of them, worth about $2.3 million by then. [doj]
+attribution: >-
+  US authorities name DarkSide, a criminal group. [doj] The group said that it was "apolitical"
+  and wanted money. [engadget] In November 2021 the US offered up to $10 million for its
+  leaders. [rferl] In January 2022 a US official said that one man arrested by Russia was
+  thought responsible. [cyberscoop]
+chapters: [ransomware, password-attacks, credential-theft]
+sources:
+  - id: testimony
+    title: 'Testimony of Joseph Blount, President and Chief Executive Officer, Colonial Pipeline Company'
+    publisher: 'Colonial Pipeline, to the US Senate'
+    date: '2021-06-08'
+    url: https://www.hsgac.senate.gov/wp-content/uploads/imo/media/doc/Testimony-Blount-2021-06-08.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: senate
+    title: 'Portman Presses President and CEO of Colonial Pipeline on Gaps in Cybersecurity Practices'
+    publisher: 'US Senate Committee on Homeland Security and Governmental Affairs'
+    date: '2021-06-08'
+    url: https://www.hsgac.senate.gov/media/reps/portman-presses-president-and-ceo-of-colonial-pipeline-on-gaps-in-cybersecurity-practices
+    accessed: '2026-12-29'
+    kind: primary
+  - id: tsa
+    title: 'DHS Announces New Cybersecurity Requirements for Critical Pipeline Owners and Operators'
+    publisher: 'US Transportation Security Administration'
+    date: '2021-05-27'
+    url: https://www.tsa.gov/news/press/releases/2021/05/27/dhs-announces-new-cybersecurity-requirements-critical-pipeline
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: 'Department of Justice Seizes $2.3 Million in Cryptocurrency Paid to the Ransomware Extortionists Darkside'
+    publisher: 'US Department of Justice'
+    date: '2021-06-07'
+    url: https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside
+    accessed: '2026-12-29'
+    kind: primary
+  - id: engadget
+    title: "Colonial pipeline hackers say they're 'apolitical' and only out to make money"
+    publisher: 'Engadget'
+    date: '2021-05-11'
+    url: https://www.engadget.com/colonial-pipeline-darkside-hackers-statement-115542642.html
+    accessed: '2026-12-29'
+    kind: news
+  - id: rferl
+    title: 'U.S. Offers Reward For Information On Russia-Linked DarkSide Cybercrime Group'
+    publisher: 'Radio Free Europe/Radio Liberty'
+    date: '2021-11-04'
+    url: https://rferl.org/a/ransomware-darkside-reward-cybercrime/31546367.html
+    accessed: '2026-12-29'
+    kind: news
+  - id: cyberscoop
+    title: "Russia's FSB announces sting against members of REvil cybercrime gang"
+    publisher: 'CyberScoop'
+    date: '2022-01-14'
+    url: https://cyberscoop.com/revil-fsb-arrests-russia/?category_news=news
+    accessed: '2026-12-29'
+    kind: news

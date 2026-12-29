@@ -1,0 +1,68 @@
+name: 'Change Healthcare'
+date: '2024-02-21'
+dateLabel: '21 February 2024'
+kinds: [ransomware, data-theft]
+target: 'Change Healthcare, a US company that processes medical bills and prescriptions'
+what: >-
+  On 12 February criminals used stolen login details on a remote-access page that had no second
+  check. They moved through the network and copied data. Nine days later they locked the systems
+  with ransomware. [testimony] The company then shut down its platform, which passes claims
+  between care providers and insurers. [court]
+showed: >-
+  One missing check at one company disturbed health care across a whole country. According to a
+  complaint cited in court, the platform handles more than half of US medical claims. [court]
+  Paying the ransom also did not settle the matter, because two criminal parties quarrelled over
+  the money. [techcrunch]
+impact: >-
+  The company's estimate rose from about 100 million people to 192.7 million. [hhs] In a survey
+  of nearly 1,000 hospitals, 74 per cent reported an effect on patient care. [aha] The owner,
+  UnitedHealth, put its cost for 2024 at $3.09 billion. [uhg] It paid a ransom of $22 million.
+  [court]
+attribution: >-
+  The group ALPHV, also called BlackCat, claimed the attack. [testimony] A partner of the group
+  then accused it of keeping the whole ransom. The US offered up to $10 million for information
+  about the group and its partners. [techcrunch] The sources used here name no person charged
+  with this attack.
+chapters: [ransomware, credential-theft, data-theft-and-extortion, proving-who-you-are]
+sources:
+  - id: testimony
+    title: 'Testimony of Andrew Witty, Chief Executive Officer, UnitedHealth Group'
+    publisher: 'UnitedHealth Group, to the US Senate'
+    date: '2024-05-01'
+    url: https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: court
+    title: 'Memorandum Opinion and Order, In re Change Healthcare, Inc. Customer Data Security Breach Litigation'
+    publisher: 'US District Court for the District of Minnesota'
+    date: '2025-12-19'
+    url: https://www.mnd.uscourts.gov/sites/mnd/files/20251219_24md3108-Ord-MTD.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: techcrunch
+    title: 'US offers $10M to help catch Change Healthcare hackers'
+    publisher: 'TechCrunch'
+    date: '2024-03-28'
+    url: https://techcrunch.com/2024/03/28/state-department-10-million-change-healthcare-hackers
+    accessed: '2026-12-29'
+    kind: news
+  - id: hhs
+    title: 'Change Healthcare Cybersecurity Incident Frequently Asked Questions'
+    publisher: 'US Department of Health and Human Services'
+    url: https://www.hhs.gov/hipaa/for-professionals/special-topics/change-healthcare-cybersecurity-incident-frequently-asked-questions/
+    accessed: '2026-12-29'
+    kind: primary
+  - id: aha
+    title: "AHA Survey: Change Healthcare Cyberattack Significantly Disrupts Patient Care, Hospitals' Finances"
+    publisher: 'American Hospital Association'
+    date: '2024-03-15'
+    url: https://www.aha.org/2024-03-15-aha-survey-change-healthcare-cyberattack-significantly-disrupts-patient-care-hospitals-finances
+    accessed: '2026-12-29'
+    kind: research
+  - id: uhg
+    title: 'UnitedHealth Group Reports 2024 Results'
+    publisher: 'UnitedHealth Group'
+    date: '2025-01-16'
+    url: https://www.sec.gov/Archives/edgar/data/0000731766/000073176625000022/a2024q4exhibit991.htm
+    accessed: '2026-12-29'
+    kind: primary

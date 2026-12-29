@@ -1,0 +1,69 @@
+name: 'Bangladesh Bank heist'
+date: '2016-02-04'
+dateLabel: '4 February 2016'
+kinds: [fraud]
+target: 'The central bank of Bangladesh and its account in New York'
+what: >-
+  The attackers got into the bank's network with deceptive emails and reached the computers
+  connected to SWIFT, the message system that banks use for payments. They sent orders that
+  looked genuine to the Federal Reserve Bank of New York. [doj] They also disabled the printer
+  that kept a paper record of transfers, and began on a Thursday evening, when Dhaka was asleep
+  and New York was at work. [bbc]
+showed: >-
+  It showed that thieves could rob a central bank by sending its own payment messages. SWIFT
+  answered with a security programme that has mandatory controls for every bank on the network.
+  [isaca]
+impact: >-
+  Bangladesh Bank counted 35 requests worth $951 million, and said that $81 million reached the
+  Philippines. [reuters] Most of the other payments were stopped in New York. A further $20
+  million went to Sri Lanka and was reversed after a bank employee noticed a spelling mistake.
+  In 2021 about $65 million was still missing. [bbc]
+attribution: >-
+  The US Department of Justice says that a North Korean state-sponsored team did it, and charged
+  one member, Park Jin Hyok, in 2018. [doj] That is an accusation, not a conviction. North Korea
+  said that the crimes listed in the charges had "nothing to do with us". [abc] A Philippine
+  court convicted a bank manager, Maia Santos-Deguito, of money laundering in 2019. [phdoj]
+chapters: [who-attacks-and-why, phishing, how-an-attack-unfolds]
+sources:
+  - id: doj
+    title: 'North Korean Regime-Backed Programmer Charged With Conspiracy to Conduct Multiple Cyber Attacks and Intrusions'
+    publisher: 'US Department of Justice'
+    date: '2018-09-06'
+    url: https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and
+    accessed: '2026-12-29'
+    kind: primary
+  - id: bbc
+    title: 'The Lazarus heist: How North Korea almost pulled off a billion-dollar hack'
+    publisher: 'BBC News'
+    date: '2021-06-20'
+    url: https://www.bbc.com/news/stories-57520169
+    accessed: '2026-12-29'
+    kind: news
+  - id: isaca
+    title: "SWIFT's Customer Security Program: Lessons for the Cybersecurity Community"
+    publisher: 'ISACA Journal'
+    date: '2022-01-20'
+    url: https://www.isaca.org/resources/isaca-journal/issues/2022/volume-1/swifts-customer-security-program-lessons-for-the-cybersecurity-community
+    accessed: '2026-12-29'
+    kind: reference
+  - id: reuters
+    title: 'Bangladesh bank says hackers tried to steal $951 million'
+    publisher: 'Reuters'
+    date: '2016-03-13'
+    url: https://www.reuters.com/article/technology/bangladesh-bank-says-hackers-tried-to-steal-951-million-idUSKCN0WF0II
+    accessed: '2026-12-29'
+    kind: news
+  - id: abc
+    title: 'North Korea says Sony, WannaCry hack charges are a smear campaign'
+    publisher: 'ABC News (Australia)'
+    date: '2018-09-14'
+    url: https://www.abc.net.au/news/2018-09-14/north-korea-says-man-accused-of-sony-hack-does-not-exist/10247478
+    accessed: '2026-12-29'
+    kind: news
+  - id: phdoj
+    title: 'DOJ secures conviction of ex-RCBC manager in $81M Bangladesh bank heist'
+    publisher: 'Department of Justice, Philippines'
+    date: '2019-01-15'
+    url: https://www.doj.gov.ph/news_article.html?newsid=TO8wHUHsOW0b5wdWCFFWt-p9GupChERu2pNEVrDF4uM
+    accessed: '2026-12-29'
+    kind: primary

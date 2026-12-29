@@ -1,0 +1,61 @@
+name: 'Pegasus spyware'
+date: '2016-08-10'
+dateLabel: 'Found in August 2016'
+kinds: [espionage]
+target: 'Phones of activists, journalists, officials and other people of interest to governments'
+what: >-
+  Pegasus is a product that the Israeli company NSO Group sells to governments. In August 2016
+  the activist Ahmed Mansoor, in the United Arab Emirates, received text messages with a link.
+  He sent them to researchers at Citizen Lab. One click would have used three unknown flaws to
+  take over his iPhone, including its microphone, camera and messages. [citizenlab]
+showed: >-
+  It gave the public a close look at spyware sold as a finished product. A state no longer had
+  to develop such tools itself. Apple repaired the flaws about ten days after the report.
+  [citizenlab] In 2021 the US put NSO on a trade blacklist. [commerce]
+impact: >-
+  The total number of victims is not known. WhatsApp sued NSO in 2019 over attacks on 1,400 of
+  its users. It said that more than 100 of them were rights defenders, journalists and other
+  members of civil society. [techcrunch]
+attribution: >-
+  Citizen Lab saw signs that the UAE government was the likely operator against Mansoor.
+  [citizenlab] NSO says that it sells only to state agencies against terrorism and serious
+  crime. It says that it does not run Pegasus, and has ended contracts over misuse. [nso] In a
+  civil case a US court held NSO liable for the WhatsApp attacks. A jury awarded $167.7 million,
+  which the judge cut to $4.4 million in 2025. [court]
+chapters: [spyware, zero-days, who-attacks-and-why]
+sources:
+  - id: citizenlab
+    title: "The Million Dollar Dissident: NSO Group's iPhone Zero-Days Used Against a UAE Human Rights Defender"
+    publisher: 'Citizen Lab'
+    date: '2016-08-24'
+    url: https://citizenlab.ca/research/million-dollar-dissident-iphone-zero-day-nso-group-uae
+    accessed: '2026-12-29'
+    kind: research
+  - id: commerce
+    title: 'Commerce Adds NSO Group and Other Foreign Companies to Entity List for Malicious Cyber Activities'
+    publisher: 'US Department of Commerce'
+    date: '2021-11'
+    url: https://www.commerce.gov/news/press-releases/2021/11/commerce-adds-nso-group-and-other-foreign-companies-entity-list
+    accessed: '2026-12-29'
+    kind: primary
+  - id: techcrunch
+    title: 'WhatsApp scores historic victory against NSO Group in long-running spyware hacking case'
+    publisher: 'TechCrunch'
+    date: '2024-12-23'
+    url: https://techcrunch.com/2024/12/23/whatsapp-scores-historic-victory-against-nso-group-in-long-running-spyware-hacking-case
+    accessed: '2026-12-29'
+    kind: news
+  - id: nso
+    title: 'The Facts About NSO'
+    publisher: 'NSO Group'
+    date: '2022-12-15'
+    url: https://www.nsogroup.com/Newses/the-facts-about-nso
+    accessed: '2026-12-29'
+    kind: primary
+  - id: court
+    title: 'Final Judgment, WhatsApp LLC v. NSO Group Technologies Limited'
+    publisher: 'US District Court for the Northern District of California'
+    date: '2025-11-12'
+    url: https://www.govinfo.gov/content/pkg/USCOURTS-cand-4_19-cv-07123/pdf/USCOURTS-cand-4_19-cv-07123-44.pdf
+    accessed: '2026-12-29'
+    kind: primary
