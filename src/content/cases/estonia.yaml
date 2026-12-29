@@ -1,0 +1,54 @@
+name: 'Cyber attacks on Estonia'
+date: '2007-04-27'
+dateLabel: '27 April to 18 May 2007'
+kinds: [ddos]
+target: 'Government, banks and media in Estonia'
+what: >-
+  Estonia moved a Soviet war memorial out of the centre of Tallinn, and riots followed. Then its
+  websites were flooded with traffic. [bbc] At first people followed simple instructions posted
+  on Russian-language forums. [ottis] Later waves used hijacked computers. [icds]
+showed: >-
+  A whole country's online services became the target of a political quarrel. NATO reviewed its
+  cyber defences after the attacks and adopted a policy in early 2008. A cyber defence centre
+  opened in Tallinn that May. [nato]
+impact: >-
+  The attacks lasted 22 days. At their peak they shut down 58 websites. The largest bank's site
+  was out of reach for 90 minutes on 9 May and two hours the next day. One wave used about
+  85,000 hijacked computers. Energy and transport systems were not attacked. [icds]
+attribution: >-
+  Estonia accused the Russian government. The Kremlin called this "completely untrue". [bbc]
+  Rain Ottis, an analyst at the NATO-linked centre, found a Russian information operation
+  plausible but not proven. He knew of no direct part played by the state, and noted that Russia
+  did not help the Estonian investigation. [ottis] A 20-year-old student in Estonia, Dmitri
+  Galushkevich, was fined for blocking the site of the prime minister's party. He admitted it
+  and called it a protest. [bbc] In January 2008 he was still the only person convicted. [ottis]
+chapters: [ddos, botnet, who-attacks-and-why]
+sources:
+  - id: bbc
+    title: "Estonia fines man for 'cyber war'"
+    publisher: 'BBC News'
+    date: '2008-01-25'
+    url: http://news.bbc.co.uk/2/hi/technology/7208511.stm
+    accessed: '2026-12-29'
+    kind: news
+  - id: ottis
+    title: 'Analysis of the 2007 Cyber Attacks Against Estonia from the Information Warfare Perspective'
+    publisher: 'Cooperative Cyber Defence Centre of Excellence'
+    date: '2008'
+    url: https://ccdcoe.org/uploads/2018/10/Ottis2008_AnalysisOf2007FromTheInformationWarfarePerspective.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: icds
+    title: 'The Bronze Soldier Crisis of 2007'
+    publisher: 'International Centre for Defence and Security'
+    date: '2020-08'
+    url: https://icds.ee/wp-content/uploads/2020/08/ICDS_Report_The_Bronze_Soldier_Crises_of_2007_Juurvee_Mattiisen_August_2020.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: nato
+    title: 'NATO opens new centre of excellence on cyber defence'
+    publisher: 'NATO'
+    date: '2008-05-14'
+    url: https://www.nato.int/cps/en/natohq/news_7266.htm
+    accessed: '2026-12-29'
+    kind: primary

@@ -1,0 +1,62 @@
+name: 'Heartbleed'
+date: '2014-04-07'
+dateLabel: 'Made public on 7 April 2014'
+kinds: [software-flaw]
+target: 'Websites and devices that used OpenSSL'
+what: >-
+  Heartbleed is a flaw, not an attack by one group. OpenSSL is free software that encrypts
+  connections for many websites. One of its functions sent back a short message to show that a
+  connection was alive. It believed the sender about how long the message was, and did not
+  check. [study] A false length made the server return up to 64 kilobytes of whatever lay next
+  to it in memory. [openssl] That could include passwords and keys.
+showed: >-
+  Many websites shared one piece of free software, and so they shared its mistake. The flaw
+  helped to bring about a joint fund for software of this kind. It paid for two full-time
+  OpenSSL developers and a security audit. [fund]
+impact: >-
+  Researchers estimated that 24 to 55% of popular encrypted websites were open to it at first.
+  [study] The Canadian tax agency said that data about some 900 people was taken. [reuters]
+attribution: >-
+  Nobody is accused of planting the flaw in the sources used here. Google and the Finnish firm
+  Codenomicon each found it independently. The researchers saw no use of it before it was made
+  public, in the limited traffic that they could check. Attempts began within a day. [study] In
+  the Canadian case the student Stephen Solis-Reyes pleaded guilty in 2016. He received an
+  18-month conditional sentence, with no time in prison. He said that he had meant to test the
+  system and not to steal or sell data. [solis]
+chapters: [software-flaws, weakness-exploit-payload-patch, how-computers-talk]
+sources:
+  - id: study
+    title: 'The Matter of Heartbleed'
+    publisher: 'University of Michigan and others'
+    date: '2014-11'
+    url: https://jhalderm.com/pub/papers/heartbleed-imc14.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: openssl
+    title: 'OpenSSL Security Advisory: TLS heartbeat read overrun (CVE-2014-0160)'
+    publisher: 'OpenSSL'
+    date: '2014-04-07'
+    url: https://openssl-library.org/news/secadv/20140407.txt
+    accessed: '2026-12-29'
+    kind: primary
+  - id: fund
+    title: 'OpenSSL, OpenSSH, NTP Get Funding From Core Infrastructure Initiative'
+    publisher: 'SecurityWeek'
+    date: '2014-05-30'
+    url: https://www.securityweek.com/openssl-openssh-ntp-get-funding-core-infrastructure-initiative/amp/
+    accessed: '2026-12-29'
+    kind: news
+  - id: reuters
+    title: "'Heartbleed' blamed in attack on Canada tax agency, more expected"
+    publisher: 'Reuters'
+    date: '2014-04-14'
+    url: https://www.reuters.com/article/technology/heartbleed-blamed-in-attack-on-canada-tax-agency-more-expected-idUSKBN0D00LC
+    accessed: '2026-12-29'
+    kind: news
+  - id: solis
+    title: 'Heartbleed Bug Culprit Stephen Solis-Reyes dodges prison time for cyber attack'
+    publisher: 'Insurance Business Canada'
+    date: '2016-05-10'
+    url: https://www.insurancebusinessmag.com/ca/news/cyber/heartbleed-bug-culprit-stephen-solisreyes-dodges-prison-time-for-cyber-attack-47896.aspx
+    accessed: '2026-12-29'
+    kind: news

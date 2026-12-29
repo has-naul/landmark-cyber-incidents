@@ -1,0 +1,82 @@
+name: 'US Office of Personnel Management'
+date: '2015-06-04'
+dateLabel: 'Made public on 4 June 2015'
+kinds: [espionage, data-theft]
+target: "The US government's personnel office (OPM)"
+what: >-
+  An attacker logged in with the details of a contractor in May 2014, while the office was busy
+  watching another intruder. Staff removed the first one and missed the second. He took
+  background checks that summer, personnel files in December and fingerprints in 2015. [krebs]
+showed: >-
+  Background checks hold what people tell the state in confidence, such as debts, health and
+  family. [notice] Nobody can change a fingerprint. A report by the majority in a House
+  committee called the theft preventable, and said that warnings had been ignored. [house] A
+  second check at login, introduced in early 2015, would have shut the intruder out. [krebs] The
+  office rejected much of the report. [cbs]
+impact: >-
+  The office counted 21.5 million people in the background files and 4.2 million in the
+  personnel files. With the overlap removed, that is 22.1 million. [notice] The number of stolen
+  fingerprints was first given as 1.1 million and later as 5.6 million. [reuters]
+attribution: >-
+  In 2015 the US intelligence chief called China "the leading suspect". [nbc] China said that it
+  was a crime and not the work of the state. [voa] The sources used here report no charges for
+  the theft itself. A Chinese man, Yu Pingan, pleaded guilty to conspiracy over malware that has
+  been linked to this attack. He was not accused of taking part in it. [yu]
+chapters: [credential-theft, data-theft-and-extortion, who-attacks-and-why]
+sources:
+  - id: krebs
+    title: 'Congressional Report Slams OPM on Data Breach'
+    publisher: 'Krebs on Security'
+    date: '2016-09-07'
+    url: https://krebsonsecurity.com/2016/09/congressional-report-slams-opm-on-data-breach/
+    accessed: '2026-12-29'
+    kind: news
+  - id: notice
+    title: 'ISOO Notice 2015-04: Update on Recent Cyber Incidents at OPM'
+    publisher: 'US National Archives'
+    date: '2015-07-10'
+    url: https://www.archives.gov/files/isoo/notices/notice-2015-04.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: house
+    title: 'The OPM Data Breach: How the Government Jeopardized Our National Security for More than a Generation'
+    publisher: 'US House Committee on Oversight and Government Reform'
+    date: '2016-09-07'
+    url: https://oversight.house.gov/report/opm-data-breach-government-jeopardized-national-security-generation
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cbs
+    title: 'Report slams government agency for missed opportunities before hack'
+    publisher: 'CBS News and AP'
+    date: '2016-09-07'
+    url: https://www.cbsnews.com/news/opm-government-hack-missed-opportunities-report-says
+    accessed: '2026-12-29'
+    kind: news
+  - id: reuters
+    title: '5.6 million fingerprints stolen in U.S. personnel data hack: government'
+    publisher: 'Reuters'
+    date: '2015-09-23'
+    url: https://www.reuters.com/article/technology/56-million-fingerprints-stolen-in-us-personnel-data-hack-government-idUSKCN0RN1V8
+    accessed: '2026-12-29'
+    kind: news
+  - id: nbc
+    title: "China Is 'Leading Suspect' in OPM Hacks, Says Intelligence Chief James Clapper"
+    publisher: 'NBC News'
+    date: '2015-06-25'
+    url: https://www.nbcnews.com/tech/security/clapper-china-leading-suspect-opm-hack-n381881
+    accessed: '2026-12-29'
+    kind: news
+  - id: voa
+    title: 'China Confirms OPM Hack, Says Criminal in Origin'
+    publisher: 'Voice of America'
+    date: '2015-12-03'
+    url: https://www.voanews.com/a/us-china-outline-joint-methods-in-fighting-cybercrime/3085732.html
+    accessed: '2026-12-29'
+    kind: news
+  - id: yu
+    title: 'Malware Broker Behind U.S. Hacks is Now Teaching Computer Skills in China'
+    publisher: 'Reuters, via Claims Journal'
+    date: '2019-12-27'
+    url: https://www.claimsjournal.com/news/national/2019/12/27/294727.htm
+    accessed: '2026-12-29'
+    kind: news

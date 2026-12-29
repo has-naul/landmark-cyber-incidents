@@ -1,0 +1,62 @@
+name: 'Conficker'
+date: '2008-11'
+dateLabel: 'Found in November 2008'
+kinds: [worm]
+target: 'Windows computers worldwide'
+what: >-
+  Conficker used a flaw in Windows for which Microsoft had released a repair only weeks before.
+  A second version also travelled on USB sticks. [cwg] It tried lists of weak passwords as well.
+  [ms] Every day the infected machines looked for orders at 250 web addresses that the worm
+  worked out by itself. [cwg]
+showed: >-
+  Rival companies, researchers and domain registries joined forces to block those addresses
+  before the author could use them. The author answered with a version that chose from 50,000
+  addresses a day. The group kept him from using the worm for major harm, but it could not clean
+  the infected machines. [cwg]
+impact: >-
+  The counts differ widely. The Conficker Working Group reported between five and 13 million
+  infected computers after one year. An estimate by F-Secure for the peak was 15 million. [cwg]
+  SRI International counted active machines in early 2009 and found fewer than four million. It
+  thought that press figures were too high. [sri]
+attribution: >-
+  No author has been publicly identified in the sources used here. In 2011 Ukraine's security
+  service said that a gang had used Conficker to sell fake antivirus software. The FBI's own
+  statements on that case did not mention the worm. [krebs] Microsoft offered $250,000 for
+  information that led to a conviction. [cwg] Ten years later F-Secure believed that nobody had
+  collected it. [fsecure]
+chapters: [worm, botnet, password-attacks]
+sources:
+  - id: cwg
+    title: 'Conficker Working Group: Lessons Learned'
+    publisher: 'Conficker Working Group'
+    date: '2010-06-17'
+    url: https://www.fbiic.gov/public/2011/jan/conficker_working_group_lessons_learned_17_June_2010_final.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ms
+    title: 'Microsoft Security Intelligence Report, volume 6'
+    publisher: 'Microsoft'
+    date: '2009-04'
+    url: https://download.microsoft.com/download/A/1/0/A100794F-D763-450A-97DA-3FF0DDEB5A60/Microsoft%20Security%20Intelligence%20Report%20volume%206%20(July%20through%20December%202008).pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: sri
+    title: 'An Analysis of Conficker'
+    publisher: 'SRI International'
+    date: '2009'
+    url: https://www.csl.sri.com/users/vinod/papers/Conficker
+    accessed: '2026-12-29'
+    kind: research
+  - id: krebs
+    title: '$72M Scareware Ring Used Conficker Worm'
+    publisher: 'Krebs on Security'
+    date: '2011-06-23'
+    url: https://krebsonsecurity.com/2011/06/72m-scareware-ring-used-conficker-worm
+    accessed: '2026-12-29'
+    kind: news
+  - id: fsecure
+    title: "What we've learned from 10 years of the Conficker mystery"
+    publisher: 'F-Secure'
+    url: https://blog.f-secure.com/what-weve-learned-from-10-years-of-the-conficker-mystery
+    accessed: '2026-12-29'
+    kind: research

@@ -1,0 +1,69 @@
+name: 'DigiNotar'
+date: '2011-06'
+dateLabel: 'June to August 2011'
+kinds: [espionage, supply-chain]
+target: 'A Dutch company that issued security certificates'
+what: >-
+  DigiNotar issued certificates, the digital papers that prove to a browser that a website is
+  real. An intruder came in through outdated web server software and reached all eight servers
+  that issued them. [foxit] The intruder made false ones, including one for every Google
+  address. With it someone could pose as Google and read the traffic of users in Iran. [foxit]
+showed: >-
+  A browser trusts many issuers equally, so the weakest one sets the level of safety for all.
+  [enisa] DigiNotar had noticed the break-in by 19 July but did not tell the browser makers.
+  [foxit] [mozilla] Mozilla removed it from the issuers that its browser trusts. [mozilla] The
+  company was declared bankrupt on 20 September. [vasco]
+impact: >-
+  Investigators at Fox-IT found 531 false certificates, and could not rule out more. About
+  300,000 internet addresses, almost all in Iran, met the false Google certificate. [foxit] The
+  EU agency ENISA warned that this count is only an indication of the number of victims. [enisa]
+attribution: >-
+  Fox-IT left the question of who did it open. It found a Persian signature that had also
+  appeared in an earlier break-in at the company Comodo. [interim] A man who said that he was
+  Iranian claimed the attack and told Dutch television that he had acted alone. The broadcaster
+  could not be certain that it was him. [dutch] The sources used here name no suspect and report
+  no charges.
+chapters: [supply-chain, proving-who-you-are, how-computers-talk]
+sources:
+  - id: foxit
+    title: 'Black Tulip: Report of the investigation into the DigiNotar Certificate Authority breach'
+    publisher: 'Fox-IT'
+    date: '2012-08-13'
+    url: https://zoek.officielebekendmakingen.nl/blg-191225.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: enisa
+    title: 'Operation Black Tulip: Certificate authorities lose authority'
+    publisher: 'ENISA'
+    date: '2011-12'
+    url: https://www.enisa.europa.eu/sites/default/files/all_files/Operation_Black_Tulip_v2.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: mozilla
+    title: 'DigiNotar Removal Follow Up'
+    publisher: 'Mozilla'
+    date: '2011-09-02'
+    url: https://blog.mozilla.org/security/2011/09/02/diginotar-removal-follow-up
+    accessed: '2026-12-29'
+    kind: primary
+  - id: vasco
+    title: 'Form 8-K: bankruptcy of DigiNotar B.V.'
+    publisher: 'VASCO Data Security International'
+    date: '2011-09-20'
+    url: https://www.sec.gov/Archives/edgar/data/1044777/000119312511251822/d234320d8k.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: interim
+    title: 'DigiNotar Certificate Authority breach: interim report'
+    publisher: 'Fox-IT, via the US Securities and Exchange Commission'
+    date: '2011-09-05'
+    url: https://www.sec.gov/Archives/edgar/data/1044777/000119312511241796/dex992.htm
+    accessed: '2026-12-29'
+    kind: research
+  - id: dutch
+    title: 'Iranian claiming to be Diginotar hacker says he acted alone'
+    publisher: 'DutchNews.nl'
+    date: '2011-09-09'
+    url: https://www.dutchnews.nl/2011/09/iranian_claiming_to_be_diginot/
+    accessed: '2026-12-29'
+    kind: news

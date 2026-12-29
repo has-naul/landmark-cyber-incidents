@@ -1,0 +1,81 @@
+name: 'Snowden disclosures'
+date: '2013-06-05'
+dateLabel: 'First published on 5 June 2013'
+kinds: [data-theft]
+target: 'The US National Security Agency (NSA)'
+what: >-
+  This was a disclosure by an insider, not a break-in from outside. Edward Snowden worked at an
+  NSA site in Hawaii for the contractor Booz Allen Hamilton. He copied secret documents and gave
+  them to journalists. The first article, in The Guardian, showed a secret court order that made
+  the company Verizon hand over records of its customers' calls. [archive]
+showed: >-
+  The public learned how large the surveillance was. A US oversight board found in 2014 that the
+  law did not allow the mass collection of call records. Congress ended it with the USA Freedom
+  Act of 2015. [pclob] In 2020 an appeal court also ruled that it had broken the law. [court]
+impact: >-
+  The House Intelligence Committee says that he removed more than 1.5 million documents. It says
+  that most had nothing to do with privacy, and that dealing with the damage will cost billions.
+  [house] His lawyer called the number "nonsensical". [intercept]
+attribution: >-
+  Who did it is not in dispute, because Snowden named himself. He said that he wanted "to reveal
+  criminality". [npr] The US charged him in June 2013 with theft and with two counts of giving
+  away secrets. [doj] He left Hong Kong for Russia, which made him a citizen in 2022. The
+  sources used here report no trial. [citizen]
+chapters: [who-attacks-and-why, data-theft-and-extortion]
+sources:
+  - id: archive
+    title: 'The Snowden Affair'
+    publisher: 'National Security Archive'
+    date: '2013'
+    url: https://nsarchive2.gwu.edu/NSAEBB/NSAEBB436
+    accessed: '2026-12-29'
+    kind: research
+  - id: pclob
+    title: "Report on the Government's Use of the Call Detail Records Program Under the USA Freedom Act"
+    publisher: 'US Privacy and Civil Liberties Oversight Board'
+    date: '2020-02'
+    url: https://documents.pclob.gov/prod/Documents/OversightReport/87c7e900-6162-4274-8f3a-d15e3ab9c2e4/PCLOB%20USA%20Freedom%20Act%20Report%20(Unclassified).pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: court
+    title: 'United States v. Moalin, No. 13-50572'
+    publisher: 'US Court of Appeals, Ninth Circuit'
+    date: '2020-09-02'
+    url: https://cdn.ca9.uscourts.gov/datastore/opinions/2020/09/02/13-50572.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: house
+    title: 'Review of the Unauthorized Disclosures of Former National Security Agency Contractor Edward Snowden (executive summary)'
+    publisher: 'US House Permanent Select Committee on Intelligence'
+    date: '2016-09-15'
+    url: https://intelligence.house.gov/uploadedfiles/hpsci_snowden_review_-_unclass_summary_-_final.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: intercept
+    title: 'House Intel Panel Blasts Snowden in New Report One Day Before Movie Release'
+    publisher: 'The Intercept'
+    date: '2016-09-15'
+    url: https://theintercept.com/2016/09/15/house-intel-panel-blasts-snowden-in-new-report-one-day-before-movie-release/
+    accessed: '2026-12-29'
+    kind: news
+  - id: npr
+    title: "NSA Leaker: 'I'm Neither Traitor Nor Hero. I'm An American'"
+    publisher: 'NPR'
+    date: '2013-06-12'
+    url: https://www.npr.org/sections/thetwo-way/2013/06/12/190977487/nsa-leaker-im-neither-traitor-nor-hero-im-an-american
+    accessed: '2026-12-29'
+    kind: news
+  - id: doj
+    title: "Justice Department Statement on the Request to Hong Kong for Edward Snowden's Provisional Arrest"
+    publisher: 'US Department of Justice'
+    date: '2013'
+    url: https://www.justice.gov/archives/opa/pr/justice-department-statement-request-hong-kong-edward-snowden-s-provisional-arrest
+    accessed: '2026-12-29'
+    kind: primary
+  - id: citizen
+    title: 'Putin grants Russian citizenship to Edward Snowden'
+    publisher: 'NPR'
+    date: '2022-09-26'
+    url: https://www.npr.org/2022/09/26/1125109303/putin-edward-snowden-russian-citizenship
+    accessed: '2026-12-29'
+    kind: news

@@ -1,0 +1,53 @@
+name: 'Ukraine power grid'
+date: '2015-12-23'
+dateLabel: '23 December 2015'
+kinds: [sabotage]
+target: 'Three regional electricity companies in Ukraine'
+what: >-
+  Emails with infected attachments had opened the office networks months before. The attackers
+  stole logins there and used them to reach the control systems. The remote access appears to
+  have had no second check. Then they opened the breakers of the substations from afar. They
+  also damaged equipment, wiped computers and flooded the call centre, so that customers could
+  not report the outage. [sans]
+showed: >-
+  The analysts call it the first publicly acknowledged cyber attack to cause a power cut. Staff
+  got the power back by switching to manual control. [sans] The attack did not depend on one
+  clever flaw. It joined several simple steps over months. [sans]
+impact: >-
+  About 225,000 customers of three companies lost power. [cisa] [sans] The outage lasted several
+  hours. [sans] US investigators later found the companies still working under limits. [cisa]
+attribution: >-
+  The US government attributes the attack to Russian state actors. [cisa] In 2020 a US grand
+  jury charged six officers of the Russian military intelligence service GRU with this and other
+  attacks. They are presumed innocent unless proven guilty. [doj] The Kremlin called the charges
+  "Russophobia" and said that Russian services had never carried out such attacks. [sw]
+chapters: [phishing, credential-theft, lateral-movement, wiper]
+sources:
+  - id: sans
+    title: 'Analysis of the Cyber Attack on the Ukrainian Power Grid'
+    publisher: 'E-ISAC and SANS'
+    date: '2016-03-18'
+    url: https://assets.contentstack.io/v3/assets/blt36c2e63521272fdc/blt6a77276749b76a40/607f235992f0063e5c070fff/E-ISAC_SANS_Ukraine_DUC_5%5b73%5d.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: cisa
+    title: 'Cyber-Attack Against Ukrainian Critical Infrastructure'
+    publisher: 'CISA'
+    date: '2021-07-20'
+    url: https://www.cisa.gov/uscert/ics/alerts/IR-ALERT-H-16-056-01
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: 'Six Russian GRU Officers Charged in Connection with Worldwide Deployment of Destructive Malware and Other Disruptive Actions in Cyberspace'
+    publisher: 'US Department of Justice'
+    date: '2020-10-19'
+    url: https://www.justice.gov/archives/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and
+    accessed: '2026-12-29'
+    kind: primary
+  - id: sw
+    title: "Russia Dismisses Hacking Allegations as 'Russophobia'"
+    publisher: 'AFP, via SecurityWeek'
+    date: '2020-10-21'
+    url: https://www.securityweek.com/russia-dismisses-hacking-allegations-russophobia
+    accessed: '2026-12-29'
+    kind: news

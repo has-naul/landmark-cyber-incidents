@@ -1,0 +1,55 @@
+name: 'ILOVEYOU'
+date: '2000-05-04'
+dateLabel: '4 May 2000'
+kinds: [worm, virus]
+target: 'Windows users with Microsoft Outlook'
+what: >-
+  An email with the subject "ILOVEYOU" carried an attachment that looked like a love letter in a
+  text file. It was a small program. Anyone who opened it sent a copy to everyone in their own
+  address book. [gao] The program also replaced picture, video and music files with copies of
+  itself, and tried to install a tool that stole passwords. [gao]
+showed: >-
+  The way in was curiosity, and the letter came from someone the reader knew. It also exposed a
+  gap in the law. The Philippines had no law against spreading a virus until the president
+  signed one in June 2000, and it could not be applied to earlier acts. [cbc]
+impact: >-
+  By the evening of the first day the CERT Coordination Center had reports covering more than
+  420,000 machines. [gao] A figure of 45 million infected machines is often repeated, and the
+  BBC calls it "reportedly". [bbc] Early damage estimates ran from $100 million to over $10
+  billion. US auditors said that they had no basis for a total. [gao]
+attribution: >-
+  Investigators traced the program to Onel de Guzman, a former student in Manila. He was charged
+  with theft and other older offences in June 2000. Prosecutors dropped the charges in August.
+  [fbi] [cbc] At the time he said that he might have released it by accident. [cbc] In 2020 he
+  told a reporter that he had written it to steal passwords for internet access, and that he
+  regretted the damage. No one was ever prosecuted, the BBC writes. [bbc]
+chapters: [virus, worm, phishing]
+sources:
+  - id: gao
+    title: 'Critical Infrastructure Protection: "ILOVEYOU" Computer Virus Highlights Need for Improved Alert and Coordination Capabilities'
+    publisher: 'US General Accounting Office'
+    date: '2000-05-18'
+    url: https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-00-181/html/GAOREPORTS-T-AIMD-00-181.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cbc
+    title: 'Charges dropped against Love Bug suspect'
+    publisher: 'CBC News'
+    date: '2000-08-21'
+    url: https://www.cbc.ca/news/science/charges-dropped-against-love-bug-suspect-1.249412
+    accessed: '2026-12-29'
+    kind: news
+  - id: bbc
+    title: "Love Bug's creator tracked down to repair shop in Manila"
+    publisher: 'BBC News'
+    date: '2020-05-03'
+    url: https://www.bbc.co.uk/news/technology-52458765
+    accessed: '2026-12-29'
+    kind: news
+  - id: fbi
+    title: 'Cyber Security (testimony)'
+    publisher: 'FBI'
+    date: '2001-08-29'
+    url: https://archives.fbi.gov/archives/news/testimony/cyber-security
+    accessed: '2026-12-29'
+    kind: primary

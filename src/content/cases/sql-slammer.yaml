@@ -1,0 +1,48 @@
+name: 'SQL Slammer'
+date: '2003-01-25'
+dateLabel: '25 January 2003'
+kinds: [worm]
+target: "Servers running Microsoft's database software"
+what: >-
+  Slammer used a flaw in Microsoft SQL Server 2000. The whole worm fitted into one network
+  packet of 404 bytes. An infected server sent copies to random addresses as fast as its
+  connection allowed, without waiting for answers. [caida] It lived only in memory, so shutting
+  the server down removed it. [nrc]
+showed: >-
+  It showed that a worm can finish before anyone reacts. The researchers who measured it wrote
+  that its speed ruled out any human response. [caida] The defence had to be in place already,
+  and Microsoft had published the repair six months earlier. [nrc] The infected nuclear plant
+  had a firewall that would have stopped the worm. It came in through a contractor's line that
+  went around it. [nrc]
+impact: >-
+  At least 75,000 machines were infected, more than 90% of them within 10 minutes. The worm
+  carried no harmful instructions, but its traffic blocked networks. Flights were cancelled and
+  cash machines failed. [caida] At the Davis-Besse nuclear plant in Ohio a safety display was
+  down for almost five hours. The controls of the plant were not affected. [nrc]
+attribution: >-
+  The author is unknown. David Litchfield, who found the flaw, wrote in 2010 that the person had
+  never been caught. He said that the worm was built on demonstration code he had shown himself,
+  and guessed from its style that more than one person wrote it. [litchfield]
+chapters: [worm, software-flaws, weakness-exploit-payload-patch]
+sources:
+  - id: caida
+    title: 'Inside the Slammer Worm'
+    publisher: 'CAIDA'
+    date: '2003'
+    url: https://www.caida.org/catalog/papers/2003_sapphire2/sapphire/
+    accessed: '2026-12-29'
+    kind: research
+  - id: nrc
+    title: 'Information Notice 2003-14: Potential Vulnerability of Plant Computer Network to Worm Infection'
+    publisher: 'US Nuclear Regulatory Commission'
+    date: '2003-08-29'
+    url: https://www.nrc.gov/docs/ML0324/ML032410430.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: litchfield
+    title: 'The Inside Story of SQL Slammer'
+    publisher: 'Threatpost'
+    date: '2010-10-20'
+    url: https://threatpost.com/inside-story-sql-slammer-102010
+    accessed: '2026-12-29'
+    kind: research

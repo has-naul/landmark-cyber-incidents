@@ -1,0 +1,56 @@
+name: 'Stuxnet'
+date: '2010-06-17'
+dateLabel: 'Found in June 2010'
+kinds: [worm, sabotage]
+target: 'The uranium enrichment plant at Natanz, Iran'
+what: >-
+  Stuxnet spread through Windows networks and on USB sticks, looking for computers that program
+  industrial controllers. It then changed the controllers and hid the changes from the
+  operators. [symantec] Its settings match the speeds of the centrifuges at Natanz, which it
+  drove too fast and then almost to a stop. [isis]
+showed: >-
+  It is a leading example of software built to break machines. Symantec found that it was the
+  first malware to use four unknown flaws at once and to hide code inside industrial
+  controllers. [symantec] The plant's controls were not connected to the internet, so being
+  offline was not enough. A USB stick could carry the worm across. [isis]
+impact: >-
+  Symantec counted about 100,000 infected machines by September 2010, about 60% of them in Iran.
+  [symantec] The Institute for Science and International Security linked it to about 1,000
+  centrifuges that Iran replaced around the start of 2010. It called the exact effect hard to
+  assess. Iran's president admitted problems with "a limited number". [isis]
+attribution: >-
+  In 2012 The New York Times reported that the United States and Israel had built it, under the
+  code name Olympic Games. [nyt] The account rested on officials who would not be named, and no
+  current US official would speak on the record. [nbc] Symantec itself warned against
+  conclusions from hints in the code. [symantec] The sources used here report no charges over
+  the attack.
+chapters: [worm, zero-days, rootkit, who-attacks-and-why]
+sources:
+  - id: symantec
+    title: 'W32.Stuxnet Dossier'
+    publisher: 'Symantec (now Broadcom)'
+    date: '2011'
+    url: https://docs.broadcom.com/doc/security-response-w32-stuxnet-dossier-11-en
+    accessed: '2026-12-29'
+    kind: research
+  - id: isis
+    title: 'Did Stuxnet Take Out 1,000 Centrifuges at the Natanz Enrichment Plant?'
+    publisher: 'Institute for Science and International Security'
+    date: '2010-12-22'
+    url: https://isis-online.org/isis-reports/did-stuxnet-take-out-1000-centrifuges-at-the-natanz-enrichment-plant
+    accessed: '2026-12-29'
+    kind: research
+  - id: nyt
+    title: 'Obama Order Sped Up Wave of Cyberattacks Against Iran'
+    publisher: 'The New York Times'
+    date: '2012-06-01'
+    url: http://www.nytimes.com/2012/06/01/world/middleeast/obama-ordered-wave-of-cyberattacks-against-iran.html
+    accessed: '2026-12-29'
+    kind: news
+  - id: nbc
+    title: 'Obama, Bush Behind Stuxnet Worm, Report Says'
+    publisher: 'NBC News'
+    date: '2012-06'
+    url: https://www.nbcnews.com/news/amp/wbna47647550
+    accessed: '2026-12-29'
+    kind: news
