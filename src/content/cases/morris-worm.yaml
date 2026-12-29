@@ -1,0 +1,49 @@
+name: 'Morris Worm'
+date: '1988-11-02'
+dateLabel: '2 November 1988'
+kinds: [worm]
+target: 'Unix computers on the early internet'
+what: >-
+  A student released a program that copied itself from one computer to the next. It used a hole
+  in the mail system, a bug in the "finger" program that looked up users, and guessed passwords.
+  [fbi] [court] It asked each machine if a copy was already running, but it still infected the
+  same machines far more often than its author expected. [court] The copies took up so much
+  computing time that machines stopped working. [gao]
+showed: >-
+  The internet had no one in charge of emergencies. Within weeks the US defence research agency
+  DARPA set up the first Computer Emergency Response Team, at Carnegie Mellon University. [gao]
+  The case also tested a new computer crime law from 1986. [fbi]
+impact: >-
+  The FBI gives an estimate of 6,000 of about 60,000 connected computers within 24 hours. [fbi]
+  The US General Accounting Office found that this figure was extrapolated from one university.
+  A Harvard researcher put the number at 1,000 to 3,000. [gao] No files were destroyed. [fbi]
+  Cleaning up cost each site between $200 and more than $53,000, according to the appeal court.
+  [court]
+attribution: >-
+  Robert Tappan Morris, a graduate student at Cornell, was convicted by a jury in 1990. He was
+  the first person convicted under the 1986 law. [fbi] He got three years of probation, 400
+  hours of community service and a fine of $10,050. He argued that the state had to prove that
+  he meant to cause harm. The appeal court disagreed. It described his goal as showing how weak
+  security was. [court]
+chapters: [worm, software-flaws, password-attacks]
+sources:
+  - id: fbi
+    title: 'Morris Worm'
+    publisher: 'FBI'
+    url: https://www.fbi.gov/history/famous-cases/morris-worm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: court
+    title: 'United States v. Robert Tappan Morris, 928 F.2d 504'
+    publisher: 'US Court of Appeals, Second Circuit'
+    date: '1991-03-07'
+    url: https://law.resource.org/pub/us/case/reporter/F2/928/928.F2d.504.90-1336.774.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: gao
+    title: 'Computer Security: Virus Highlights Need for Improved Internet Management'
+    publisher: 'US General Accounting Office'
+    date: '1989-06'
+    url: https://www.gao.gov/assets/imtec-89-57.pdf
+    accessed: '2026-12-29'
+    kind: primary

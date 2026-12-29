@@ -1,0 +1,69 @@
+name: 'Sony Pictures'
+date: '2014-11-24'
+dateLabel: '24 November 2014'
+kinds: [sabotage, data-theft]
+target: 'The film studio Sony Pictures Entertainment'
+what: >-
+  According to US investigators, the way in was probably an email to an employee with a link
+  disguised as an Adobe Flash file. The attackers stayed for about two months and copied films,
+  emails and personal data. Then they released a program that wiped computers, and staff saw a
+  message that said "Hacked By #GOP". [complaint]
+showed: >-
+  US prosecutors call the attack revenge for a film. "The Interview" is a comedy about killing
+  the leader of North Korea. [doj] The FBI blamed another state in public less than a month
+  after the attack. [fbi]
+impact: >-
+  Thousands of computers were made unusable, and the studio took its whole network offline.
+  [fbi] Personal data of nearly 50,000 current and former staff appeared online. [ap] Sony put
+  the cost of investigation and repair at $15 million for one quarter, and expected $35 million
+  for the financial year. [cw]
+attribution: >-
+  The FBI said in December 2014 that it had enough information to conclude that North Korea was
+  responsible. It cited similar code and shared servers, and kept part of its evidence secret.
+  [fbi] In 2018 the US charged Park Jin Hyok, a North Korean programmer. The department stresses
+  that he is presumed innocent. The sources used here report no trial. [doj] North Korea says
+  that it had nothing to do with the attack, and calls the charges a smear. [abc]
+chapters: [wiper, phishing, data-theft-and-extortion]
+sources:
+  - id: complaint
+    title: 'United States v. Park Jin Hyok, criminal complaint'
+    publisher: 'US District Court, Central District of California'
+    date: '2018'
+    url: https://www.justice.gov/d9/press-releases/attachments/2018/09/06/2018_09_06_park_complaint_unsealed_0.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: 'North Korean Regime-Backed Programmer Charged With Conspiracy to Conduct Multiple Cyber Attacks and Intrusions'
+    publisher: 'US Department of Justice'
+    date: '2018-09-06'
+    url: https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and
+    accessed: '2026-12-29'
+    kind: primary
+  - id: fbi
+    title: 'Update on Sony Investigation'
+    publisher: 'FBI'
+    date: '2014-12-19'
+    url: https://www.fbi.gov/news/press-releases/press-releases/update-on-sony-investigation
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ap
+    title: 'Timeline of the Sony Pictures Entertainment hack'
+    publisher: 'AP News'
+    date: '2014-12-18'
+    url: https://apnews.com/general-news-arts-and-entertainment-movies-61710d966ec94721881faa84dd05f57c
+    accessed: '2026-12-29'
+    kind: news
+  - id: cw
+    title: '2014 cyberattack to cost Sony $35M in IT repairs'
+    publisher: 'Computerworld'
+    date: '2015-02-04'
+    url: https://www.computerworld.com/article/2879480/2014-cyberattack-to-cost-sony-35m-in-it-repairs.html
+    accessed: '2026-12-29'
+    kind: news
+  - id: abc
+    title: 'North Korea says Sony, WannaCry hack charges are a smear campaign'
+    publisher: 'ABC News (Australia)'
+    date: '2018-09-14'
+    url: https://www.abc.net.au/news/2018-09-14/north-korea-says-man-accused-of-sony-hack-does-not-exist/10247478
+    accessed: '2026-12-29'
+    kind: news

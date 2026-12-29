@@ -1,0 +1,55 @@
+name: 'Shamoon at Saudi Aramco'
+date: '2012-08-15'
+dateLabel: '15 August 2012'
+kinds: [sabotage]
+target: 'The Saudi state oil company Aramco'
+what: >-
+  Shamoon destroyed data on office computers. It overwrote files and then the part of the disk
+  that a computer needs to start. [reuters] The New York Times reported that someone with
+  privileged access to the network released it. A timer set it off at 11:08 in the morning, and
+  it left the picture of a burning American flag. [nbc]
+showed: >-
+  Targeted attacks had mostly been about stealing. Symantec called such a destructive program
+  unusual for them. [reuters] The US defence secretary said that it was probably the most
+  destructive attack that business had seen. [toi]
+impact: >-
+  Aramco said that about 30,000 workstations were infected, and that all were back in service
+  within 11 days. Production of oil and gas ran on separate systems and went on. [reuters] The
+  New York Times put the share of office computers that lost their data at three quarters. The
+  company replaced tens of thousands of hard disks. [nbc]
+attribution: >-
+  A group that called itself the Cutting Sword of Justice claimed the attack. [reuters] US
+  intelligence officials told The New York Times that Iran was behind it, but offered no
+  specific evidence. [nbc] A secret NSA document from 2013, published later, also describes it
+  as an Iranian attack. [intercept] Iran denied any part in it and called the accusation
+  politically motivated. [toi] The sources used here report no charges.
+chapters: [wiper, who-attacks-and-why]
+sources:
+  - id: reuters
+    title: 'Saudi Aramco says most damage from computer attack fixed'
+    publisher: 'Reuters'
+    date: '2012-08-26'
+    url: https://www.reuters.com/article/technology/saudi-aramco-says-most-damage-from-computer-attack-fixed-idUSBRE87P0B0
+    accessed: '2026-12-29'
+    kind: news
+  - id: nbc
+    title: 'In cyberattack on Saudi firm, US sees Iran firing back'
+    publisher: 'The New York Times, via NBC News'
+    date: '2012-10'
+    url: https://www.nbcnews.com/id/wbna49528938
+    accessed: '2026-12-29'
+    kind: news
+  - id: toi
+    title: 'Iran denies role in Gulf cyberattacks'
+    publisher: 'AP, via The Times of Israel'
+    date: '2012-10-14'
+    url: https://www.timesofisrael.com/iran-denies-role-in-gulf-cyberattacks
+    accessed: '2026-12-29'
+    kind: news
+  - id: intercept
+    title: 'NSA Claims Iran Learned from Western Cyberattacks'
+    publisher: 'The Intercept'
+    date: '2015-02-10'
+    url: https://theintercept.com/2015/02/10/nsa-iran-developing-sophisticated-cyber-attacks-learning-attacks/
+    accessed: '2026-12-29'
+    kind: news

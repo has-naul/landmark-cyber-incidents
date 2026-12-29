@@ -1,0 +1,62 @@
+name: 'Target'
+date: '2013-11-27'
+dateLabel: '27 November to 15 December 2013'
+kinds: [data-theft]
+target: 'The US retail chain Target'
+what: >-
+  Attackers used a login that belonged to a small company that serviced heating and cooling for
+  Target. It was reportedly stolen with an email that carried malware. From there they moved
+  through the network to the tills. A program on the tills copied card data from memory, in the
+  short moment before it was encrypted. [senate]
+showed: >-
+  A supplier's weak security became the shop's problem. A US Senate report found that Target had
+  apparently failed to wall off its most sensitive systems. It also found that Target's security
+  software had raised alarms, and that they appear to have been ignored. [senate] In 2017 a
+  settlement with US states obliged Target to improve its security. [ag]
+impact: >-
+  Data from about 40 million payment cards was stolen. [filing] Names, addresses and phone
+  numbers of up to 70 million customers were taken as well. [senate] The US Justice Department
+  gives the cost to one retailer, which it does not name, as about $292 million. [doj] Target
+  paid the states $18.5 million. [ag]
+attribution: >-
+  The people who broke in are not named in the sources used here. Ruslans Bondars was sentenced
+  to 14 years in 2018. He ran a service on which criminals tested if antivirus software would
+  notice their malware. One customer used it for the malware that stole 40 million cards from a
+  retailer. [doj] The trade press identifies that retailer as Target. [dive]
+chapters: [credential-theft, lateral-movement, phishing, how-an-attack-unfolds]
+sources:
+  - id: senate
+    title: 'A "Kill Chain" Analysis of the 2013 Target Data Breach'
+    publisher: 'US Senate Committee on Commerce, Science, and Transportation'
+    date: '2014-03-26'
+    url: https://www.commerce.senate.gov/wp-content/uploads/media/doc/2014%200325%20Target%20Kill%20Chain%20Analysis.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ag
+    title: 'Attorney General Becerra: Target Settles Record $18.5 Million Credit Card Data Breach Case'
+    publisher: 'California Department of Justice'
+    date: '2017-05-23'
+    url: https://oag.ca.gov/node/69037
+    accessed: '2026-12-29'
+    kind: primary
+  - id: filing
+    title: 'Annual report (Form 10-K) for the year to 1 February 2014'
+    publisher: 'Target Corporation'
+    date: '2014'
+    url: https://www.sec.gov/Archives/edgar/data/27419/000002741914000014/tgt-20140201x10k.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: 'Operator of Counter Antivirus Service "Scan4you" Sentenced to 14 Years in Prison'
+    publisher: 'US Department of Justice'
+    date: '2018-09-21'
+    url: https://www.justice.gov/opa/pr/operator-counter-antivirus-service-scan4you-sentenced-14-years-prison
+    accessed: '2026-12-29'
+    kind: primary
+  - id: dive
+    title: 'Hacker gets 14 years in prison for enabling Target breach'
+    publisher: 'Payments Dive'
+    date: '2018-09-25'
+    url: https://www.paymentsdive.com/ex/mpt/news/hacker-gets-14-years-in-prison-for-enabling-target-breach
+    accessed: '2026-12-29'
+    kind: news

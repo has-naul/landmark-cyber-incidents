@@ -1,0 +1,83 @@
+name: 'Operation Aurora'
+date: '2009-12'
+dateLabel: 'Found in December 2009'
+kinds: [espionage, data-theft]
+target: 'Google and at least 20 other large companies'
+what: >-
+  Attackers broke into the internal network of Google and stole intellectual property. [google]
+  One way in was a flaw in Internet Explorer for which no repair existed yet. [msrc] A prepared
+  web page was enough to run the attacker's code on the computer of anyone who viewed it.
+  Microsoft released the repair on 21 January 2010. [ms]
+showed: >-
+  A large company said in public that it had been robbed, and named the country the attack came
+  from. [google] Google stopped censoring its Chinese search results in March 2010 and sent
+  users to its site in Hong Kong. [update] Google later named the attack as a reason to redesign
+  its own access. Being on the office network no longer earns anyone trust. This approach is
+  called zero trust. [zero]
+impact: >-
+  Google said that at least 20 other large companies were targeted. [google] Reuters gave an
+  estimate of 34. [reuters] Google believed that the attackers wanted the email of Chinese human
+  rights activists. They reached two accounts, and saw no message contents. [google]
+attribution: >-
+  Google said that the attack came from China, but did not accuse the government. [google] A US
+  diplomatic cable, leaked in 2010, quoted a contact who said that senior Chinese leaders had
+  coordinated it. That was one source, and it was not confirmed. [npr] China called such claims
+  "groundless". [bbc] The sources used here report no charges.
+chapters: [zero-days, software-flaws, who-attacks-and-why]
+sources:
+  - id: google
+    title: 'A new approach to China'
+    publisher: 'Google, via the US Securities and Exchange Commission'
+    date: '2010-01-12'
+    url: https://www.sec.gov/Archives/edgar/data/1288776/000119312510005667/dex991.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: msrc
+    title: 'Security Advisory 979352 Released'
+    publisher: 'Microsoft'
+    date: '2010-01-14'
+    url: https://www.microsoft.com/en-us/msrc/blog/2010/01/security-advisory-979352-released
+    accessed: '2026-12-29'
+    kind: primary
+  - id: ms
+    title: 'Security Bulletin MS10-002'
+    publisher: 'Microsoft'
+    date: '2010-01-21'
+    url: https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-002
+    accessed: '2026-12-29'
+    kind: primary
+  - id: update
+    title: 'A new approach to China: an update'
+    publisher: 'Google'
+    date: '2010-03-23'
+    url: https://publicpolicy.googleblog.com/2010/03/new-approach-to-china-update.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: zero
+    title: "Accelerating Government's Zero Trust Journey"
+    publisher: 'Google Cloud'
+    date: '2021-07-22'
+    url: https://cloud.google.com/blog/topics/public-sector/accelerating-governments-zero-trust-journey
+    accessed: '2026-12-29'
+    kind: primary
+  - id: reuters
+    title: 'Google attack puts spotlight on China''s "red" hackers'
+    publisher: 'Reuters'
+    date: '2010-01-20'
+    url: https://www.reuters.com/article/technology/google-attack-puts-spotlight-on-chinas-red-hackers-idUSTRE60J20J
+    accessed: '2026-12-29'
+    kind: news
+  - id: npr
+    title: 'Secret Cable: China Said To Coordinate Google Attack'
+    publisher: 'NPR'
+    date: '2010-12-07'
+    url: https://www.npr.org/2010/12/07/131863666/secret-cable-china-said-to-coordinate-google-attack
+    accessed: '2026-12-29'
+    kind: news
+  - id: bbc
+    title: 'China rejects claims of cyber attacks on Google'
+    publisher: 'BBC News'
+    date: '2010-01-24'
+    url: http://news.bbc.co.uk/2/hi/americas/8478005.stm
+    accessed: '2026-12-29'
+    kind: news

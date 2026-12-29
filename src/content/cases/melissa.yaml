@@ -1,0 +1,49 @@
+name: 'Melissa'
+date: '1999-03-26'
+dateLabel: '26 March 1999'
+kinds: [virus]
+target: 'Users of Microsoft Word and Outlook'
+what: >-
+  Melissa was a macro virus, which means that it was written in the small programming language
+  inside Microsoft Word. It arrived as a document attached to an email. When someone opened the
+  document and let the macro run, it sent itself to the first 50 addresses in the Outlook
+  address book. It also infected other documents on the machine. [gao] The message seemed to
+  come from someone the reader knew, and began "Here is that document you asked for". [doj]
+showed: >-
+  Older macro viruses moved at the speed at which people shared files. Melissa used email to
+  spread by itself once it was opened, and US auditors told Congress that this speed was what
+  set it apart. They warned that the next one would probably be faster and do more damage. [gao]
+  ILOVEYOU followed in May 2000.
+impact: >-
+  The CERT Coordination Center counted more than 100,000 computers at more than 300
+  organisations within three days. One site received 32,000 copies in 45 minutes. [gao]
+  Prosecutors spoke of 1.2 million computers. [nyt] In his plea agreement the author accepted a
+  figure of more than $80 million in damage. [doj] The auditors reported no lasting damage to
+  systems. [gao]
+attribution: >-
+  David L. Smith of New Jersey pleaded guilty in federal and state court. In May 2002 a federal
+  judge sentenced him to 20 months in prison and a fine of $5,000. [doj] His lawyer said that he
+  was deeply sorry, and had only meant to send a harmless joke. [nyt]
+chapters: [virus, phishing]
+sources:
+  - id: gao
+    title: 'Information Security: The Melissa Computer Virus'
+    publisher: 'US General Accounting Office'
+    date: '1999-04-15'
+    url: https://www.govinfo.gov/content/pkg/GAOREPORTS-T-AIMD-99-146/html/GAOREPORTS-T-AIMD-99-146.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: doj
+    title: 'Creator of Melissa Computer Virus Sentenced to 20 Months in Federal Prison'
+    publisher: 'US Department of Justice'
+    date: '2002-05-01'
+    url: https://www.justice.gov/archive/criminal/cybercrime/press-releases/2002/melissaSent.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: nyt
+    title: 'Man Pleads Guilty to Creating Melissa Virus'
+    publisher: 'The New York Times'
+    date: '1999-12-10'
+    url: https://nytimes.com/1999/12/10/nyregion/man-pleads-guilty-to-creating-melissa-virus.html
+    accessed: '2026-12-29'
+    kind: news
