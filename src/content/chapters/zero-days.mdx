@@ -1,0 +1,234 @@
+---
+title: Zero-days
+section: technique
+lead: "Every flaw has a time before its repair. This chapter follows a flaw from the first person who sees it to the last machine that is updated, and looks at who makes use of the days between."
+attack: [T1190, T1588.005]
+related: [software-flaws, weakness-exploit-payload-patch, supply-chain]
+sources:
+  - id: gtig
+    title: "Look What You Made Us Patch: 2025 Zero-Days in Review"
+    publisher: "Google Threat Intelligence Group"
+    date: '2026-03-05'
+    url: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review
+    accessed: '2026-12-29'
+    kind: research
+  - id: mt
+    title: "M-Trends 2026: Data, Insights, and Strategies From the Frontlines"
+    publisher: "Mandiant"
+    date: '2026-03'
+    url: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+    accessed: '2026-12-29'
+    kind: research
+  - id: csrb
+    title: "Review of the December 2021 Log4j Event (PDF)"
+    publisher: "US Cyber Safety Review Board"
+    date: '2022-07-11'
+    url: https://www.cisa.gov/sites/default/files/publications/CSRB-Report-on-Log4-July-11-2022_508.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: apache
+    title: "Apache Logging Services: Security"
+    publisher: "Apache Software Foundation"
+    url: https://logging.apache.org/security.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: tc
+    title: "The race is on to patch Log4Shell, as attacks begin to rise"
+    publisher: "TechCrunch"
+    date: '2021-12-13'
+    url: https://techcrunch.com/2021/12/13/the-race-is-on-to-patch-log4shell-as-attacks-begin-to-rise
+    accessed: '2026-12-29'
+    kind: news
+  - id: talos
+    title: "Threat Advisory: Critical Apache Log4j vulnerability being exploited in the wild"
+    publisher: "Cisco Talos"
+    date: '2021-12-10'
+    url: https://blog.talosintelligence.com/apache-log4j-rce-vulnerability
+    accessed: '2026-12-29'
+    kind: research
+  - id: notes
+    title: "Release notes, Apache Log4j"
+    publisher: "Apache Software Foundation"
+    url: https://logging.apache.org/log4j/2.x/release-notes.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: bounty
+    title: "A major evolution of Apple Security Bounty"
+    publisher: "Apple"
+    date: '2025-10-10'
+    url: https://security.apple.com/blog/apple-security-bounty-evolved
+    accessed: '2026-12-29'
+    kind: primary
+  - id: price
+    title: "Price of zero-day exploits rises as companies harden products against hackers"
+    publisher: "TechCrunch"
+    date: '2024-04-06'
+    url: https://techcrunch.com/2024/04/06/price-of-zero-day-exploits-rises-as-companies-harden-products-against-hackers
+    accessed: '2026-12-29'
+    kind: news
+  - id: vep
+    title: "Vulnerabilities Equities Policy and Process (PDF)"
+    publisher: "The White House"
+    date: '2017-11-15'
+    url: https://trumpwhitehouse.archives.gov/sites/whitehouse.gov/files/images/External%20-%20Unclassified%20VEP%20Charter%20FINAL.PDF
+    accessed: '2026-12-29'
+    kind: primary
+  - id: vep23
+    title: "FY23 VEP Annual Report, Unclassified Appendix (PDF)"
+    publisher: "US Office of the Director of National Intelligence"
+    date: '2025-01'
+    url: https://www.wyden.senate.gov/imo/media/doc/fy23_unclassified_vep_annual_reportpdf.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: rand
+    title: "Zero Days, Thousands of Nights"
+    publisher: "RAND Corporation"
+    date: '2017-03-09'
+    url: https://www.rand.org/pubs/research_reports/RR1751.html
+    accessed: '2026-12-29'
+    kind: research
+  - id: pz
+    title: "Policy and Disclosure: 2026 Edition"
+    publisher: "Google Project Zero"
+    date: '2026-11'
+    url: https://projectzero.google/2026/11/disclosure-policy.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: pzp
+    title: "Vulnerability Disclosure Policy"
+    publisher: "Google Project Zero"
+    url: https://projectzero.google/vulnerability-disclosure-policy.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: kevc
+    title: "Reducing the Significant Risk of Known Exploited Vulnerabilities"
+    publisher: "CISA"
+    url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog/reducing-significant-risk-known-exploited-vulnerabilities
+    accessed: '2026-12-29'
+    kind: primary
+  - id: kev
+    title: "Known Exploited Vulnerabilities Catalog"
+    publisher: "CISA"
+    url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1588
+    title: "T1588.005 Obtain Capabilities: Exploits"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1588/005/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1190
+    title: "T1190 Exploit Public-Facing Application"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1190/
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+## Zero days to prepare
+
+A zero-day is a flaw that attackers use before its maker has a repair for it. The name counts from the maker's side: they have had zero days to deal with it. People use the word for three different things, which causes confusion. It can mean the flaw, the <Note term="exploit">A method, usually a small program, that makes use of a flaw. The flaw is the hole, and the exploit is the way through it.</Note> that uses it, or the attack in which that happened.
+
+Such flaws are rarer than the news suggests. Google's threat analysts counted 90 that were used in attacks in 2025, after 78 in 2024 and 100 in 2023. Almost half of those in 2025 were in products for companies.<Cite id="gtig" /> These are only the ones that somebody noticed.
+
+They still matter, because the usual advice does not help against them. You cannot install an update that does not exist. And the border has become blurred. Mandiant, which investigates break-ins, estimates that flaws are now used on average seven days before the repair is out.<Cite id="mt" />
+
+## The life of a flaw
+
+A flaw is born when someone writes the code, and usually nobody notices. It may stay unseen for years. Then one person sees it, and from that moment its life depends on what they do. They can tell the maker, tell the world, sell it, or use it.
+
+If the maker hears first, a quiet race begins. The maker has to understand the flaw, write a repair, test it and hand it out. The maker also asks for a number from the <Note term="CVE">Common Vulnerabilities and Exposures, a public list that gives each known flaw one number, such as CVE-2021-44228. Everyone can then be sure that they mean the same one.</Note> list. All this time the flaw is known to a few people, and each further person is a risk.
+
+The day of the repair is a turning point, but it does not end the danger. A repair shows the world where the flaw was. Anyone can compare the old version with the new one and see what changed. From then on it is called an <Note term="n-day">A flaw that is public and has a repair, but still works wherever the repair is missing. The n stands for the number of days since then.</Note>. The people at risk are those who have not installed the update, and there are always many of them.
+
+## Log4Shell, 2021
+
+Log4j is a free piece of software for programs written in Java. It does one dull thing: it writes down what happens, line by line, in a log. It is used as a part inside a great many other products, and often the people who run those products do not know it.<Cite id="csrb" />
+
+In July 2013 somebody proposed a new feature for it, and the project accepted it.<Cite id="csrb" /> With it, Log4j did more than write a message down. If the message contained a certain kind of reference, Log4j went and looked it up, and the reference could point to another computer. A log is full of text that strangers have typed: names, search terms, the name of their browser. So a stranger could write a line that made the server fetch code from the stranger's own machine and run it.<Cite id="apache" /> Data had turned into an instruction, as in <Ch id="sql-injection">SQL injection</Ch>. The flaw was rated 10 out of 10, because it was easy to use and needed neither a login nor a click.<Cite id="csrb" />
+
+On 24 November 2021 a security engineer at Alibaba Cloud in China reported it to the Apache Software Foundation, the non-profit home of Log4j.<Cite id="csrb" /> The film shows what happened in the three weeks after that, drawn to scale.
+
+<Film film="log4shell-race" title="Three weeks in the life of one flaw" lead="The upper row is the work on the repair. The lower row is the use of the flaw." />
+
+## Was it a zero-day?
+
+The answer needs care, because it depends on what you count. A US review board looked at the case with access to company and secret government data. The earliest known use lasted two days, from 1 December. The company that saw it judged that it looked like testing with the engineer's own demonstration. The board found nothing more to confirm any use before 9 December.<Cite id="csrb" /> Cloudflare's chief executive gave the first trace a time, 04:36 UTC on 1 December, and said that he saw no mass use until the flaw was public.<Cite id="tc" /> Cisco's researchers saw activity from 2 December.<Cite id="talos" />
+
+On 9 December the flaw was discussed on the Chinese service WeChat, with a picture of a demonstration, and reports of attacks appeared on Twitter. Apache hurried and made version 2.15.0 available on 10 December.<Cite id="csrb" /> Its release notes carry the date 6 December, when the version was prepared.<Cite id="notes" />
+
+So the flaw was used before the repair was out. By the plain meaning of the word it was a zero-day, for about a day in public and perhaps nine days in silence. But nearly all the harm came afterwards, when it was an n-day. Five days after the news, Cloudflare counted 400 attempts per second.<Cite id="csrb" /> The first repair was also incomplete and had to be followed by others.<Cite id="talos" />
+
+The larger work was to find the thing, since nobody has a list of where Log4j is used.<Cite id="csrb" /> One US government department spent 33,000 hours on its response. The board expects copies with the flaw to remain in use for a decade or longer.<Cite id="csrb" /> How a list of components could shorten such a search is a subject of the chapter on the <Ch id="supply-chain">supply chain</Ch>.
+
+## Who finds them, and who pays
+
+Many flaws are found by people who want them repaired: staff of the maker, university researchers, and hunters who live on rewards. A company that pays for reports runs a <Note term="bug bounty">A standing offer by a company to pay people who report flaws in its products, usually with rules about what they may test.</Note>. Apple's highest regular reward is 2 million dollars, for an attack on its devices that needs no action by the victim.<Cite id="bounty" />
+
+There are other buyers. Brokers collect working exploits and sell them on, mostly to governments and their contractors, who use them for spying or to hunt criminals. In 2024 one broker, Crowdfense, offered 5 to 7 million dollars for a way into iPhones.<Cite id="price" /> A price list is an advertisement, and no outsider can check what was paid. What a buyer pays for is silence. A flaw that is reported is soon worth nothing.
+
+Governments stand on both sides. They want their citizens' computers to be repaired, and their spies want a way into others. The United States has had a written procedure for that decision since 2017. It says that telling the maker comes first, unless there is an overriding need to keep the flaw.<Cite id="vep" /> In the 2023 financial year 39 flaws were passed on in this way. How many were kept was not said.<Cite id="vep23" />
+
+How long does a secret last? RAND, a research institute, was given a collection of about 200 such flaws. They stayed unknown for 6.9 years on average. In a single year only about 5.7% were found and published by somebody else.<Cite id="rand" /> The collection came from one group, so other collections may behave differently.
+
+## How long should one wait?
+
+Someone who reports a flaw faces a dilemma. If they publish at once, attackers learn of it on the same day as the maker. If they wait without a limit, some makers do nothing. The usual compromise is called <Note term="coordinated disclosure">The finder tells the maker first and agrees on a date. The details are published on that date, or when the repair is out.</Note>: a fixed time, and then the details come out either way.
+
+The best known limit was set by Google's team Project Zero, with 90 days. In November 2026 it announced that this will shrink to 60 days in February 2027 and to 30 in January 2028, because AI has made it faster to find and use flaws.<Cite id="pz" /> For a flaw that is already used against people, the limit is seven days.<Cite id="pzp" /> Log4Shell shows how fragile such plans are. The repair was still being tested when others began to talk.
+
+<RefTable caption="Words for the age and state of a flaw">
+
+| Word | What it means | What you can do |
+| --- | --- | --- |
+| Unknown flaw | Nobody has noticed it yet | Keep rights small and networks divided |
+| Zero-day | It is used and there is no repair | Switch the feature off, shield it, watch closely |
+| Embargo | The maker and a few others know, and keep quiet until a date | Nothing. You do not know about it |
+| N-day | It is public, and the repair exists | Install the repair |
+| Known exploited | Somebody trustworthy has evidence of its use in attacks | Install the repair before the others |
+| End of life | The maker no longer repairs the product | Replace it or cut it off |
+
+</RefTable>
+
+## Deciding what to repair first
+
+A large organisation has more open updates than hands. The score of a flaw says how bad it could be. It does not say if anyone uses it. For that there are lists of flaws with proven use. The best known belongs to the US agency CISA. A flaw gets on it if it has a CVE number, if there is reliable evidence that it was used, and if there is something clear to do about it.<Cite id="kevc" /> A demonstration alone is not enough. On 29 December 2026 the list had 1,870 entries, and most of the newest ones gave US government agencies three days.<Cite id="kev" />
+
+The next code block sorts a made-up list in that spirit. Proven use comes first, then whether outsiders can reach the machine, and the score comes last. The flaw with the highest score ends up at the bottom.
+
+<CodeBlock caption="Sorting repairs by proven use, in Python">
+
+```python
+from datetime import date
+
+today = date(2026, 3, 10)
+known_exploited = {"FLAW-2", "FLAW-3"}      # from a public list
+flaws = [  # name, score out of 10, reachable from outside, repair released
+    ("FLAW-1", 9.8, False, date(2026, 3, 1)),
+    ("FLAW-2", 7.5, True,  date(2026, 3, 8)),
+    ("FLAW-3", 6.4, False, date(2026, 2, 20)),
+    ("FLAW-4", 8.1, True,  None),
+]
+
+def urgency(flaw):
+    name, score, outside, repair = flaw
+    return (name in known_exploited, outside, score)
+
+for name, score, outside, repair in sorted(flaws, key=urgency, reverse=True):
+    if repair is None:
+        todo = "no repair yet: switch off, shield or watch"
+    else:
+        todo = f"install, repair is {(today - repair).days} days old"
+    print(name, score, todo)
+```
+
+</CodeBlock>
+
+The third line of its output is the hard one: `FLAW-4 8.1 no repair yet: switch off, shield or watch`. That is what a zero-day looks like on a normal working day.
+
+## What helps when there is no repair
+
+You can prepare for a flaw without knowing which one it will be. A service that is not reachable from the internet cannot be attacked from there. A program with few rights gives little away. A server that may only contact the few addresses it needs could not have fetched a stranger's code in the case of Log4j. Walls inside the network make the next step harder, as the chapter on <Ch id="lateral-movement">lateral movement</Ch> explains. And since the flaw itself is unknown, you watch for what comes after it: a web server that starts a command line, or an odd connection at night.
+
+In ATT&amp;CK, buying or finding an exploit is T1588.005.<Cite id="t1588" /> Using it on a machine that faces the internet is T1190, whether the flaw is new or old.<Cite id="t1190" /> When a report says "zero-day", ask for three dates: the first known use, the repair, and the day on which the victim installed it. The last gap is often the longest, and it is the only one that the victim controls.

@@ -1,0 +1,256 @@
+---
+title: Supply chain attacks
+section: technique
+lead: "You can lock every door and still invite the attacker in, inside a product that you chose and trust. This chapter follows an update from source code to customer, and shows where something can be slipped in and who could notice."
+attack: [T1195.001, T1195.002]
+related: [zero-days, trojan, software-flaws]
+sources:
+  - id: ossra
+    title: "2026 Open Source Security and Risk Analysis Report (PDF)"
+    publisher: "Black Duck"
+    date: '2026-06-12'
+    url: https://assets.blackduck.com/image/upload/rep-ossra.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: gao
+    title: "GAO-22-104746: Federal Response to SolarWinds and Microsoft Exchange Incidents (PDF)"
+    publisher: "US Government Accountability Office"
+    date: '2022-01-27'
+    url: https://www.gao.gov/assets/gao-22-104746.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: sec2
+    title: "Form 8-K, 12 January 2021"
+    publisher: "SolarWinds, at the US SEC"
+    date: '2021-01-12'
+    url: https://www.sec.gov/Archives/edgar/data/1739942/000173994221000015/swi-20210111.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: crowd
+    title: "SUNSPOT Malware: A Technical Analysis"
+    publisher: "CrowdStrike"
+    date: '2021-01-11'
+    url: https://www.crowdstrike.com/blog/sunspot-malware-technical-analysis
+    accessed: '2026-12-29'
+    kind: research
+  - id: sec1
+    title: "Form 8-K, 14 December 2020"
+    publisher: "SolarWinds, at the US SEC"
+    date: '2020-12-14'
+    url: https://www.sec.gov/Archives/edgar/data/1739942/000162828020017451/swi-20201214.htm
+    accessed: '2026-12-29'
+    kind: primary
+  - id: mand
+    title: "SUNBURST Additional Technical Details"
+    publisher: "Mandiant"
+    date: '2020-12-24'
+    url: https://cloud.google.com/blog/topics/threat-intelligence/sunburst-additional-technical-details
+    accessed: '2026-12-29'
+    kind: research
+  - id: npr
+    title: "A 'Worst Nightmare' Cyberattack: The Untold Story Of The SolarWinds Hack"
+    publisher: "NPR"
+    date: '2021-04-16'
+    url: https://www.npr.org/2021/04/16/985439655/a-worst-nightmare-cyberattack-the-untold-story-of-the-solarwinds-hack
+    accessed: '2026-12-29'
+    kind: news
+  - id: fact
+    title: "SolarWinds and Related Supply Chain Compromise: Lessons for the North American Electricity Industry (PDF)"
+    publisher: "US Federal Energy Regulatory Commission and E-ISAC"
+    url: https://www.ferc.gov/sites/default/files/2021-07/SolarWinds%20and%20RelatedSupply%20Chain%20Compromise%20White%20Paper_1.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: wh
+    title: "Press briefing by Jen Psaki and Anne Neuberger"
+    publisher: "The American Presidency Project"
+    date: '2021-02-17'
+    url: https://www.presidency.ucsb.edu/documents/press-briefing-press-secretary-jen-psaki-and-deputy-national-security-advisor-for-cyber
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cisa
+    title: "AR21-039A: MAR-10318845-1.v1, SUNBURST"
+    publisher: "CISA"
+    date: '2021-04-15'
+    url: https://www.cisa.gov/news-events/analysis-reports/ar21-039a
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cox
+    title: "Timeline of the xz open source attack"
+    publisher: "Russ Cox"
+    date: '2024-04-01'
+    url: https://research.swtch.com/xz-timeline
+    accessed: '2026-12-29'
+    kind: research
+  - id: freund
+    title: "Backdoor in upstream xz/liblzma leading to ssh server compromise"
+    publisher: "Andres Freund, oss-security"
+    date: '2024-03-29'
+    url: https://www.openwall.com/lists/oss-security/2024/03/29/4
+    accessed: '2026-12-29'
+    kind: primary
+  - id: tuk
+    title: "XZ Utils backdoor"
+    publisher: "The Tukaani Project"
+    date: '2024'
+    url: https://tukaani.org/xz-backdoor
+    accessed: '2026-12-29'
+    kind: primary
+  - id: npm
+    title: "Widespread Supply Chain Compromise Impacting npm Ecosystem"
+    publisher: "CISA"
+    date: '2025-09-23'
+    url: https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem
+    accessed: '2026-12-29'
+    kind: primary
+  - id: rb
+    title: "Definitions"
+    publisher: "Reproducible Builds"
+    url: https://reproducible-builds.org/docs/definition
+    accessed: '2026-12-29'
+    kind: reference
+  - id: deb
+    title: "Overview of various statistics about reproducible builds"
+    publisher: "Reproducible Builds, Debian tests"
+    url: https://tests.reproducible-builds.org/debian/reproducible.html
+    accessed: '2026-12-29'
+    kind: primary
+  - id: slsa
+    title: "SLSA v1.1, Security levels"
+    publisher: "SLSA"
+    url: http://slsa.dev/spec/v1.1/levels
+    accessed: '2026-12-29'
+    kind: reference
+  - id: cra
+    title: "Regulation (EU) 2024/2847, Cyber Resilience Act"
+    publisher: "EUR-Lex"
+    date: '2024'
+    url: https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng
+    accessed: '2026-12-29'
+    kind: primary
+  - id: csrb
+    title: "Review of the December 2021 Log4j Event (PDF)"
+    publisher: "US Cyber Safety Review Board"
+    date: '2022-07-11'
+    url: https://www.cisa.gov/sites/default/files/publications/CSRB-Report-on-Log4-July-11-2022_508.pdf
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1195
+    title: "T1195.002 Compromise Software Supply Chain"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1195/002/
+    accessed: '2026-12-29'
+    kind: reference
+---
+
+## You trust more people than you know
+
+When you install a program, you trust the company whose name is on it. You also trust everyone that company trusts: the makers of its tools, the service that stores its code, and the authors of hundreds of ready-made parts. An attack through the <Note term="supply chain">Everyone and everything that a product passes through before it reaches you: parts, tools, builders, signers, download servers.</Note> goes for one of those. The victim does nothing wrong. The harmful code arrives as a normal update from a known sender, often with a valid signature.
+
+For the attacker this is slow and expensive work, but one success can open thousands of doors. It also reaches victims who could not be reached in any other way, because they have good defences at the front.
+
+The number of links is large. Black Duck, a company that inspects other companies' code, found <Note term="open source">Software whose source code anyone may read, use and change. Much of it is written by volunteers, and much commercial software is built on it.</Note> parts in 98% of the programs that it audited. On average there were 1,180 of them in one program.<Cite id="ossra" /> Nobody reads all of that.
+
+## From source to customer
+
+An update passes four stations. People write the **source code**, which is readable text. A **build** machine turns it into the finished program, which is not readable for people. The maker adds a <Note term="signature">A number calculated from a file with the maker's secret key. Anyone can check that the file came from the holder of the key and has not been changed since.</Note>. Then the customer downloads and installs it.
+
+A signature is often taken for a promise that the program is good. It says something narrower. It says that this file is the one that the maker signed. If the harmful part got in before the signing, the signature confirms it like everything else. That is the weakness that the attack on SolarWinds used.
+
+## SolarWinds, 2020
+
+SolarWinds is a company in Texas. Its product Orion watches over the networks of large organisations, and it was widely used in the US government.<Cite id="gao" /> Such a program needs to see everything and may sign in almost everywhere, which makes it a very good place to hide.
+
+The earliest suspicious activity that investigators found inside SolarWinds dates from September 2019. In October a version of Orion went out with harmless changes in it. They appear to have been a test of whether an insertion would be noticed. From 20 February 2020 the real thing was inserted.<Cite id="sec2" />
+
+The way it was done is the interesting part. A program, later named SUNSPOT, sat on the build machine and waited. When it saw that Orion was being built, it swapped one source file for a changed one. As soon as the build had finished, it put the original back. It also checked that the original was the exact version it expected, so that the build would not fail and make someone look.<Cite id="crowd" /> The stored source code was never touched.<Cite id="sec1" /> A programmer who read it would have found nothing.
+
+The result was signed like every other version. Updates with the hidden part, called SUNBURST, were released between March and June 2020.<Cite id="sec1" /> After installation it kept still for up to two weeks, and only then asked for orders.<Cite id="mand" /> In June the attackers removed their tool from the build machine.<Cite id="sec2" />
+
+It took until December before anyone noticed. FireEye, a security company, found strangers in its own network and traced them back to Orion.<Cite id="npr" /> The case became public on 13 December.<Cite id="fact" />
+
+## Eighteen thousand doors, about a hundred rooms
+
+The numbers in this case are often mixed up. SolarWinds estimated that fewer than 18,000 customers may have installed a version with the hidden part.<Cite id="sec1" /> That is the number of doors that stood open. The attackers used only a few of them. In February 2021 the White House spoke of 9 government agencies and about 100 companies that had been broken into.<Cite id="wh" /> SolarWinds later put it at fewer than 100 customers.<Cite id="gao" />
+
+In April 2021 the US government attributed the operation to the Russian foreign intelligence service, the SVR.<Cite id="cisa" /> Russia has denied any involvement.<Cite id="npr" /> The main purpose was spying, according to the US Government Accountability Office.<Cite id="gao" />
+
+Now try the four places where something can go wrong. For each of them, the figure shows which of four checks would find it.
+
+<Stage figure="build-checks" title="Where does it get in, and which check finds it?" lead="A simplified chain with four stations. Orange is what carries the harmful part.">
+If the source code is changed, only a careful reader can find it. If the build machine is changed, as at SolarWinds, the signature is still valid and only a second, independent build gives a different result. If the file is swapped after signing, the signature no longer fits. An old component with a known flaw is found through the list of components.
+</Stage>
+
+No column of checks is enough by itself. Each one looks at a different piece of the road.
+
+## XZ Utils, 2024: becoming the maker
+
+The second case took another way. XZ is a small tool that packs files. It comes with nearly every Linux system, and for years one volunteer looked after it. In October 2021 somebody using the name Jia Tan began to send in small, useful improvements. In 2022 other names, which nobody has met since, complained on the mailing list that everything was too slow. The volunteer replied that this was an unpaid hobby.<Cite id="cox" /> Jia Tan was given more and more of the work, and in the end made the releases.<Cite id="cox" />
+
+In February 2024 that person hid code in files that looked like test data. The part that woke it up was only in the finished download package, and not in the public source code.<Cite id="freund" /> The signature on the package was genuine, because Jia Tan was by then entitled to sign.<Cite id="tuk" /> The aim was a secret entrance to servers through SSH, the usual way to manage them from afar.
+
+It was found by an engineer, Andres Freund. He noticed that logging in to a test machine used far too much of the processor. A failed login that had taken 0.3 seconds now took 0.8. He looked for the reason, and on 29 March he wrote to a public list. By then the two bad versions had reached mostly test releases of Linux.<Cite id="freund" /> Who Jia Tan was is not publicly known.
+
+<RefTable caption="Two attacks side by side">
+
+| | SolarWinds, 2020 | XZ Utils, 2024 |
+| --- | --- | --- |
+| Way in | A break-in at a company | Two years of helpful work under a made-up name |
+| Where it was hidden | On the build machine<Cite id="crowd" /> | In test files, and in a script that was only in the download package<Cite id="freund" /> |
+| In the public or stored source? | No<Cite id="sec1" /> | Only in part<Cite id="freund" /> |
+| Valid signature? | Yes<Cite id="mand" /> | Yes, by the attacker as a maintainer<Cite id="tuk" /> |
+| Out before discovery | About nine months, from March to December 2020 | About five weeks, from 24 February to 29 March 2024<Cite id="cox" /> |
+| Found by | A security company that was itself a victim<Cite id="npr" /> | One engineer who wondered about half a second<Cite id="freund" /> |
+| How far it got | About 100 organisations broken into<Cite id="wh" /> | Mostly test releases of Linux<Cite id="freund" /> |
+
+</RefTable>
+
+A third pattern needs neither patience nor a company. Public collections of parts, such as npm for JavaScript, let any author publish. In September 2025 a program called Shai-Hulud stole the logins of such authors and used them to publish infected versions of their other packages. More than 500 packages were affected.<Cite id="npm" /> It behaved like a <Ch id="worm">worm</Ch>, with authors in place of computers.
+
+## Building twice
+
+If a build machine can lie, ask a second one. That is the idea of a <Note term="reproducible build">A build that gives exactly the same file, bit for bit, whenever and wherever it is repeated from the same source with the same tools.</Note>. Two parties who do not depend on each other build the program from the same source and compare the results bit by bit.<Cite id="rb" /> If they differ, something is wrong with one of them.
+
+It sounds simple, but most programs were not made for it. They write the date of the build into the file, or put things in an order that changes from day to day. The Linux project Debian has worked on this for years, and in its tests about 96% of the packages for its next version come out the same.<Cite id="deb" />
+
+The code shows the difference between the two checks. A made-up build machine adds a line. The signature fits anyway, because it was made afterwards. The second build gives the change away.
+
+<CodeBlock caption="A tampered build passes the signature check and fails the comparison, in Python">
+
+```python
+import hashlib, hmac
+
+SIGNING_KEY = b"made-up key of the maker"
+source = "open the door only with a key\n"
+
+def honest_build(text):
+    return text.upper().encode()
+
+def tampered_build(text):                  # the machine adds a line
+    return honest_build(text + "or for a friend\n")
+
+def sign(product):
+    return hmac.new(SIGNING_KEY, product, "sha256").hexdigest()
+
+product = tampered_build(source)           # what the maker ships
+signature = sign(product)                  # signed after the change
+
+print("signature fits:", hmac.compare_digest(signature, sign(product)))
+
+rebuilt = honest_build(source)             # somebody else, same source
+same = hashlib.sha256(rebuilt).digest() == hashlib.sha256(product).digest()
+print("rebuild is identical:", same)
+```
+
+</CodeBlock>
+
+The program prints `True` and then `False`. Real signatures use a pair of keys, so that customers can check without being able to sign, but the point is the same.
+
+## Knowing what is inside
+
+Two more tools help. One is a record of origin: a signed note by the build machine on what it built, from which source, and how. The SLSA framework describes levels for this, up to machines that are hardened against tampering during the build.<Cite id="slsa" />
+
+The other is the <Note term="SBOM">Software bill of materials. A list of all parts in a program, with names and versions, in a form that a computer can read. It is much like the list of ingredients on food.</Note>. It would not have stopped SolarWinds or XZ, since the hidden parts were on no list. It answers a different question: a flaw was found in part X, so where do we have part X? The European Union's Cyber Resilience Act requires makers to draw up such a list, at least for the parts that they use directly.<Cite id="cra" /> Its use has to be learned as well. When a US board looked into <Ch id="zero-days">Log4Shell</Ch>, it met no organisation that had found the flaw through such lists.<Cite id="csrb" />
+
+## What to take with you
+
+ATT&amp;CK lists these attacks under T1195, with T1195.002 for finished software and its updates.<Cite id="t1195" /> A customer cannot check every update, and leaving updates out would be worse, because then known flaws stay open. What a customer can do is limit what a trusted product may do. A tool that watches the network rarely needs to contact an unknown address, and the server it runs on can be forbidden to do so. Makers should treat the build machine as their most valuable one. And everyone who uses free parts may ask who looks after them, and whether that person has any help.

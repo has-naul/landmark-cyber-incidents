@@ -1,0 +1,223 @@
+---
+title: DDoS
+section: technique
+lead: "A service can be put out of action without anyone breaking in, by giving it more to do than it can manage. This chapter explains the arithmetic of such floods, what happened to a company called Dyn in 2016, and how the load is carried away."
+attack: [T1498.001, T1498.002, T1499]
+related: [botnet, how-computers-talk, who-attacks-and-why]
+sources:
+  - id: dyn
+    title: "Dyn Analysis Summary Of Friday October 21 Attack"
+    publisher: "Dyn, copy in the Internet Archive"
+    date: '2016-10-26'
+    url: https://web.archive.org/web/20180105214552/https://dyn.com/blog/dyn-analysis-summary-of-friday-october-21-attack
+    accessed: '2026-12-29'
+    kind: primary
+  - id: usenix
+    title: "Understanding the Mirai Botnet (PDF)"
+    publisher: "USENIX Security Symposium"
+    date: '2017-08'
+    url: https://www.usenix.org/system/files/conference/usenixsecurity17/sec17-antonakakis.pdf
+    accessed: '2026-12-29'
+    kind: research
+  - id: cisa
+    title: "TA14-017A: UDP-Based Amplification Attacks"
+    publisher: "CISA"
+    date: '2019-12-18'
+    url: https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks
+    accessed: '2026-12-29'
+    kind: primary
+  - id: gh
+    title: "February 28th DDoS Incident Report"
+    publisher: "GitHub"
+    date: '2018-03-01'
+    url: https://github.blog/2018-03-01-ddos-incident-report
+    accessed: '2026-12-29'
+    kind: primary
+  - id: bcp
+    title: "RFC 2827: Network Ingress Filtering"
+    publisher: "RFC Editor"
+    date: '2000-05'
+    url: https://www.rfc-editor.org/rfc/rfc2827
+    accessed: '2026-12-29'
+    kind: primary
+  - id: goo
+    title: "Google mitigated the largest DDoS attack to date, peaking above 398 million rps"
+    publisher: "Google"
+    date: '2023-10-10'
+    url: https://cloud.google.com/blog/products/identity-security/google-cloud-mitigated-largest-ddos-attack-peaking-above-398-million-rps
+    accessed: '2026-12-29'
+    kind: primary
+  - id: how
+    title: "How it works: The novel HTTP/2 'Rapid Reset' DDoS attack"
+    publisher: "Google"
+    date: '2023-10-10'
+    url: https://cloud.google.com/blog/products/identity-security/how-it-works-the-novel-http2-rapid-reset-ddos-attack
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cf2
+    title: "HTTP/2 Rapid Reset: deconstructing the record-breaking attack"
+    publisher: "Cloudflare"
+    date: '2023-10-10'
+    url: https://blog.cloudflare.com/technical-breakdown-http2-rapid-reset-ddos-attack
+    accessed: '2026-12-29'
+    kind: primary
+  - id: cf
+    title: "HTTP/2 Zero-Day vulnerability results in record-breaking DDoS attacks"
+    publisher: "Cloudflare"
+    date: '2023-10-10'
+    url: https://blog.cloudflare.com/zero-day-rapid-reset-http2-record-breaking-ddos-attack
+    accessed: '2026-12-29'
+    kind: primary
+  - id: q4
+    title: "2025 Q4 DDoS threat report: A record-setting 31.4 Tbps attack"
+    publisher: "Cloudflare"
+    date: '2026-02-05'
+    url: https://blog.cloudflare.com/ddos-threat-report-2025-q4/
+    accessed: '2026-12-29'
+    kind: primary
+  - id: q3
+    title: "Cloudflare DDoS Threat Report 2026 Q3: More swarms, fewer giants"
+    publisher: "Cloudflare"
+    date: '2026-10-29'
+    url: https://blog.cloudflare.com/ddos-threat-report-2026-q3/
+    accessed: '2026-12-29'
+    kind: primary
+  - id: any
+    title: "Anycast vs. DDoS: Evaluating the November 2015 Root DNS Event"
+    publisher: "RIPE Labs"
+    url: https://labs.ripe.net/author/giovane_moura/anycast-vs-ddos-evaluating-the-november-2015-root-dns-event/
+    accessed: '2026-12-29'
+    kind: research
+  - id: up
+    title: "Denial of Service guidance: Upstream defences"
+    publisher: "UK National Cyber Security Centre"
+    url: https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection/preparing-denial-service-dos-attacks1/upstream-defences
+    accessed: '2026-12-29'
+    kind: primary
+  - id: t1498
+    title: "T1498.002 Reflection Amplification"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1498/002/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: t1499
+    title: "T1499 Endpoint Denial of Service"
+    publisher: "MITRE ATT&CK"
+    url: https://attack.mitre.org/techniques/T1499/
+    accessed: '2026-12-29'
+    kind: reference
+  - id: ncsc
+    title: "Denial of Service guidance: Preparing for attacks"
+    publisher: "UK National Cyber Security Centre"
+    url: https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection/preparing-denial-service-dos-attacks1
+    accessed: '2026-12-29'
+    kind: primary
+---
+
+## Full, and not broken into
+
+Every service has a limit. A server can answer so many requests per second, and a cable can carry so much data. In a <Note term="denial of service">Any attack whose aim is that others can no longer use a service. Nothing has to be stolen or changed.</Note> attack somebody uses up that limit, so that ordinary visitors get no answer. The first D in DDoS stands for "distributed": the flood comes from thousands of machines at once. That makes it larger, and it means that there is no single sender to block.
+
+The machines usually belong to people who know nothing about it. They are part of a <Ch id="botnet">botnet</Ch>, a crowd of infected computers, cameras or home routers that take orders from one place. No data is stolen in such an attack, and when it stops, the service is normally fine again. The damage is the time in between: lost sales, a missed deadline, a news site that is silent on election day. Sometimes the attacker asks for money to stop, and sometimes the flood is meant to keep the defenders busy.
+
+## The arithmetic of a full queue
+
+Suppose a service can answer 1,000 requests per second, and 400 ordinary ones arrive. All is well. Now 5,000 more arrive from an attacker. In all there are 5,400, and only 1,000 can be answered. If the service cannot tell them apart, each request has the same chance, 1,000 in 5,400, or about 19%. More than four out of five visitors get nothing.
+
+The lucky ones wait as well. Requests that cannot be answered at once stand in a queue. If the queue has room for 2,000, it is now always full, and everyone who is let in waits two seconds. A longer queue does not help. It only makes the wait longer.
+
+Then something happens that the attacker did not have to pay for. Visitors who get no answer try again. So do their programs, by themselves. The figure lets you add this effect, and the best known remedy, which is more places to share the load.
+
+<Stage figure="flood-queue" title="What is left for the visitors" lead="A calculation for a made-up service: 400 visitors per second, 1,000 answers per second at each site, and room for 2,000 in each queue.">
+With 5,000 attack requests per second and one site, 19% of requests get an answer. If visitors try again up to three times, they send 1,256 requests per second in place of 400, single requests succeed in only 16% of cases, and half of the visitors get an answer in the end. Six sites that share the load evenly can answer everybody.
+</Stage>
+
+The model treats all requests as equal and shares the load perfectly. Real floods hit some sites harder than others, and real requests differ in how much work they make.
+
+## Dyn, 21 October 2016
+
+Dyn was a company that few people had heard of. It ran <Note term="DNS">The Domain Name System, the address book of the internet. It turns a name such as example.org into the number that computers use to find each other.</Note> for other companies. If your browser wanted to visit one of their sites, a server at Dyn gave the address. Without that answer the site was still running, but nobody could find it.
+
+The first flood began at about 11:10 UTC and lasted until 13:20. It started in several regions and then turned on Dyn's sites in the east of the United States. A second one, spread more widely, ran from 15:50 to 17:00, with after-effects until about 20:30.<Cite id="dyn" /> Amazon, GitHub, Netflix, PayPal, Reddit and Twitter were among the sites that people could not reach properly.<Cite id="usenix" />
+
+The traffic was aimed at port 53, which is where DNS servers listen. So the harmful packets looked much like the ones that Dyn existed to answer. Then came the retries. Between you and Dyn stands another server, usually at your internet provider, which asks on your behalf and remembers the answer for a while. When those servers got nothing, they asked again. Dyn reported 10 to 20 times the normal traffic from this effect, across a large number of addresses.<Cite id="dyn" />
+
+This misled even the experts. Dyn saw millions of addresses and at first took them for attackers. Its later estimate was up to 100,000 malicious machines, many of them in a botnet called Mirai, which lived in cameras and other small devices.<Cite id="dyn" /> Researchers who had been watching Mirai came to a similar figure of 107,000 addresses. About 71% of them they knew as Mirai machines, so others may have taken part too.<Cite id="usenix" />
+
+What the day showed is less the size of the flood than the shape of the internet. Many large companies had put their address book in the same place. Each of them had many servers, and one common point.
+
+## Three places to run out
+
+Floods differ in what they use up. **Volume** attacks fill the cable. It does not matter what is in the packets, because the line in front of the server is full. They are measured in bits per second. **Protocol** attacks fill a table. When a computer opens a connection, the other side makes a note and waits for the reply. Someone who starts thousands of connections and never completes one fills the notebook with empty entries. Such a flood of first greetings, called a SYN flood, was a main part of the attack on Dyn.<Cite id="usenix" />
+
+**Application** attacks use up the server's thinking. A request to search a million products is short to write and long to answer. These attacks need little traffic, and each single request looks honest.
+
+## A small question with a long answer
+
+An attacker with a modest line can still fill a large one. Some services on the internet give long answers to short questions, and use <Note term="UDP">A way to send packets without first agreeing on a connection. The receiver believes the sender's address that is written on the packet.</Note>, which does not check who is asking. The attacker writes the victim's address on the question as the sender. The long answer then goes to the victim. This is called reflection, and the ratio of answer to question is the amplification factor.<Cite id="cisa" />
+
+The sum is one multiplication. The table does it for an attacker who can send 100 megabits per second, which is a good home connection.
+
+<RefTable caption="What 100 Mbit/s of forged questions could turn into">
+
+| Service that is misused | Factor<Cite id="cisa" /> | Traffic at the victim |
+| --- | --- | --- |
+| Address book, DNS | 28 to 54 | 2.8 to 5.4 Gbit/s |
+| Device discovery at home, SSDP | 30.8 | 3.1 Gbit/s |
+| Old test service, CharGEN | 358.8 | 36 Gbit/s |
+| Clock service, NTP | 556.9 | 56 Gbit/s |
+| Short-term storage, memcached | 10,000 to 51,000 | 1,000 to 5,100 Gbit/s |
+
+</RefTable>
+
+These are upper values. The attacker needs enough badly set up servers, and those have lines of their own that fill up. But the last row is not only theory. On 28 February 2018 GitHub received 1.35 terabits per second from memcached servers.<Cite id="gh" /> With a factor of 51,000, forged questions of about 26 megabits per second would be enough for that. With 10,000 it takes 135.
+
+The cure for forgery has been known since May 2000. Every provider can check whether packets that leave a customer carry an address that belongs to that customer, and drop the others.<Cite id="bcp" /> It costs the provider work and protects somebody else, and that is a weak reason to do it. The same document says plainly that it does nothing against floods from real addresses.<Cite id="bcp" />
+
+## Ask, cancel, ask, cancel
+
+In August 2023 a new kind of application attack appeared. Google measured a peak of 398 million requests per second. Its record of the year before had been 46 million.<Cite id="goo" /> It used HTTP/2, the language in which most browsers and websites talk. A browser may have a limited number of requests open at once, and it may cancel a request, for example when you leave the page. A cancelled request no longer counts towards the limit.
+
+The attackers asked and cancelled at once, over and over. For them this cost almost nothing. The server had already begun to work on each request.<Cite id="how" /> Cloudflare was hit with 201 million requests per second.<Cite id="cf2" /> They came from about 20,000 machines, a small botnet by today's standards.<Cite id="cf" /> That is about 10,000 requests per second for each machine. The remedy was to count cancellations, and to close the whole connection of a client that cancels too many.<Cite id="how" />
+
+Records in this field do not last. Cloudflare reported 31.4 terabits per second near the end of 2025, for 35 seconds.<Cite id="q4" /> The everyday attack is much smaller. In the third quarter of 2026, 98% of the attacks on networks that it counted stayed below 1 gigabit per second, and 96% were over in less than ten minutes.<Cite id="q3" /> That is still enough for an ordinary website. And ten minutes is less time than most people need to find the right telephone number, so the defence has to start by itself.
+
+## A queue in code
+
+The next program is the calculation from above as a small simulation. It sends nothing. It counts, second by second, how many requests arrive, wait and are answered.
+
+<CodeBlock caption="A full queue, in Python">
+
+```python
+visitors, attack = 400, 5_000     # requests arriving per second
+capacity = 1_000                  # requests answered per second
+room     = 2_000                  # places in the queue
+queue    = 0
+answered = 0.0
+
+for second in range(60):
+    arriving = visitors + attack
+    waiting  = min(queue + arriving, room + capacity)  # the rest is dropped
+    done     = min(waiting, capacity)
+    queue    = waiting - done
+    answered += done * visitors / arriving             # the visitors' share
+
+print(f"queue: {queue}, wait: {queue / capacity:.0f} seconds")
+print(f"visitors answered: {answered / (visitors * 60):.0%}")
+```
+
+</CodeBlock>
+
+It prints a queue of 2,000, a wait of 2 seconds, and 19% of visitors answered. If you raise `room`, the wait grows and the 19% stays. Only two things change that number: more `capacity`, or a way to drop the attacker's requests before they are counted in `arriving`.
+
+## Carrying the load away
+
+Both ways are in use. The first is to have many sites with the same address, which is called <Note term="anycast">Many servers in different places announce the same address. The network leads each visitor to a site that is near in network terms.</Note>. A flood from all over the world is then split up by itself, because each infected machine reaches the site near it. One site may drown while the others work on.<Cite id="any" />
+
+It has been tested in earnest. On 30 November and 1 December 2015 several of the servers at the root of DNS received about 100 times their normal load. Together these services had more than 500 sites. Researchers saw two strategies. A site can hold on and absorb the flood, which hurts its own visitors and protects the rest. Or it can withdraw, and then its share of the flood moves on to the next site.<Cite id="any" />
+
+The second way is <Note term="scrubbing">Traffic is led through a large filtering station first. It drops what looks like an attack and passes on the rest.</Note>. Many internet providers offer it, and it has to be arranged before it is needed.<Cite id="up" /> For websites a content delivery network does both jobs. It has sites everywhere, answers most requests itself, and can limit how often one visitor may ask for expensive pages.<Cite id="up" /> The price is trust, since that company then sees the traffic.
+
+## What to take with you
+
+ATT&amp;CK separates floods against the network, T1498, with reflection as T1498.002<Cite id="t1498" />, from attacks that exhaust the server itself, T1499.<Cite id="t1499" /> The UK's National Cyber Security Centre recommends five things: know where your service can run out, know what your providers will do, be able to grow, have a plan for running with less, and test it.<Cite id="ncsc" /> The first is the one most often missed. When you read about an attack, ask which limit was reached. For Dyn's customers it was one that they had never counted as their own.
